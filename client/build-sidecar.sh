@@ -9,6 +9,9 @@ DEBUG=0 SECRET_KEY=build client/.venv/bin/python manage.py collectstatic --noinp
 # The Pango libraries are listed in the spec, because WeasyPrint loads them by name at run time.
 client/.venv/bin/pyinstaller --noconfirm --log-level WARN \
   --workpath client/build --distpath client/dist client/sidecar/sidecar.spec
+# The frozen sidecar has its own copy now. Left here, a local dev server (WhiteNoise) would serve these old
+# files before the sources, so the next edits to CSS or JS would seem to do nothing.
+rm -rf staticfiles
 # Two different builds under one install name would be mixed at run time (Pillow's HarfBuzz under
 # Homebrew's harfbuzz-subset crashed WeasyPrint). Copies of one build share their LC_UUID.
 client/.venv/bin/python - client/dist/schule-sidecar <<'PY'

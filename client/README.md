@@ -25,6 +25,18 @@ The app lands in `client/shell/src-tauri/target/release/bundle/macos/DataFluss.a
 signed sidecar, set `CODESIGN_IDENTITY` to the same identity when running `build-sidecar.sh`.
 For a release use `release-macos.sh` instead (below).
 
+**Quick test build.** To try a change without the GitHub workflow:
+
+```bash
+client/test-build-macos.sh --open
+```
+
+It builds the sidecar and the app, signs them with the Developer ID (ad hoc without one), skips
+notarization, disk image and feed, and starts `client/release/test/DataFluss Test.app`. That is a
+separate app (`de.rana.datafluss.test`) with its own databases folder, so the installed DataFluss and its
+databases stay untouched, and it does not check for updates by itself. The first run takes a while (Rust,
+npm); later runs mostly rebuild the sidecar.
+
 ## Build on Windows
 
 Needs Python 3.14 (with the `py` launcher), MSYS2 in `C:\msys64`, Rust (rustup, MSVC toolchain) with
