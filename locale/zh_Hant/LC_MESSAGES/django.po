@@ -6353,3 +6353,10 @@ msgid ""
 msgstr ""
 "權杖可在 Account Settings → Tokens 中建立。如果專案尚不存在，第一次發布時會自動建立。網站隨後位於 "
 "projectname.vercel.app 或專案自己的網域。"
+
+#, python-format
+msgid "Seiten werden erstellt: %(n)s"
+msgstr "正在產生頁面：%(n)s"
+
+msgid "Fortschritt"
+msgstr "進度"

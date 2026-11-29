@@ -1,5 +1,8 @@
-{% load i18n ui %}<div id="publish-status" aria-live="polite"{% if p.status == 'running' %} hx-get="{% url 'publication_status' p.pk %}?running=1" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
-  {% if p.status == 'running' %}<p class="text-[13px] flex items-center gap-2"><span class="badge badge-accent">{% icon 'refresh' %}{% translate "Läuft" %}</span>{{ p.progress }}</p>
+{% load i18n ui %}{# While it runs, publish/static/publish/settings.js polls the numbers and moves only the bar and its text; the page reloads once the run ends. #}
+<div id="publish-status"{% if p.status == 'running' %} data-publish-status="{% url 'publication_status' p.pk %}?format=json"{% else %} aria-live="polite"{% endif %}>
+  {% if p.status == 'running' %}<div class="flex items-center justify-between gap-2"><span class="badge badge-accent"><span class="sync-spin">{% icon 'refresh' %}</span>{% translate "Läuft" %}</span><span class="muted text-[12.5px] tabular-nums" data-progress-pct>{{ p.progress_pct }} %</span></div>
+  <div class="progress mt-2" role="progressbar" aria-label="{% translate 'Fortschritt' %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p.progress_pct }}"><div class="progress-bar" style="width: {{ p.progress_pct }}%" data-progress-bar></div></div>
+  <p class="text-[13px] mt-1.5" data-progress-text>{{ p.progress }}</p>
   {% elif p.status == 'failed' %}<p class="text-[13px]"><span class="badge badge-bad">{% icon 'alert' %}{% translate "Fehlgeschlagen" %}</span></p><p class="text-[13px] mt-1 text-[var(--bad)]">{{ p.error }}</p>
   {% elif p.status == 'done' %}<p class="text-[13px]"><span class="badge badge-ok">{% icon 'check' %}{% translate "Fertig" %}</span> {{ p.progress }}</p>
   {% endif %}

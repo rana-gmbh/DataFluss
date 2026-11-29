@@ -40,6 +40,7 @@ class Publication(models.Model):
     manifest = models.JSONField(default=dict, blank=True)  # {"target": fingerprint, "files": {path: sha256}} of what is at the target now
     status = models.CharField(max_length=10, default=IDLE)
     progress = models.CharField(max_length=200, blank=True, default="")
+    progress_pct = models.PositiveSmallIntegerField(default=0)  # how far a running publish is, over all its steps
     error = models.TextField(blank=True, default="")
     busy_until = models.DateTimeField(null=True, blank=True)
     # Publishing by itself (publish/auto.py): after changes, once nothing changed for `auto_quiet` minutes,

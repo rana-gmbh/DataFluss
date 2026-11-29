@@ -74,6 +74,8 @@ body { background: var(--bg); color: var(--ink); font-size: 14px; -webkit-font-s
   .badge-warn { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
   .badge-bad { background: color-mix(in srgb, var(--bad) 13%, transparent); color: var(--bad); }
   .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .progress { height: 0.4rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .progress-bar { height: 100%; border-radius: inherit; background: var(--accent); transition: width 0.6s ease-out; }
   .nav-link { display: flex; align-items: center; gap: 0.6rem; height: 2.1rem; padding: 0 0.6rem; border-radius: 0.5rem; color: var(--ink-2); font-weight: 500; font-size: 0.8125rem; }
   .nav-link:hover { background: var(--surface-2); color: var(--ink); }
   .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
@@ -249,7 +251,7 @@ body { background: var(--bg); color: var(--ink); font-size: 14px; -webkit-font-s
 .photo-zoom img { height: 85vh; width: auto; max-width: 92vw; object-fit: contain; border-radius: 12px; }
 
 @keyframes navigating { from { transform: scaleX(0.05); } to { transform: scaleX(0.92); } }
-@media (prefers-reduced-motion: reduce) { html.navigating::before { animation: none; transform: scaleX(0.6); } }
+@media (prefers-reduced-motion: reduce) { html.navigating::before { animation: none; transform: scaleX(0.6); } .progress-bar { transition: none; } }
 
 @media print {
   aside, header, #toasts, #problem, .save-bar, .skip-link { display: none !important; }

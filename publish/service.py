@@ -9,6 +9,7 @@ One run at a time per publication (`busy_until`). The page asks for the state (`
 """
 import logging
 import threading
+import time
 from datetime import timedelta
 
 from django.core.exceptions import ValidationError
@@ -99,7 +100,7 @@ def start(publication, kind, user=None, request=None, background=None, automatic
         raise ValidationError(_("Bitte zuerst bestätigen, was veröffentlicht wird."))
     now = timezone.now()
     claimed = Publication.objects.filter(pk=publication.pk).filter(Q(busy_until=None) | Q(busy_until__lt=now)).update(
-        busy_until=now + LOCK, status=Publication.RUNNING, progress=_("Wird vorbereitet …"), error="")
+        busy_until=now + LOCK, status=Publication.RUNNING, progress=_("Wird vorbereitet …"), progress_pct=0, error="")
     if not claimed:
         raise ValidationError(_("Diese Veröffentlichung läuft gerade."))
     if kind == PUBLISH:
@@ -120,9 +121,27 @@ def _thread(pk, kind, automatic):
         connections.close_all()
 
 
+# How much of a run each step is, for the bar on the publication's page: reading the data, pictures and
+# files, the pages, then the transfer. Pictures already in the cache go fast, so the bar may jump there.
+STEPS = {"data": (0, 3), "files": (3, 35), "pages": (35, 50), "send": (50, 100)}
+EVERY = 0.5  # seconds between two writes of the same step's progress
+
+
 def _say(pk):
-    def say(text):
-        Publication.objects.filter(pk=pk).update(progress=str(text)[:200], busy_until=timezone.now() + LOCK)
+    """say(text, step=None, part=None): what the run does now; `part` (0…1) of `step` moves the bar.
+    Writes within one step are kept at most every EVERY seconds; a new step is always written."""
+    last = {"at": 0.0, "step": None}
+
+    def say(text, step=None, part=None):
+        now = time.monotonic()
+        if step is not None and step == last["step"] and part is not None and part < 1 and now - last["at"] < EVERY:
+            return
+        fields = {"progress": str(text)[:200], "busy_until": timezone.now() + LOCK}
+        if step in STEPS:
+            start, end = STEPS[step]
+            fields["progress_pct"] = round(start + (end - start) * min(max(part or 0, 0), 1))
+        Publication.objects.filter(pk=pk).update(**fields)
+        last.update(at=now, step=step)
     return say
 
 
@@ -137,13 +156,15 @@ def run(pk, kind, automatic=False):
     confirmed = (publication.published_choice or {}).get("fields", {}) if kind == PUBLISH else None
     try:
         with override(publication.language):
-            site = render.build(publication, progress=lambda step: say(_progress(step)), confirmed=confirmed)
+            site = render.build(publication, progress=lambda step, part=None: say(_progress(step), step.split(" ")[0], part),
+                                confirmed=confirmed)
+        send_say = lambda text, part=None: say(text, "send", part)  # noqa: E731
         if kind == PREVIEW:
             target = targets.StorageTarget(preview_folder(publication))
-            sent, gone = targets.send(publication, site, target, progress=say, old=targets.manifest_at(target))
+            sent, gone = targets.send(publication, site, target, progress=send_say, old=targets.manifest_at(target))
             done = _("Vorschau fertig: %(n)s Dateien.") % {"n": len(site.files)}
         elif publication.target == Publication.ZIP:
-            say(_("ZIP wird gepackt …"))
+            say(_("ZIP wird gepackt …"), "send", 0)
             with targets.zip_file(site) as packed:
                 default_storage.delete(zip_name(publication))
                 default_storage.save(zip_name(publication), File(packed))
@@ -151,10 +172,10 @@ def run(pk, kind, automatic=False):
             done = _("ZIP fertig: %(n)s Dateien.") % {"n": len(site.files)}
         else:
             target = targets.target_for(publication)
-            sent, gone = targets.send(publication, site, target, progress=say)
+            sent, gone = targets.send(publication, site, target, progress=send_say)
             targets.remember_host_key(publication, target)
             done = _("Veröffentlicht: %(sent)s Dateien übertragen, %(gone)s entfernt.") % {"sent": sent, "gone": gone}
-        fields = {"status": Publication.DONE, "progress": done, "error": "", "busy_until": None}
+        fields = {"status": Publication.DONE, "progress": done, "progress_pct": 100, "error": "", "busy_until": None}
         if kind == PUBLISH:
             fields.update(published_at=timezone.now(), manifest={"target": targets.fingerprint(publication), "files": site.files},
                           auto_marker=marker, auto_retry_at=None, auto_note="")
@@ -194,6 +215,8 @@ def _progress(step):
         return _("Seiten werden erstellt …")
     if step.startswith("files "):
         return _("Bilder und Dateien: %(n)s") % {"n": step.removeprefix("files ")}
+    if step.startswith("pages "):
+        return _("Seiten werden erstellt: %(n)s") % {"n": step.removeprefix("pages ")}
     return step
 
 

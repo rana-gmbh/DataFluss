@@ -109,6 +109,42 @@ class PageTests(Synchronous, PublishCase):
         self.publication.refresh_from_db()
         self.assertTrue(service.needs_confirmation(self.publication))
 
+    def test_the_bar_only_moves_forward_and_the_page_polls_numbers(self):
+        """The box "Stand" polls a percentage over all steps (publish/service.py STEPS) instead of new HTML."""
+        self.login(self.it)
+        self.publication.target = Publication.SERVER
+        self.publication.save()
+        seen = []
+        update = service.Publication.objects.filter
+
+        def record(*args, **kwargs):
+            query = update(*args, **kwargs)
+            original = query.update
+
+            def spy(**fields):
+                if "progress_pct" in fields:
+                    seen.append(fields["progress_pct"])
+                return original(**fields)
+
+            query.update = spy
+            return query
+
+        with mock.patch.object(service, "EVERY", 0), mock.patch.object(service.Publication.objects, "filter", side_effect=record):
+            self.client.post(reverse("publication_confirm", args=[self.publication.pk]), {"kind": "publish", "confirm": "1", "seen": self.seen()})
+        self.publication.refresh_from_db()
+        self.assertEqual(self.publication.status, Publication.DONE, self.publication.error)
+        self.assertEqual(seen, sorted(seen))
+        self.assertEqual((seen[0], seen[-1]), (0, 100))
+        self.assertTrue(any(50 < pct < 100 for pct in seen), seen)  # the files went up one by one
+        answer = self.client.get(reverse("publication_status", args=[self.publication.pk]), {"format": "json"}).json()
+        self.assertEqual(answer, {"status": "done", "progress": self.publication.progress, "pct": 100})
+
+        Publication.objects.filter(pk=self.publication.pk).update(status=Publication.RUNNING, progress="Seiten", progress_pct=40)
+        page = self.client.get(reverse("publication_detail", args=[self.publication.pk])).content.decode()
+        self.assertIn('data-publish-status="', page)
+        self.assertIn('aria-valuenow="40"', page)
+        self.assertNotIn("hx-trigger=\"every", page)  # no HTML swapped in every few seconds
+
     def test_preview_inside_the_app(self):
         self.login(self.it)
         self.client.post(reverse("publication_confirm", args=[self.publication.pk]), {"kind": "preview"})

@@ -391,21 +391,25 @@ def manifest_at(target):
 def send(publication, site, target, progress=None, old=None):
     """Bring the target up to date with `site`; returns (uploaded, deleted). `old` is what is there now
     (default: what this publication last put there)."""
-    say = progress or (lambda text: None)
+    say = progress or (lambda text, part=None: None)
     target.start()
     try:
         old = previous(publication, target) if old is None else old
         new = site.files
         changed = sorted((p for p in new if old.get(p) != new[p]), key=_order)
         gone = sorted(p for p in old if p not in new and p != MANIFEST and SAFE_PATH.match(p))
+
+        def sent(n, total):
+            """`n` of `total` files are at the target (the caller keeps the page from being written too often)."""
+            say(_("%(n)s von %(total)s Dateien übertragen") % {"n": n, "total": total}, n / total if total else 1)
+
+        say(_("%(n)s Dateien werden übertragen …") % {"n": len(changed)}, 0)
         if hasattr(target, "deploy"):  # a service that takes one whole state (publish/cloud.py)
-            say(_("%(n)s Dateien werden übertragen …") % {"n": len(changed)})
-            target.deploy(site, changed, gone, manifest_bytes(site))
+            target.deploy(site, changed, gone, manifest_bytes(site), sent)
             return len(changed), len(gone)
         for n, path in enumerate(changed, 1):
-            if n % 20 == 0:
-                say(_("%(n)s von %(total)s Dateien übertragen") % {"n": n, "total": len(changed)})
             target.put(path, site.read(path))
+            sent(n, len(changed))
         target.put(MANIFEST, manifest_bytes(site))
         for path in gone:
             try:

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.text import slugify
@@ -382,6 +382,10 @@ def _active():
 @require_GET
 def publication_status(request, pk):
     publication = _pick(request, pk)
+    if request.GET.get("format") == "json":
+        # What the bar on the page polls (publish/static/publish/settings.js): only numbers and the step's text,
+        # so the box stays as it is between two polls.
+        return JsonResponse({"status": publication.status, "progress": publication.progress, "pct": publication.progress_pct})
     if request.GET.get("running") and publication.status != Publication.RUNNING:
         response = HttpResponse("")
         response["HX-Refresh"] = "true"  # the buttons (ZIP, preview, address) follow the new state

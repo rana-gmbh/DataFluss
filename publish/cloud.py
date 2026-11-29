@@ -3,7 +3,8 @@ and a DataFluss hosting (another DataFluss server, or databases.datafluss.de; pu
 standard library only, like publish/targets.py: the desktop app's sidecar brings nothing else.
 
 S3 and DataFluss hosting take file by file. Netlify, Vercel and GitHub take one whole state at a time, so they have
-`deploy(site, changed, gone, manifest)`, which publish/targets.py send() calls instead of its loop.
+`deploy(site, changed, gone, manifest, sent)`, which publish/targets.py send() calls instead of its loop; they call
+`sent(n, total)` as files go up.
 """
 import base64
 import hashlib
@@ -155,15 +156,16 @@ class NetlifyTarget(Target):
     def test(self):
         self.start()  # a deploy would replace the live site
 
-    def deploy(self, site, changed, gone, manifest):
+    def deploy(self, site, changed, gone, manifest, sent=lambda n, total: None):
         files = {path: site.read(path) for path in site.files}
         files["datafluss-manifest.json"] = manifest
         digests = {f"/{path}": hashlib.sha1(data).hexdigest() for path, data in files.items()}
         answer = self._call("POST", f"/sites/{urllib.parse.quote(self.site_id)}/deploys", body={"files": digests})
         required = set(answer.get("required") or [])
-        for path, data in files.items():
-            if digests[f"/{path}"] in required:
-                self._call("PUT", f"/deploys/{answer['id']}/files/{urllib.parse.quote(path)}", raw=data)
+        wanted = [(path, data) for path, data in files.items() if digests[f"/{path}"] in required]
+        for n, (path, data) in enumerate(wanted, 1):
+            self._call("PUT", f"/deploys/{answer['id']}/files/{urllib.parse.quote(path)}", raw=data)
+            sent(n, len(wanted))
 
 
 # ---------------------------------------------------------------- Vercel
@@ -222,14 +224,16 @@ class VercelTarget(Target):
     def _upload(self, data, digest):
         self._call("POST", "/v2/files", raw=data, headers={"x-vercel-digest": digest, "Content-Length": str(len(data))})
 
-    def deploy(self, site, changed, gone, manifest):
+    def deploy(self, site, changed, gone, manifest, sent=lambda n, total: None):
         if not changed and not gone and self.exists:
             return  # the live deployment already is this state
         files = {path: site.read(path) for path in site.files}
         files["datafluss-manifest.json"] = manifest
         digests = {path: hashlib.sha1(data).hexdigest() for path, data in files.items()}
-        for path in [*changed, "datafluss-manifest.json"]:
+        upload = [*changed, "datafluss-manifest.json"]
+        for n, path in enumerate(upload, 1):
             self._upload(files[path], digests[path])
+            sent(n, len(upload))
         body = {"name": self.project, "project": self.project, "target": "production", "projectSettings": {"framework": None},
                 "files": [{"file": path, "sha": digests[path], "size": len(data)} for path, data in files.items()]}
         by_digest = {digest: path for path, digest in digests.items()}
@@ -305,19 +309,20 @@ class GitHubTarget(Target):
                                   ok=(200, 404), accept="application/vnd.github.raw")
         return body if status == 200 else None
 
-    def deploy(self, site, changed, gone, manifest):
+    def deploy(self, site, changed, gone, manifest, sent=lambda n, total: None):
         if not changed and not gone and self.head is not None:
             return
         files = {path: site.read(path) for path in changed}
         files["datafluss-manifest.json"] = manifest
         files[".nojekyll"] = b""
-        self.deploy_files(files, gone)
+        self.deploy_files(files, gone, sent)
 
-    def deploy_files(self, files, gone):
+    def deploy_files(self, files, gone, sent=lambda n, total: None):
         entries = []
-        for path, data in files.items():
+        for n, (path, data) in enumerate(files.items(), 1):
             _status, answer = self._call("POST", "/git/blobs", {"content": base64.b64encode(data).decode(), "encoding": "base64"})
             entries.append({"path": self._path(path), "mode": "100644", "type": "blob", "sha": json.loads(answer)["sha"]})
+            sent(n, len(files))
         if self.head is not None:
             entries += [{"path": self._path(safe(path)), "mode": "100644", "type": "blob", "sha": None} for path in gone]
         tree = {"tree": entries}

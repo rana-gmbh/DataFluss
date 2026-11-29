@@ -6595,3 +6595,10 @@ msgstr ""
 "A token from Account Settings → Tokens. If the project does not exist yet, "
 "the first publish creates it. The website is then at projectname.vercel.app "
 "or the project's own domain."
+
+#, python-format
+msgid "Seiten werden erstellt: %(n)s"
+msgstr "Creating pages: %(n)s"
+
+msgid "Fortschritt"
+msgstr "Progress"

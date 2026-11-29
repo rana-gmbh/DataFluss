@@ -158,6 +158,9 @@ The protocol (`publish/hosting.py`, used by both): `Authorization: Bearer <token
 - Tests: `tests/test_publish_safety.py` (unique markers in every place that must stay private, searched in
   every file of the website) and `tests/test_publish.py`.
 - Publications are not synced: each server or computer keeps its own.
+- Progress: `Publication.progress_pct` over all steps (`service.STEPS`: data, pictures, pages, transfer; writes
+  within a step at most every 0.5 s). The box *Stand* polls `…/stand/?format=json` and moves only its bar and
+  text (`publish/static/publish/settings.js`); the page reloads when the run ends.
 - `publish/auto.py`: a publication's last change is the newest `sync.Journal` row of its tables' records,
   or of any table, field, link, file, role or record page (`marker`); `due` and `tick` decide and publish.
   `Publication.published_choice` holds the confirmed choice, role and resulting fields; `service.run`

@@ -128,15 +128,15 @@ def _prune(publication, used):
 def build(publication, progress=None, confirmed=None):
     """The whole site of a publication. Raises snapshot.Unsafe when the snapshot fails its check. With
     `confirmed`, never more fields than those (publish/service.py)."""
-    say = progress or (lambda text: None)
+    say = progress or (lambda step, part=None: None)
     say("data")
     site_data = snapshot.build(publication, confirmed)
     site = Site()
     used, mapping = set(), {}
     total = len(site_data["assets"])
     for n, asset in enumerate(site_data["assets"], 1):
-        if n % 25 == 0:
-            say(f"files {n}/{total}")
+        if n % 5 == 0 or n == total:
+            say(f"files {n}/{total}", n / total)
         try:
             name, data = _cached(publication, asset, used)
         except Exception:  # noqa: BLE001 - a broken picture is left out, the site still comes
@@ -147,19 +147,19 @@ def build(publication, progress=None, confirmed=None):
         site.add_stored(final, name, hashlib.sha256(data).hexdigest())
     _prune(publication, used)
     data = _replace({k: v for k, v in site_data.items() if k != "assets"}, mapping)
-    say("pages")
+    say("pages", 0)
     _assets(site, data)
     # Stylesheets and the script carry their content in the address, so no cache (of a browser or a web
     # space) keeps an old one after an update. The search index does not: it changes with every change of
     # data, and every page would change with it.
     data["v"] = {name.replace(".", "_"): site.files[f"_assets/{name}"][:10] for name in ("app.css", "site.css", "site.js")}
     with override(publication.language):
-        _pages(site, data)
+        _pages(site, data, say)
     site.summary = snapshot.summary(site_data)
     return site
 
 
-def _pages(site, data):
+def _pages(site, data, say=lambda step, part=None: None):
     generated = parse_date(data["generated"])
     data["generated_text"] = formats.date_format(generated, "DATE_FORMAT") if generated else data["generated"]
     search = {entry["u"]: entry["x"] for entry in data["search"]}
@@ -174,8 +174,11 @@ def _pages(site, data):
     site.add("index.html", page("publish/site/index.html", {}, ""))
     for table in data["tables"]:
         site.add(table["href"], page("publish/site/table.html", {"table": table}, "../"))
-    for record in data["pages"]:
+    total = len(data["pages"])
+    for n, record in enumerate(data["pages"], 1):
         site.add(record["path"], page("publish/site/record.html", {"page": record}, "../"))
+        if n % 10 == 0 or n == total:
+            say(f"pages {n}/{total}", n / total)
 
 
 def _assets(site, data):
