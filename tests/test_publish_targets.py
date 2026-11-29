@@ -1,4 +1,4 @@
-"""The targets of phase 3 against local stand-ins: S3, Netlify, GitHub Pages, SFTP, and DataFluss hosting
+"""The targets of phase 3 against local stand-ins: S3, Netlify, Vercel, GitHub Pages, SFTP, and DataFluss hosting
 (publish/cloud.py, publish/sftp.py, publish/hosting.py)."""
 import base64
 import hashlib
@@ -156,6 +156,88 @@ class NetlifyTests(ServiceCase):
             self.publish()
         self.assertEqual(list(uploads), ["/api/v1/deploys/deploy-1/files/index.html"])
         self.assertEqual(Fake.digests["/index.html"], hashlib.sha1(uploads["/api/v1/deploys/deploy-1/files/index.html"]).hexdigest())
+
+
+class VercelTests(ServiceCase):
+    def test_changed_files_first_then_one_production_deployment(self):
+        vercel = {"files": {}, "deploys": [], "lose": None}
+
+        def route(handler, method, path, body):
+            assert handler.headers["Authorization"] == "Bearer vercel-token"
+            query = urlsplit(handler.path).query
+            assert "teamId=team_abc" in query, query
+            if method == "GET" and path == "/v9/projects/filmclub":
+                return (200, b'{"id": "prj_1"}') if vercel["deploys"] else (404, b'{"error": {"code": "not_found"}}')
+            if method == "POST" and path == "/v2/files":
+                digest = handler.headers["x-vercel-digest"]
+                assert digest == hashlib.sha1(body).hexdigest()
+                vercel["files"][digest] = body
+                return 200, b"{}"
+            if method == "POST" and path == "/v13/deployments":
+                data = json.loads(body)
+                assert data["project"] == "filmclub" and data["target"] == "production"
+                if vercel["lose"]:  # Vercel no longer has a file the last publish sent
+                    vercel["files"].pop(vercel["lose"], None)
+                    vercel["lose"] = None
+                missing = [f["sha"] for f in data["files"] if f["sha"] not in vercel["files"]]
+                if missing:
+                    return 400, json.dumps({"error": {"code": "missing_files", "message": "Missing files", "missing": missing}}).encode()
+                vercel["deploys"].append({f["file"]: f["sha"] for f in data["files"]})
+                return 200, b'{"id": "dpl_1", "url": "filmclub-abc.vercel.app", "readyState": "BUILDING"}'
+            if method == "GET" and path == "/v13/deployments/dpl_1":
+                return 200, b'{"id": "dpl_1", "readyState": "READY"}'
+            return 404, b"{}"
+
+        Fake.route = route
+        self.use(Publication.VERCEL, {"project": "filmclub", "team": "team_abc"}, "vercel-token")
+        with mock.patch.object(cloud.VercelTarget, "API", self.url), mock.patch.object(cloud.VercelTarget, "POLL", 0):
+            self.publish()
+            first = vercel["deploys"][-1]
+            self.assertIn("index.html", first)
+            self.assertIn("datafluss-manifest.json", first)
+            self.assertTrue(any(name.startswith("_media/") for name in first))
+            uploads = sum(1 for c in Fake.calls if c[1].startswith("/v2/files"))
+            self.assertEqual(uploads, len(first))
+
+            Fake.calls = []
+            self.publish()  # nothing changed: no new deployment
+            self.assertEqual(len(vercel["deploys"]), 1)
+
+            Record.objects.get(pk=self.story.pk).recycle()
+            vercel["lose"] = first["index.html"]
+            Fake.calls = []
+            self.publish()
+        latest = vercel["deploys"][-1]
+        self.assertNotIn(f"filme/{self.story.pk}.html", latest)
+        # only the changed pages, the manifest and the lost file travel again, never the pictures
+        sent = [c for c in Fake.calls if c[1].startswith("/v2/files")]
+        self.assertLess(len(sent), len(first))
+        self.assertFalse(any(c[3] == vercel["files"].get(first[name]) for c in sent for name in first if name.startswith("_media/")))
+        self.assertNotIn("vercel-token", json.dumps([c[1] for c in Fake.calls]))
+
+    def test_a_failed_deployment_is_a_failed_publish(self):
+        def route(handler, method, path, body):
+            if path.startswith("/v9/projects/"):
+                return 200, b"{}"
+            if path == "/v2/files":
+                return 200, b"{}"
+            return 200, b'{"id": "dpl_2", "readyState": "ERROR", "errorMessage": "kaputt"}'
+
+        Fake.route = route
+        self.use(Publication.VERCEL, {"project": "", "team": ""}, "vercel-token")
+        with mock.patch.object(cloud.VercelTarget, "API", self.url):
+            service.start(Publication.objects.get(pk=self.publication.pk), service.PUBLISH)
+        publication = Publication.objects.get(pk=self.publication.pk)
+        self.assertEqual(publication.status, Publication.FAILED)
+        self.assertIn("kaputt", publication.error)
+        # without a project name the publication's short name is the project
+        self.assertTrue(any(c[1].startswith(f"/v9/projects/{publication.slug}") for c in Fake.calls))
+
+    def test_project_names_vercel_takes(self):
+        with self.assertRaisesMessage(ValidationError, "Kleinbuchstaben"):
+            cloud.VercelTarget("Mein Projekt", "", "t")
+        with self.assertRaisesMessage(ValidationError, "Token"):
+            cloud.VercelTarget("filmclub", "", "")
 
 
 class GitHubTests(ServiceCase):

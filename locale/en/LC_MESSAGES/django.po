@@ -6543,3 +6543,55 @@ msgstr "New website for another device"
 
 msgid "Diese Website ist mit einem Passwort geschützt."
 msgstr "This website is protected with a password."
+
+msgid "Alle Tabellen und Felder auswählen"
+msgstr "Select all tables and fields"
+
+msgid "Nichts auswählen"
+msgstr "Select nothing"
+
+msgid "Alle Felder"
+msgstr "All fields"
+
+msgid "Keine Felder"
+msgstr "No fields"
+
+msgid "Vercel: Bitte Projekt und Token angeben."
+msgstr "Vercel: please enter the project and a token."
+
+msgid ""
+"Vercel: Der Projektname besteht aus Kleinbuchstaben, Ziffern, Punkt, "
+"Unterstrich und Bindestrich."
+msgstr ""
+"Vercel: a project name consists of lower-case letters, digits, dots, "
+"underscores and hyphens."
+
+msgid ""
+"Vercel: Bitte die Team-ID (team_…) oder den Kurznamen des Teams angeben."
+msgstr "Vercel: please enter the team ID (team_…) or the team's short name."
+
+#, python-format
+msgid "Vercel antwortet mit %(code)s: %(detail)s"
+msgstr "Vercel answers with %(code)s: %(detail)s"
+
+#, python-format
+msgid "Vercel: Die Bereitstellung ist fehlgeschlagen (%(detail)s)."
+msgstr "Vercel: the deployment failed (%(detail)s)."
+
+msgid "Projekt"
+msgstr "Project"
+
+msgid "Team (optional)"
+msgstr "Team (optional)"
+
+msgid "team_… oder Kurzname"
+msgstr "team_… or short name"
+
+msgid ""
+"Ein Token aus Account Settings → Tokens. Gibt es das Projekt noch nicht, "
+"legt die erste Veröffentlichung es an. Die Website steht dann unter "
+"projektname.vercel.app oder der Domain des Projekts."
+msgstr ""
+"A token from Account Settings → Tokens. If the project does not exist yet, "
+"the first publish creates it. The website is then at projectname.vercel.app "
+"or the project's own domain."

@@ -9,17 +9,24 @@
 <div class="grid lg:grid-cols-3 gap-4 items-start">
 <div class="lg:col-span-2 space-y-4">
 
-  <form method="post" class="surface p-5 space-y-4" aria-labelledby="pub-content">{% csrf_token %}<input type="hidden" name="section" value="content">
+  <form method="post" class="surface p-5 space-y-4" aria-labelledby="pub-content" x-data>{% csrf_token %}<input type="hidden" name="section" value="content">
     <div><h2 id="pub-content" class="font-semibold">{% translate "Inhalt" %}</h2>
       <p class="muted text-[12.5px]">{% blocktranslate trimmed %}Angeboten wird nur, was die Rolle der Veröffentlichung sehen darf. Neue Felder und Tabellen kommen nie von selbst dazu. Geheime Felder, der Änderungsverlauf sowie Personen und Geräte werden nie veröffentlicht.{% endblocktranslate %}</p></div>
+    {% if offer %}<div class="flex flex-wrap gap-2">{# sets every table and every field it may offer; saved only with "Inhalt speichern" #}
+      <button type="button" class="btn btn-sm" @click="$dispatch('pub-all', true)">{% icon 'check' %}{% translate "Alle Tabellen und Felder auswählen" %}</button>
+      <button type="button" class="btn btn-sm btn-ghost" @click="$dispatch('pub-all', false)">{% translate "Nichts auswählen" %}</button></div>{% endif %}
     {% for t in offer %}
-    <fieldset class="rounded-lg p-3 space-y-3" style="border: 1px solid var(--line)" x-data="{ on: {% if t.chosen %}true{% else %}false{% endif %} }">
+    <fieldset class="rounded-lg p-3 space-y-3" style="border: 1px solid var(--line)" x-data="{ on: {% if t.chosen %}true{% else %}false{% endif %}, fields(value) { $el.querySelectorAll('input[data-field]:not(:disabled)').forEach((box) => { box.checked = value }) } }"
+      @pub-all.window="on = $event.detail; fields($event.detail)">
       <legend class="sr-only">{{ t.table.display_name }}</legend>
       <label class="flex items-center gap-2 font-medium cursor-pointer"><input type="checkbox" class="h-4 w-4 accent-[var(--accent)]" name="t:{{ t.table.key }}" value="1" x-model="on">{% icon t.table.icon 'text-[var(--accent)]' %}{{ t.table.display_name }}</label>
       <div x-show="on" x-cloak class="space-y-3 pl-6">
+        {% if t.fields|length > 1 %}<div class="flex gap-3 text-[12px]">
+          <button type="button" class="text-[var(--accent)] hover:underline" @click="fields(true)">{% translate "Alle Felder" %}</button>
+          <button type="button" class="muted hover:underline" @click="fields(false)">{% translate "Keine Felder" %}</button></div>{% endif %}
         <div class="flex flex-wrap gap-x-4 gap-y-1.5">
           {% for f in t.fields %}<label class="flex items-center gap-1.5 text-[13px]{% if f.locked %} muted{% endif %}" {% if f.locked %}title="{% translate 'Der Titel kommt immer mit.' %}"{% endif %}>
-            <input type="checkbox" class="accent-[var(--accent)]" name="f:{{ t.table.key }}" value="{{ f.field.key }}" {% if f.chosen %}checked{% endif %} {% if f.locked %}disabled checked{% endif %}>{{ f.field.display_label }} <span class="muted text-[11px]">{{ f.field.type_label }}</span></label>{% endfor %}
+            <input type="checkbox" class="accent-[var(--accent)]" data-field name="f:{{ t.table.key }}" value="{{ f.field.key }}" {% if f.chosen %}checked{% endif %} {% if f.locked %}disabled checked{% endif %}>{{ f.field.display_label }} <span class="muted text-[11px]">{{ f.field.type_label }}</span></label>{% endfor %}
         </div>
         <div class="flex flex-wrap items-center gap-4 text-[13px]">
           {% if t.gallery %}<div class="segmented" role="group" aria-label="{% translate 'Ansicht' %}">

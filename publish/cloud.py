@@ -1,8 +1,8 @@
-"""Targets that are services on the web (docs/publish.md "Ziele"): S3-compatible storage, Netlify, GitHub Pages,
+"""Targets that are services on the web (docs/publish.md "Ziele"): S3-compatible storage, Netlify, Vercel, GitHub Pages,
 and a DataFluss hosting (another DataFluss server, or databases.datafluss.de; publish/hosting.py). Python's
 standard library only, like publish/targets.py: the desktop app's sidecar brings nothing else.
 
-S3 and DataFluss hosting take file by file. Netlify and GitHub take one whole state at a time, so they have
+S3 and DataFluss hosting take file by file. Netlify, Vercel and GitHub take one whole state at a time, so they have
 `deploy(site, changed, gone, manifest)`, which publish/targets.py send() calls instead of its loop.
 """
 import base64
@@ -10,6 +10,8 @@ import hashlib
 import hmac
 import json
 import mimetypes
+import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -162,6 +164,100 @@ class NetlifyTarget(Target):
         for path, data in files.items():
             if digests[f"/{path}"] in required:
                 self._call("PUT", f"/deploys/{answer['id']}/files/{urllib.parse.quote(path)}", raw=data)
+
+
+# ---------------------------------------------------------------- Vercel
+
+class VercelTarget(Target):
+    """A project at Vercel, with an access token (and a team when the project belongs to one). Each publish is a
+    production deployment of every file by its SHA-1: files Vercel does not have yet are uploaded first, so an
+    unchanged picture is never sent again. The site is at <project>.vercel.app or the project's own domain."""
+
+    API = "https://api.vercel.com"
+    NAME = re.compile(r"^[a-z0-9._-]{1,100}$")
+    WAIT, POLL = 120, 2  # seconds until a deployment should be ready; a static one without a build takes a few
+
+    def __init__(self, project, team, token):
+        self.project = (project or "").strip().lower()
+        self.team = (team or "").strip()
+        self.token = token or ""
+        if not self.project or not self.token:
+            raise ValidationError(_("Vercel: Bitte Projekt und Token angeben."))
+        if not self.NAME.match(self.project) or "---" in self.project:
+            raise ValidationError(_("Vercel: Der Projektname besteht aus Kleinbuchstaben, Ziffern, Punkt, Unterstrich und Bindestrich."))
+        if self.team and not SAFE_PATH.match(self.team):
+            raise ValidationError(_("Vercel: Bitte die Team-ID (team_…) oder den Kurznamen des Teams angeben."))
+        self.url, self.exists = "", False
+
+    def _query(self, **extra):
+        query = dict(extra)
+        if self.team:
+            query["teamId" if self.team.startswith("team_") else "slug"] = self.team
+        return f"?{urllib.parse.urlencode(query)}" if query else ""
+
+    def _call(self, method, path, body=None, raw=None, headers=None, ok=(200, 201), query=None):
+        sent = {"Authorization": f"Bearer {self.token}", **(headers or {})}
+        data = None
+        if body is not None:
+            data, sent["Content-Type"] = json.dumps(body).encode(), "application/json"
+        elif raw is not None:
+            data, sent["Content-Type"] = raw, "application/octet-stream"
+        status, answer = _http(method, f"{self.API}{path}{self._query(**(query or {}))}", data=data, headers=sent, ok=ok, name="Vercel")
+        try:
+            return status, json.loads(answer) if answer and answer[:1] in (b"{", b"[") else {}
+        except ValueError:
+            return status, {}
+
+    def start(self):
+        # A project that does not exist yet is made by the first deployment; a wrong token or team stops here.
+        status, _answer = self._call("GET", f"/v9/projects/{urllib.parse.quote(self.project)}", ok=(200, 404))
+        self.exists = status == 200
+
+    def read(self, path):
+        return None  # each deployment lists every file; Vercel keeps the ones it has
+
+    def test(self):
+        self.start()  # a deployment would replace the live site
+
+    def _upload(self, data, digest):
+        self._call("POST", "/v2/files", raw=data, headers={"x-vercel-digest": digest, "Content-Length": str(len(data))})
+
+    def deploy(self, site, changed, gone, manifest):
+        if not changed and not gone and self.exists:
+            return  # the live deployment already is this state
+        files = {path: site.read(path) for path in site.files}
+        files["datafluss-manifest.json"] = manifest
+        digests = {path: hashlib.sha1(data).hexdigest() for path, data in files.items()}
+        for path in [*changed, "datafluss-manifest.json"]:
+            self._upload(files[path], digests[path])
+        body = {"name": self.project, "project": self.project, "target": "production", "projectSettings": {"framework": None},
+                "files": [{"file": path, "sha": digests[path], "size": len(data)} for path, data in files.items()]}
+        by_digest = {digest: path for path, digest in digests.items()}
+        for attempt in range(2):
+            status, answer = self._call("POST", "/v13/deployments", body=body, ok=(200, 201, 400),
+                                        query={"skipAutoDetectionConfirmation": "1"})
+            error = answer.get("error") or {}
+            missing = [d for d in error.get("missing") or [] if d in by_digest]
+            if status != 400:
+                break
+            if error.get("code") != "missing_files" or not missing or attempt:
+                raise ValidationError(_("Vercel antwortet mit %(code)s: %(detail)s") % {"code": status, "detail": error.get("message") or ""})
+            for digest in missing:  # files Vercel no longer had, though the last publish sent them
+                self._upload(files[by_digest[digest]], digest)
+        self.url = answer.get("url") or ""
+        self._wait(answer)
+
+    def _wait(self, answer):
+        """Until the deployment is ready, so a failed one shows as failed instead of as published."""
+        deadline = time.monotonic() + self.WAIT
+        while (answer.get("readyState") or "READY") not in ("READY", "ERROR", "CANCELED"):
+            if time.monotonic() > deadline:
+                return  # it goes on at Vercel; the next publish sees how it ended
+            time.sleep(self.POLL)
+            _status, answer = self._call("GET", f"/v13/deployments/{urllib.parse.quote(answer['id'])}")
+        if answer.get("readyState") in ("ERROR", "CANCELED"):
+            detail = answer.get("errorMessage") or answer.get("readyState")
+            raise ValidationError(_("Vercel: Die Bereitstellung ist fehlgeschlagen (%(detail)s).") % {"detail": detail})
 
 
 # ---------------------------------------------------------------- GitHub Pages

@@ -15,7 +15,8 @@ three parts:
 
 - **Inhalt:** the tables and, for each, the fields to publish, list or gallery, and whether files (PDFs and
   other attachments) can be downloaded. Pictures of chosen picture fields always come along. The title of a
-  record is always published.
+  record is always published. **Alle Tabellen und Felder auswählen** ticks everything the role may see
+  (saved only with **Inhalt speichern**); each table also has **Alle Felder** / **Keine Felder**.
 - **Ziel:** where the website goes (see *Targets*).
 - **Einstellungen:** name, short name (used in the address on a server), language, the role, and whether
   search engines may list the website.
@@ -93,6 +94,7 @@ show. If it finds anything else, the publish stops and nothing is sent.
 | SFTP | A folder on a server reached by SSH | Password or private SSH key (without passphrase). The server's key is trusted on first use and then held to. |
 | S3-kompatibel | A bucket of AWS S3, Hetzner Object Storage, Cloudflare R2, MinIO … | Endpoint, region, bucket, optional folder, access key and secret. Serving the bucket as a website is set up at the provider. |
 | Netlify | A Netlify site | Site ID and a personal access token. Each publish is a deploy; Netlify asks only for files it does not have. |
+| Vercel | A Vercel project, at `<project>.vercel.app` or its own domain | Project name (default: the short name; made by the first publish if it does not exist), optional team (`team_…` ID or short name) and an access token. Each publish is one production deployment; only changed files are uploaded, and nothing is deployed when nothing changed. |
 | GitHub Pages | A branch (default `gh-pages`) and optional folder of a repository | A token with write access to the repository's contents. One commit per publish, with `.nojekyll`. |
 
 Passwords of a target are stored encrypted with the database's key and are never shown again. **Gespeichertes
@@ -162,7 +164,7 @@ The protocol (`publish/hosting.py`, used by both): `Authorization: Bearer <token
   caps a publish to those fields and shrinks them when the role sees less.
 - `publish/api.py` (`sync/v1/publish/list|run`, device token) and `publish/remote.py` serve a connected
   computer. Both names are in `core/middleware.py PUBLIC_NAMES`.
-- `publish/cloud.py` (S3 with its own SigV4 signature, Netlify, GitHub, hosting), `publish/sftp.py` (paramiko),
+- `publish/cloud.py` (S3 with its own SigV4 signature, Netlify, Vercel, GitHub, hosting), `publish/sftp.py` (paramiko),
   `publish/guard.py` (the password), `publish/hosting.py` + `publish/hosting_api.py` (hosting). Targets that take a
   whole state at once have `deploy(site, changed, gone, manifest)`; `targets.send` calls it instead of its loop.
 - The template site's part of hosting is `web/seiten/` (docs/website.md).

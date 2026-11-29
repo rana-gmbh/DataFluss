@@ -319,7 +319,7 @@ def target_for(publication):
     if kind == Publication.FTP:
         return FtpTarget(config.get("host"), config.get("port"), config.get("user"), password(publication), config.get("path"),
                          tls=config.get("tls", True) is not False)
-    if kind in (Publication.S3, Publication.NETLIFY, Publication.GITHUB, Publication.HOSTING):
+    if kind in (Publication.S3, Publication.NETLIFY, Publication.VERCEL, Publication.GITHUB, Publication.HOSTING):
         from . import cloud
 
         if kind == Publication.S3:
@@ -327,6 +327,8 @@ def target_for(publication):
                                   config.get("key_id"), password(publication))
         if kind == Publication.NETLIFY:
             return cloud.NetlifyTarget(config.get("site_id"), password(publication))
+        if kind == Publication.VERCEL:
+            return cloud.VercelTarget(config.get("project") or publication.slug, config.get("team"), password(publication))
         if kind == Publication.GITHUB:
             return cloud.GitHubTarget(config.get("repo"), config.get("branch"), config.get("folder"), password(publication))
         return cloud.HostingTarget(config.get("url"), password(publication))

@@ -13,11 +13,11 @@ from django.utils.translation import gettext_lazy as _
 
 class Publication(models.Model):
     ZIP, FOLDER, SERVER, WEBDAV, FTP = "zip", "folder", "server", "webdav", "ftp"
-    SFTP, S3, NETLIFY, GITHUB, HOSTING = "sftp", "s3", "netlify", "github", "hosting"
-    TARGETS = (ZIP, FOLDER, SERVER, HOSTING, WEBDAV, FTP, SFTP, S3, NETLIFY, GITHUB)
+    SFTP, S3, NETLIFY, VERCEL, GITHUB, HOSTING = "sftp", "s3", "netlify", "vercel", "github", "hosting"
+    TARGETS = (ZIP, FOLDER, SERVER, HOSTING, WEBDAV, FTP, SFTP, S3, NETLIFY, VERCEL, GITHUB)
     TARGET_CHOICES = [(ZIP, _("ZIP-Datei")), (FOLDER, _("Ordner")), (SERVER, _("Dieser Server")), (HOSTING, _("DataFluss-Hosting")),
                       (WEBDAV, "WebDAV"), (FTP, "FTP / FTPS"), (SFTP, "SFTP"), (S3, _("S3-kompatibel")), (NETLIFY, "Netlify"),
-                      (GITHUB, "GitHub Pages")]
+                      (VERCEL, "Vercel"), (GITHUB, "GitHub Pages")]
     IDLE, RUNNING, DONE, FAILED = "idle", "running", "done", "failed"
     OFF, CHANGES, DAILY = "off", "changes", "daily"
     AUTO_CHOICES = [(OFF, _("Nur von Hand")), (CHANGES, _("Nach Änderungen")), (DAILY, _("Täglich"))]

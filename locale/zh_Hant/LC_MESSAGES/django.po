@@ -6304,3 +6304,52 @@ msgstr "為另一台裝置新增網站"
 
 msgid "Diese Website ist mit einem Passwort geschützt."
 msgstr "此網站受密碼保護。"
+
+msgid "Alle Tabellen und Felder auswählen"
+msgstr "選擇所有表格和欄位"
+
+msgid "Nichts auswählen"
+msgstr "全部取消選擇"
+
+msgid "Alle Felder"
+msgstr "所有欄位"
+
+msgid "Keine Felder"
+msgstr "不選欄位"
+
+msgid "Vercel: Bitte Projekt und Token angeben."
+msgstr "Vercel：請填寫專案和權杖。"
+
+msgid ""
+"Vercel: Der Projektname besteht aus Kleinbuchstaben, Ziffern, Punkt, "
+"Unterstrich und Bindestrich."
+msgstr "Vercel：專案名稱只能包含小寫字母、數字、點、底線和連字號。"
+
+msgid ""
+"Vercel: Bitte die Team-ID (team_…) oder den Kurznamen des Teams angeben."
+msgstr "Vercel：請填寫團隊 ID（team_…）或團隊簡稱。"
+
+#, python-format
+msgid "Vercel antwortet mit %(code)s: %(detail)s"
+msgstr "Vercel 回應 %(code)s：%(detail)s"
+
+#, python-format
+msgid "Vercel: Die Bereitstellung ist fehlgeschlagen (%(detail)s)."
+msgstr "Vercel：部署失敗（%(detail)s）。"
+
+msgid "Projekt"
+msgstr "專案"
+
+msgid "Team (optional)"
+msgstr "團隊（選填）"
+
+msgid "team_… oder Kurzname"
+msgstr "team_… 或簡稱"
+
+msgid ""
+"Ein Token aus Account Settings → Tokens. Gibt es das Projekt noch nicht, "
+"legt die erste Veröffentlichung es an. Die Website steht dann unter "
+"projektname.vercel.app oder der Domain des Projekts."
+msgstr ""
+"權杖可在 Account Settings → Tokens 中建立。如果專案尚不存在，第一次發布時會自動建立。網站隨後位於 "
+"projectname.vercel.app 或專案自己的網域。"

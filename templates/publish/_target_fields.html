@@ -26,6 +26,11 @@
 <div x-show="target === 'netlify'" x-cloak>
   <label class="label" for="pub-site-id">{% translate "Site-ID (unter Site configuration → Site details)" %}</label><input id="pub-site-id" class="input mono" name="site_id" value="{% if p.target == 'netlify' %}{{ config.site_id }}{% endif %}" :disabled="target !== 'netlify'">
 </div>
+<div x-show="target === 'vercel'" x-cloak class="grid sm:grid-cols-2 gap-3">
+  <div><label class="label" for="pub-vercel-project">{% translate "Projekt" %}</label><input id="pub-vercel-project" class="input mono" name="project" value="{% if p.target == 'vercel' %}{{ config.project }}{% endif %}" placeholder="{{ p.slug }}" maxlength="100" pattern="[a-z0-9._\-]+" :disabled="target !== 'vercel'"></div>
+  <div><label class="label" for="pub-vercel-team">{% translate "Team (optional)" %}</label><input id="pub-vercel-team" class="input mono" name="team" placeholder="{% translate 'team_… oder Kurzname' %}" value="{% if p.target == 'vercel' %}{{ config.team }}{% endif %}" autocomplete="off" :disabled="target !== 'vercel'"></div>
+  <p class="sm:col-span-2 muted text-[12px]">{% translate "Ein Token aus Account Settings → Tokens. Gibt es das Projekt noch nicht, legt die erste Veröffentlichung es an. Die Website steht dann unter projektname.vercel.app oder der Domain des Projekts." %}</p>
+</div>
 <div x-show="target === 'github'" x-cloak class="grid sm:grid-cols-2 gap-3">
   <div class="sm:col-span-2"><label class="label" for="pub-repo">{% translate "Repository (Besitzer/Name)" %}</label><input id="pub-repo" class="input mono" name="repo" value="{% if p.target == 'github' %}{{ config.repo }}{% endif %}" placeholder="filmclub/website" :disabled="target !== 'github'"></div>
   <div><label class="label" for="pub-branch">{% translate "Branch" %}</label><input id="pub-branch" class="input mono" name="branch" value="{% if p.target == 'github' %}{{ config.branch }}{% else %}gh-pages{% endif %}" :disabled="target !== 'github'"></div>
@@ -36,8 +41,8 @@
   <label class="label" for="pub-host-url">{% translate "Adresse" %}</label><input id="pub-host-url" class="input mono" name="url" value="{% if p.target == 'hosting' %}{{ config.url }}{% endif %}" placeholder="https://databases.datafluss.de" :disabled="target !== 'hosting'">
   <p class="muted text-[12px] mt-1">{% translate "Die Website legen Sie dort an: auf datafluss.de unter „Websites“, auf einem DataFluss-Server unter Veröffentlichen → Websites von anderen Geräten. Dort steht auch der Token." %}</p>
 </div>
-<div x-show="['webdav', 'ftp', 'sftp', 's3', 'netlify', 'github', 'hosting'].includes(target)" x-cloak>
-  <label class="label" for="pub-password" x-text="{ s3: '{{ _('Geheimer Schlüssel (Secret Access Key)')|escapejs }}', netlify: '{{ _('Token')|escapejs }}', github: '{{ _('Token')|escapejs }}', hosting: '{{ _('Token')|escapejs }}' }[target] || (target === 'sftp' && auth === 'key' ? '{{ _('Privater SSH-Schlüssel')|escapejs }}' : '{{ _('Passwort')|escapejs }}')">{% translate "Passwort" %}</label>
+<div x-show="['webdav', 'ftp', 'sftp', 's3', 'netlify', 'vercel', 'github', 'hosting'].includes(target)" x-cloak>
+  <label class="label" for="pub-password" x-text="{ s3: '{{ _('Geheimer Schlüssel (Secret Access Key)')|escapejs }}', netlify: '{{ _('Token')|escapejs }}', vercel: '{{ _('Token')|escapejs }}', github: '{{ _('Token')|escapejs }}', hosting: '{{ _('Token')|escapejs }}' }[target] || (target === 'sftp' && auth === 'key' ? '{{ _('Privater SSH-Schlüssel')|escapejs }}' : '{{ _('Passwort')|escapejs }}')">{% translate "Passwort" %}</label>
   <input id="pub-password" class="input" name="password" type="password" autocomplete="new-password" placeholder="{% if has_password %}{% translate 'Leer lassen, um das gespeicherte zu behalten' %}{% endif %}" x-show="!(target === 'sftp' && auth === 'key')" :disabled="target === 'sftp' && auth === 'key'">
   <textarea class="input mono text-[12px]" name="password" rows="4" autocomplete="off" spellcheck="false" placeholder="{% if has_password %}{% translate 'Leer lassen, um den gespeicherten zu behalten' %}{% else %}-----BEGIN OPENSSH PRIVATE KEY-----{% endif %}" x-show="target === 'sftp' && auth === 'key'" x-cloak :disabled="!(target === 'sftp' && auth === 'key')"></textarea>
   <p class="muted text-[12px] mt-1">{% translate "Wird verschlüsselt gespeichert und nie angezeigt." %}</p>

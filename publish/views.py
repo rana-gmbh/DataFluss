@@ -34,7 +34,8 @@ def _targets():
     names = {Publication.ZIP: _("ZIP-Datei"), Publication.FOLDER: _("Ordner auf diesem Computer"),
              Publication.SERVER: _("Auf diesem Server (/p/…)"), Publication.HOSTING: _("DataFluss-Hosting (datafluss.de oder anderer Server)"),
              Publication.WEBDAV: _("WebDAV"), Publication.FTP: _("FTP / FTPS"), Publication.SFTP: "SFTP",
-             Publication.S3: _("S3-kompatibel"), Publication.NETLIFY: "Netlify", Publication.GITHUB: "GitHub Pages"}
+             Publication.S3: _("S3-kompatibel"), Publication.NETLIFY: "Netlify", Publication.VERCEL: "Vercel",
+             Publication.GITHUB: "GitHub Pages"}
     hidden = {Publication.SERVER} if plan.is_client() else {Publication.FOLDER}
     return [(key, names[key]) for key in Publication.TARGETS if key not in hidden]
 
@@ -220,6 +221,8 @@ def _save(request, publication):
             config = {name: (post.get(name) or "").strip()[:300] for name in ("endpoint", "region", "bucket", "prefix", "key_id")}
         elif kind == Publication.NETLIFY:
             config = {"site_id": (post.get("site_id") or "").strip()[:100]}
+        elif kind == Publication.VERCEL:
+            config = {"project": (post.get("project") or "").strip().lower()[:100], "team": (post.get("team") or "").strip()[:100]}
         elif kind == Publication.GITHUB:
             config = {"repo": (post.get("repo") or "").strip()[:200], "branch": (post.get("branch") or "gh-pages").strip()[:100],
                       "folder": (post.get("folder") or "").strip()[:200]}
