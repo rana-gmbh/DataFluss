@@ -10,7 +10,7 @@ from core import fieldtypes as ft
 from masks import i18n, safe
 from masks.models import Mask, MaskVersion
 
-from . import links, services
+from . import links, markdown, services
 
 # Blocks a record page may hold, besides fields and notes. Links and attachments follow with their step.
 BLOCKS = {"history": (gettext_lazy("Änderungsverlauf"), "history")}
@@ -100,6 +100,8 @@ def _field_entry(item, record, field, user, editable):
         entry.update(targets=links.backlink_targets(record, field, user), multiple=True,
                      editable=editable and links.backlink_may_change(user, field),
                      picker_url=f"{base}verknuepfung/{field.key}/suche/", link_url=f"{base}verknuepfung/{field.key}/")
+    elif field.type == "textarea" and markdown.is_formatted(field):
+        entry.update(markdown=True, html=markdown.render(entry["value"], wiki=markdown.resolver(record)))
     elif field.type in ("file", "image"):
         entry.update(files=[{"id": str(a.pk), "name": a.name, "size": a.size, "url": f"{base}datei/{a.pk}/"} for a in links.files(record, field)],
                      files_url=f"{base}dateien/{field.key}/")

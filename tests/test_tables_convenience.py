@@ -278,7 +278,7 @@ class LibraryTemplateTests(TableCase):
 
         self.login(self.it)
         cards = self.client.get(reverse("table_blueprints")).context["rows"]
-        self.assertEqual([c["id"] for c in cards], ["filme", "buecherei", "termine", "inventar"])  # in their order
+        self.assertEqual([c["id"] for c in cards], ["filme", "buecherei", "termine", "inventar", "wiki"])  # in their order
         self.client.post(reverse("table_blueprints"), {"template": "inventar"})
         self.assertEqual([c["id"] for c in self.client.get(reverse("table_blueprints")).context["rows"]], ["inventar"])
         self.client.post(reverse("table_blueprints"), {"template": "termine"})  # never mixed with another

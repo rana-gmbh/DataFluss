@@ -512,8 +512,9 @@ def _export_look(look, fields):
         out["layout"] = look["layout"]
     if look.get("shape") in tc.SHAPES:
         out["shape"] = look["shape"]
-    if isinstance(look.get("tmdb"), dict):
-        out["tmdb"] = json.loads(json.dumps(look["tmdb"]))
+    for service in ("tmdb", "wikipedia"):
+        if isinstance(look.get(service), dict):
+            out[service] = json.loads(json.dumps(look[service]))
     return out
 
 

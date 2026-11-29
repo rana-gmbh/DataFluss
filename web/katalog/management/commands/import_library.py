@@ -8,7 +8,7 @@ from katalog import services
 from katalog.models import Template, Version
 from tables import template_check as tc
 
-CATEGORY = {"filme": "sammlung", "buecherei": "bildung", "termine": "verein", "inventar": "arbeit"}
+CATEGORY = {"filme": "sammlung", "buecherei": "bildung", "termine": "verein", "inventar": "arbeit", "wiki": "sammlung"}
 
 
 class Command(BaseCommand):

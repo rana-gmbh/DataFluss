@@ -13,6 +13,7 @@ from vault import crypto
 from .models import EDIT, NONE, READ, RIGHTS, Field, Record, Table
 
 MAX_TEXT = 10_000
+MAX_FORMATTED = 300_000  # a formatted multi-line field (tables/markdown.py): an article taken from Wikipedia is long
 # Types whose value lives in Record.values; links and files have rows of their own (tables/links.py).
 VALUE_TYPES = [(key, label) for key, label in ft.choices() if ft.TYPES[key].storage == "value"]
 # Every type a field of a table may have.
@@ -184,8 +185,9 @@ def _assign(record, field, raw):
         raise ValidationError(_("%(field)s kann hier nicht eingegeben werden.") % {"field": field.display_label})
     if field.type == "secret" and raw == ft.MASKED:
         return  # the masked placeholder came back unchanged
-    if isinstance(raw, str) and len(raw) > MAX_TEXT:
-        raise ValidationError(_("%(field)s: höchstens %(n)s Zeichen.") % {"field": field.display_label, "n": MAX_TEXT})
+    limit = MAX_FORMATTED if field.type == "textarea" and (field.config or {}).get("format") == "markdown" else MAX_TEXT
+    if isinstance(raw, str) and len(raw) > limit:
+        raise ValidationError(_("%(field)s: höchstens %(n)s Zeichen.") % {"field": field.display_label, "n": limit})
     cleaned = ft.clean(field, raw)
     values = dict(record.values or {})
     if cleaned in (None, "", []):
@@ -304,7 +306,8 @@ def formula_config(table, data, field_key=None):
 
 
 def clean_config(type_, data, table=None):
-    """The type's settings from a form (number: decimals, unit, min, max; links and files: tables/links.py)."""
+    """The type's settings from a form (number: decimals, unit, min, max; textarea: format, tables/markdown.py;
+    links and files: tables/links.py)."""
     if type_ in ("link", "file", "image"):
         from . import links
 
@@ -313,6 +316,8 @@ def clean_config(type_, data, table=None):
         return formula_config(table, data)
     if type_ == "rating":
         return rating_config(data)
+    if type_ == "textarea":
+        return {"format": "markdown"} if data.get("format") == "markdown" else {}
     if type_ != "number":
         return {}
     config = {}
@@ -456,7 +461,7 @@ def edit_field(field, data, scope, request=None):
         field.options = _edited_options(field, request, scope)
         if not field.options:
             raise ValidationError(_("Bitte mindestens eine Option angeben."))
-    if field.type in ("number", "rating"):
+    if field.type in ("number", "rating", "textarea"):
         field.config = clean_config(field.type, data)
     elif field.type in ("link", "file", "image"):
         field.config = _changed_link_config(field, data)

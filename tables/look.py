@@ -2,11 +2,11 @@
 
     {"cover": "f_poster", "backdrop": "f_hintergrund", "subtitle": ["f_jahr", "f_art"], "flag": "f_status",
      "rating": "f_bewertung", "text": "f_handlung", "layout": "gallery", "shape": "poster",
-     "tmdb": {"fields": {…}}}
+     "tmdb": {"fields": {…}}, "wikipedia": {"fields": {…}}}
 
 The cover (an image field) makes the list offer a gallery and gives the record page a head; the backdrop is
 the picture behind that head (without one, the cover is shown blurred). Subtitle fields, a flag (a choice
-shown on the card) and a rating join the title. "tmdb" belongs to tables/tmdb.py. Everything is optional
+shown on the card) and a rating join the title. "tmdb" belongs to tables/tmdb.py, "wikipedia" to tables/wikipedia.py. Everything is optional
 and refers to fields by key; a field that is gone, archived, of another type or hidden for the role is
 left out, so the look never shows more than the record page would.
 """
@@ -109,7 +109,7 @@ def head(record, user, editable):
 
 
 def clean(table, data):
-    """The look from the table's settings form; what tables/tmdb.py keeps there stays."""
+    """The look from the table's settings form; what tables/tmdb.py and tables/wikipedia.py keep there stays."""
     fields = {f.key: f for f in services.fields_of(table)}
 
     def field_of(name, types):
@@ -120,7 +120,7 @@ def clean(table, data):
             raise ValidationError(_("Unbekanntes Feld."))
         return key
 
-    look = {k: v for k, v in (table.look or {}).items() if k == "tmdb"}
+    look = {k: v for k, v in (table.look or {}).items() if k in ("tmdb", "wikipedia")}
     for name, types in (("cover", ("image",)), ("backdrop", ("image",)), ("flag", ("choice",)), ("rating", ("rating",)), ("text", TEXT_TYPES)):
         if key := field_of(name, types):
             look[name] = key

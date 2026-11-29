@@ -1,0 +1,37 @@
+{% load i18n ui %}{# A formatted multi-line field (tables/markdown.py): shown formatted; "Bearbeiten" opens the Markdown with a toolbar (static/js/record.js markdownField). #}
+<div class="md-field" id="f-{{ item.fd.key }}-box" x-data="markdownField('{{ item.fd.key }}')">
+  {% if item.editable %}
+  <div class="md-toolbar" x-show="editing" x-cloak role="toolbar" aria-label="{% translate 'Formatierung' %}" aria-controls="f-{{ item.fd.key }}">
+    {% translate "Fett (⌘B)" as t_bold %}{% translate "Kursiv (⌘I)" as t_italic %}{% translate "Unterstrichen (⌘U)" as t_under %}{% translate "Durchgestrichen" as t_strike %}
+    {% translate "Überschrift" as t_heading %}{% translate "Liste" as t_list %}{% translate "Nummerierte Liste" as t_ordered %}{% translate "Zitat" as t_quote %}
+    {% translate "Link (⌘K)" as t_link %}{% translate "Link zu einem anderen Artikel" as t_wiki %}
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="wrap('**')" title="{{ t_bold }}" aria-label="{{ t_bold }}">{% icon 'bold' %}</button>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="wrap('*')" title="{{ t_italic }}" aria-label="{{ t_italic }}">{% icon 'italic' %}</button>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="wrap('++')" title="{{ t_under }}" aria-label="{{ t_under }}">{% icon 'underline' %}</button>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="wrap('~~')" title="{{ t_strike }}" aria-label="{{ t_strike }}">{% icon 'strikethrough' %}</button>
+    <span class="md-toolbar-gap" aria-hidden="true"></span>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="heading()" title="{{ t_heading }}" aria-label="{{ t_heading }}">{% icon 'heading' %}</button>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="lines('- ')" title="{{ t_list }}" aria-label="{{ t_list }}">{% icon 'list' %}</button>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="lines('1. ')" title="{{ t_ordered }}" aria-label="{{ t_ordered }}">{% icon 'list-ordered' %}</button>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="lines('> ')" title="{{ t_quote }}" aria-label="{{ t_quote }}">{% icon 'quote' %}</button>
+    <span class="md-toolbar-gap" aria-hidden="true"></span>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="openLink('web')" title="{{ t_link }}" aria-label="{{ t_link }}">{% icon 'link' %}</button>
+    <button type="button" class="btn btn-ghost btn-icon" @mousedown.prevent @click="openLink('wiki')" title="{{ t_wiki }}" aria-label="{{ t_wiki }}">{% icon 'book' %}</button>
+    <span class="flex-1"></span>
+    <button type="button" class="btn btn-sm" @click="done()">{% icon 'check' %}{% translate "Fertig" %}</button>
+  </div>
+  <textarea class="input md-input" id="f-{{ item.fd.key }}" name="value" data-field="{{ item.fd.key }}" rows="12" x-ref="input" x-show="editing" x-cloak
+    hx-post="{{ item.url }}" hx-trigger="change" hx-swap="none" @keydown="keys($event)" @input="grow()" spellcheck="true">{{ item.value }}</textarea>
+  <dialog class="confirm-dialog md-link-dialog" x-ref="linkDialog" aria-labelledby="f-{{ item.fd.key }}-link-title" @close="linkClosed()">
+    <form method="dialog" class="space-y-3" @submit.prevent="insertLink()">
+      <h2 class="font-semibold" id="f-{{ item.fd.key }}-link-title" x-text="link.kind === 'wiki' ? '{{ _("Link zu einem Artikel")|escapejs }}' : '{{ _("Link einfügen")|escapejs }}'"></h2>
+      <div><label class="label" for="f-{{ item.fd.key }}-link-text">{% translate "Text" %}</label><input class="input" id="f-{{ item.fd.key }}-link-text" x-model="link.text" maxlength="250"></div>
+      <div x-show="link.kind === 'web'"><label class="label" for="f-{{ item.fd.key }}-link-url">{% translate "Adresse" %}</label><input class="input" id="f-{{ item.fd.key }}-link-url" type="text" inputmode="url" autocomplete="url" spellcheck="false" x-model="link.url" placeholder="https://" :required="link.kind === 'web'" maxlength="2000"></div>
+      <div x-show="link.kind === 'wiki'"><label class="label" for="f-{{ item.fd.key }}-link-article">{% translate "Titel des Artikels" %}</label><input class="input" id="f-{{ item.fd.key }}-link-article" x-model="link.article" :required="link.kind === 'wiki'" maxlength="250">
+        <p class="muted text-[12px] mt-1">{% translate "Führt zum Artikel dieses Titels, sobald es ihn gibt." %}</p></div>
+      <div class="flex justify-end gap-2"><button type="button" class="btn" @click="$refs.linkDialog.close()">{% translate "Abbrechen" %}</button><button class="btn btn-primary">{% translate "Einfügen" %}</button></div>
+    </form></dialog>
+  {% endif %}
+  <div class="md{% if item.editable %} is-editable{% endif %}" x-ref="view" x-show="!editing" {% if item.editable %}@dblclick="edit()"{% endif %}>{% if item.html %}{{ item.html|safe }}{% else %}<p class="muted">–</p>{% endif %}</div>
+  {% if item.editable %}<div class="mt-1.5" x-show="!editing"><button type="button" class="btn btn-sm" @click="edit()">{% icon 'pen' %}{% translate "Bearbeiten" %}</button></div>{% endif %}
+</div>

@@ -33,6 +33,8 @@ const aliases = {
   archive: "archive", "archive-restore": "archive-restore", monitor: "monitor", external: "external-link", info: "info",
   calendar: "calendar", book: "book-open", graduation: "graduation-cap", clipboard: "clipboard-check", copyplus: "copy-plus", move: "move", rows: "rows-3", wand: "wand-sparkles", lock: "lock", help: "circle-question-mark",
   film: "film", tv: "tv", star: "star", gallery: "layout-grid", clapper: "clapperboard", popcorn: "popcorn", bookmark: "bookmark", "circle-check": "circle-check", play: "play", pause: "pause",
+  bold: "bold", italic: "italic", underline: "underline", strikethrough: "strikethrough", "list-ordered": "list-ordered", quote: "quote",
+  link: "link", globe: "globe", notebook: "notebook-text",
 };
 let sprite = '<svg xmlns="http://www.w3.org/2000/svg">';
 for (const [name, file] of Object.entries(aliases)) {

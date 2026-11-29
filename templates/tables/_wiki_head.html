@@ -1,0 +1,7 @@
+{% load i18n ui %}{% if wiki.can_edit or wiki.page_url %}<div class="flex flex-wrap items-center gap-2 {% if not compact %}pt-1{% endif %}">
+  {% if wiki.can_edit %}{% if wiki.refresh_url %}
+    <form method="post" action="{{ wiki.refresh_url }}">{% csrf_token %}<button class="btn {% if compact %}btn-sm{% endif %}" data-confirm="{% translate 'Text, Kurzbeschreibung, Bilder und Nachweise neu aus der Wikipedia holen? Eigene Änderungen an diesen Feldern gehen dabei verloren; Notizen, Kategorien, Verweise, Dokumente und Weblinks bleiben.' %}">{% icon 'refresh' %}{% translate "Mit Wikipedia aktualisieren" %}</button></form>
+  {% else %}<button type="button" class="btn {% if compact %}btn-sm{% endif %}" x-data @click="$dispatch('wiki-open', { mode: 'match', action: '{{ wiki.match_url }}', title: '{{ _("In der Wikipedia suchen und übernehmen")|escapejs }}', q: '{{ record.title|escapejs }}' })">{% icon 'globe' %}{% translate "In der Wikipedia suchen" %}</button>{% endif %}{% endif %}
+  {% if wiki.page_url %}<a class="btn {% if compact %}btn-sm{% endif %}" href="{{ wiki.page_url }}" target="_blank" rel="noopener">{% icon 'external' %}Wikipedia</a>{% endif %}
+</div>
+{% if wiki.can_edit and not wiki.refresh_url and not compact %}{% include "tables/_wiki_dialog.html" %}{% endif %}{% endif %}

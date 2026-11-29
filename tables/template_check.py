@@ -57,13 +57,16 @@ VALIGN = ("flex-start", "center", "flex-end")
 TMDB_FIELDS = ("title", "original_title", "kind", "year", "runtime", "seasons", "episodes", "genres", "director", "creators",
                "cast", "overview", "tagline", "poster", "backdrop", "images", "cast_photos", "tmdb_id", "tmdb_url", "synced")
 TMDB_PERSON = ("name", "photo", "tmdb_id", "tmdb_url", "synced")
+WIKIPEDIA_FIELDS = {"title": ("text",), "description": ("text", "textarea"), "text": ("textarea",), "url": ("url", "text"),
+                    "wikipedia_id": ("text",), "main_image": ("image",), "images": ("image",), "credits": ("textarea",), "synced": ("date",)}
+TEXT_FORMATS = ("markdown",)
 # What each level may hold (also used by blueprints.export to leave out what the designers keep besides).
 TABLE_KEYS = ("key", "name", "names", "description", "descriptions", "icon", "in_nav", "rights", "section", "title_field", "look", "fields")
 FIELD_KEYS = ("key", "label", "labels", "help_text", "type", "options", "config", "required", "unique", "in_grid")
 OPTION_KEYS = ("value", "color", "labels")
-FIELD_CONFIG = {"number": ("decimals", "unit", "min", "max"), "rating": ("max", "half"), "link": ("target", "table", "multiple", "reverse"),
+FIELD_CONFIG = {"textarea": ("format",), "number": ("decimals", "unit", "min", "max"), "rating": ("max", "half"), "link": ("target", "table", "multiple", "reverse"),
                 "file": ("multiple",), "image": ("multiple",), "formula": ("expression", "result", "decimals"), "backlink": ("link",)}
-LOOK_KEYS = ("cover", "backdrop", "subtitle", "flag", "rating", "text", "layout", "shape", "tmdb")
+LOOK_KEYS = ("cover", "backdrop", "subtitle", "flag", "rating", "text", "layout", "shape", "tmdb", "wikipedia")
 TAB_KEYS = ("id", "title", "titles", "sections")
 SECTION_KEYS = ("id", "title", "titles", "items")
 MASK_ITEM_KEYS = ("type", "w", "field", "label", "labels", "help", "block", "text", "show_if")
@@ -364,6 +367,8 @@ class _Strict:
             for bound in ("min", "max"):
                 if config.get(bound) is not None and not _numeric(config[bound]):
                     self.p.add(where, _("Grenze muss eine Zahl sein."))
+        elif kind == "textarea":
+            self.choice(config.get("format"), TEXT_FORMATS, where)
         elif kind == "rating":
             self.number(config.get("max"), where, 3, 10, whole=True)
             self.boolean(config.get("half"), where)
@@ -411,6 +416,16 @@ class _Strict:
         self.choice(look.get("shape"), SHAPES, where)
         if look.get("tmdb") is not None:
             self.tmdb(table, look["tmdb"], f"{where} tmdb")
+        if look.get("wikipedia") is not None:
+            self.wikipedia(table, look["wikipedia"], f"{where} wikipedia")
+
+    def wikipedia(self, table, wikipedia, where):
+        if not self.keys(wikipedia, ("fields",), where):
+            return
+        fields = wikipedia.get("fields")
+        if fields is not None and self.keys(fields, tuple(WIKIPEDIA_FIELDS), f"{where} fields"):
+            for name, key in fields.items():
+                self.field_ref(table, key, f"{where} fields {name}", WIKIPEDIA_FIELDS[name])
 
     def tmdb(self, table, tmdb, where):
         if not self.keys(tmdb, ("fields", "genres", "kinds", "people", "person", "watch", "language"), where):

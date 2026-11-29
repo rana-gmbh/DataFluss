@@ -1,0 +1,548 @@
+{
+ "format": 1,
+ "id": "wiki",
+ "version": 1,
+ "title": "Persönliches Wiki",
+ "titles": {
+  "en": "Personal wiki",
+  "zh-hans": "个人维基",
+  "zh-hant": "個人維基"
+ },
+ "description": "Eigene Artikel wie in der Wikipedia, die aufeinander verweisen, mit Bildern, Dokumenten und Weblinks; Artikel lassen sich samt Bildern aus der Wikipedia übernehmen.",
+ "descriptions": {
+  "en": "Articles of your own, like Wikipedia, that link to each other, with pictures, documents and web links; articles can be taken over from Wikipedia with their pictures.",
+  "zh-hans": "像维基百科一样的个人条目，可互相链接，附图片、文档和外部链接；可从维基百科导入条目及其图片。",
+  "zh-hant": "像維基百科一樣的個人條目，可互相連結，附圖片、文件和外部連結；可從維基百科匯入條目及其圖片。"
+ },
+ "requires": [],
+ "database": true,
+ "order": 50,
+ "tables": [
+  {
+   "key": "wiki_artikel",
+   "name": "Artikel",
+   "names": {
+    "en": "Articles",
+    "zh-hans": "条目",
+    "zh-hant": "條目"
+   },
+   "icon": "notebook",
+   "section": "Wiki",
+   "description": "Artikel des Wikis, von A bis Z.",
+   "title_field": "f_titel",
+   "rights": {
+    "sekretariat": "edit",
+    "schulleitung": "edit",
+    "team": "edit",
+    "gast": "read"
+   },
+   "look": {
+    "cover": "f_hauptbild",
+    "subtitle": [
+     "f_beschreibung",
+     "f_kategorien"
+    ],
+    "shape": "square",
+    "wikipedia": {
+     "fields": {
+      "title": "f_titel",
+      "description": "f_beschreibung",
+      "text": "f_text",
+      "url": "f_quelle",
+      "wikipedia_id": "f_wikipedia_id",
+      "main_image": "f_hauptbild",
+      "images": "f_bilder",
+      "credits": "f_nachweise",
+      "synced": "f_abgleich"
+     }
+    }
+   },
+   "fields": [
+    {
+     "key": "f_titel",
+     "label": "Titel",
+     "labels": {
+      "en": "Title",
+      "zh-hans": "标题",
+      "zh-hant": "標題"
+     },
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "f_beschreibung",
+     "label": "Kurzbeschreibung",
+     "labels": {
+      "en": "Short description",
+      "zh-hans": "简介",
+      "zh-hant": "簡介"
+     },
+     "type": "text"
+    },
+    {
+     "key": "f_kategorien",
+     "label": "Kategorien",
+     "labels": {
+      "en": "Categories",
+      "zh-hans": "分类",
+      "zh-hant": "分類"
+     },
+     "type": "multichoice",
+     "options": [
+      {
+       "value": "Person",
+       "labels": {
+        "en": "Person",
+        "zh-hans": "人物",
+        "zh-hant": "人物"
+       }
+      },
+      {
+       "value": "Ort",
+       "labels": {
+        "en": "Place",
+        "zh-hans": "地点",
+        "zh-hant": "地點"
+       }
+      },
+      {
+       "value": "Ereignis",
+       "labels": {
+        "en": "Event",
+        "zh-hans": "事件",
+        "zh-hant": "事件"
+       }
+      },
+      {
+       "value": "Thema",
+       "labels": {
+        "en": "Topic",
+        "zh-hans": "主题",
+        "zh-hant": "主題"
+       }
+      },
+      {
+       "value": "Werk",
+       "labels": {
+        "en": "Work",
+        "zh-hans": "作品",
+        "zh-hant": "作品"
+       }
+      },
+      {
+       "value": "Organisation",
+       "labels": {
+        "en": "Organisation",
+        "zh-hans": "组织",
+        "zh-hant": "組織"
+       }
+      }
+     ]
+    },
+    {
+     "key": "f_text",
+     "label": "Artikel",
+     "labels": {
+      "en": "Article",
+      "zh-hans": "正文",
+      "zh-hant": "正文"
+     },
+     "type": "textarea",
+     "config": {
+      "format": "markdown"
+     },
+     "in_grid": false,
+     "help_text": "[[Titel]] verlinkt einen anderen Artikel des Wikis."
+    },
+    {
+     "key": "f_verweise",
+     "label": "Siehe auch",
+     "labels": {
+      "en": "See also",
+      "zh-hans": "参见",
+      "zh-hant": "參見"
+     },
+     "type": "link",
+     "config": {
+      "target": "record",
+      "table": "wiki_artikel",
+      "multiple": true,
+      "reverse": "Verlinkt von"
+     },
+     "in_grid": false
+    },
+    {
+     "key": "f_verlinkt_von",
+     "label": "Verlinkt von",
+     "labels": {
+      "en": "Linked from",
+      "zh-hans": "被链接自",
+      "zh-hant": "被連結自"
+     },
+     "type": "backlink",
+     "config": {
+      "link": "wiki_artikel.f_verweise"
+     },
+     "in_grid": false
+    },
+    {
+     "key": "f_hauptbild",
+     "label": "Hauptbild",
+     "labels": {
+      "en": "Main picture",
+      "zh-hans": "主图",
+      "zh-hant": "主圖"
+     },
+     "type": "image",
+     "in_grid": false
+    },
+    {
+     "key": "f_bilder",
+     "label": "Weitere Bilder",
+     "labels": {
+      "en": "More pictures",
+      "zh-hans": "更多图片",
+      "zh-hant": "更多圖片"
+     },
+     "type": "image",
+     "config": {
+      "multiple": true
+     },
+     "in_grid": false
+    },
+    {
+     "key": "f_dokumente",
+     "label": "Dokumente",
+     "labels": {
+      "en": "Documents",
+      "zh-hans": "文档",
+      "zh-hant": "文件"
+     },
+     "type": "file",
+     "config": {
+      "multiple": true
+     },
+     "in_grid": false,
+     "help_text": "PDFs und andere Dateien zum Artikel."
+    },
+    {
+     "key": "f_weblinks",
+     "label": "Weblinks",
+     "labels": {
+      "en": "Web links",
+      "zh-hans": "外部链接",
+      "zh-hant": "外部連結"
+     },
+     "type": "textarea",
+     "config": {
+      "format": "markdown"
+     },
+     "in_grid": false,
+     "help_text": "Eine Zeile je Link, über die Werkzeugleiste eingefügt."
+    },
+    {
+     "key": "f_notizen",
+     "label": "Eigene Notizen",
+     "labels": {
+      "en": "Own notes",
+      "zh-hans": "个人笔记",
+      "zh-hant": "個人筆記"
+     },
+     "type": "textarea",
+     "config": {
+      "format": "markdown"
+     },
+     "in_grid": false
+    },
+    {
+     "key": "f_nachweise",
+     "label": "Quellen und Lizenzen",
+     "labels": {
+      "en": "Sources and licences",
+      "zh-hans": "来源与许可",
+      "zh-hant": "來源與授權"
+     },
+     "type": "textarea",
+     "config": {
+      "format": "markdown"
+     },
+     "in_grid": false,
+     "help_text": "Wird beim Übernehmen aus der Wikipedia gefüllt: Herkunft und Lizenz des Textes, Urheber und Lizenz jedes Bildes."
+    },
+    {
+     "key": "f_quelle",
+     "label": "Quelle",
+     "labels": {
+      "en": "Source",
+      "zh-hans": "来源",
+      "zh-hant": "來源"
+     },
+     "type": "url",
+     "in_grid": false
+    },
+    {
+     "key": "f_wikipedia_id",
+     "label": "Wikipedia-Kennung",
+     "labels": {
+      "en": "Wikipedia ID",
+      "zh-hans": "维基百科标识",
+      "zh-hant": "維基百科識別碼"
+     },
+     "type": "text",
+     "in_grid": false,
+     "help_text": "Sprache und Seitennummer des Wikipedia-Artikels, z. B. de/12345."
+    },
+    {
+     "key": "f_abgleich",
+     "label": "Abgeglichen am",
+     "labels": {
+      "en": "Synced on",
+      "zh-hans": "同步日期",
+      "zh-hant": "同步日期"
+     },
+     "type": "date",
+     "in_grid": false,
+     "help_text": "Wird beim Übernehmen und Aktualisieren aus der Wikipedia gesetzt."
+    }
+   ]
+  }
+ ],
+ "masks": [
+  {
+   "table": "wiki_artikel",
+   "name": "Artikel",
+   "names": {
+    "en": "Article",
+    "zh-hans": "条目",
+    "zh-hant": "條目"
+   },
+   "tree": {
+    "tabs": [
+     {
+      "id": "t1",
+      "title": "Artikel",
+      "titles": {
+       "en": "Article",
+       "zh-hans": "正文",
+       "zh-hant": "正文"
+      },
+      "sections": [
+       {
+        "id": "s1",
+        "title": "",
+        "items": [
+         {
+          "type": "field",
+          "field": "f_text",
+          "w": 12
+         }
+        ]
+       },
+       {
+        "id": "s2",
+        "title": "Verweise",
+        "titles": {
+         "en": "Links",
+         "zh-hans": "链接",
+         "zh-hant": "連結"
+        },
+        "items": [
+         {
+          "type": "field",
+          "field": "f_verweise",
+          "w": 6
+         },
+         {
+          "type": "field",
+          "field": "f_verlinkt_von",
+          "w": 6
+         }
+        ]
+       },
+       {
+        "id": "s3",
+        "title": "Über den Artikel",
+        "titles": {
+         "en": "About the article",
+         "zh-hans": "关于本条目",
+         "zh-hant": "關於本條目"
+        },
+        "items": [
+         {
+          "type": "field",
+          "field": "f_titel",
+          "w": 6
+         },
+         {
+          "type": "field",
+          "field": "f_beschreibung",
+          "w": 6
+         },
+         {
+          "type": "field",
+          "field": "f_kategorien",
+          "w": 12
+         }
+        ]
+       },
+       {
+        "id": "s4",
+        "title": "Quellen und Lizenzen",
+        "titles": {
+         "en": "Sources and licences",
+         "zh-hans": "来源与许可",
+         "zh-hant": "來源與授權"
+        },
+        "items": [
+         {
+          "type": "field",
+          "field": "f_nachweise",
+          "w": 12
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "t2",
+      "title": "Bilder & Dateien",
+      "titles": {
+       "en": "Pictures & files",
+       "zh-hans": "图片与文件",
+       "zh-hant": "圖片與檔案"
+      },
+      "sections": [
+       {
+        "id": "s5",
+        "title": "",
+        "items": [
+         {
+          "type": "field",
+          "field": "f_hauptbild",
+          "w": 4
+         },
+         {
+          "type": "field",
+          "field": "f_bilder",
+          "w": 8
+         },
+         {
+          "type": "field",
+          "field": "f_dokumente",
+          "w": 12
+         },
+         {
+          "type": "field",
+          "field": "f_weblinks",
+          "w": 12
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "t3",
+      "title": "Notizen",
+      "titles": {
+       "en": "Notes",
+       "zh-hans": "笔记",
+       "zh-hant": "筆記"
+      },
+      "sections": [
+       {
+        "id": "s6",
+        "title": "",
+        "items": [
+         {
+          "type": "field",
+          "field": "f_notizen",
+          "w": 12
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "t4",
+      "title": "Wikipedia",
+      "titles": {
+       "en": "Wikipedia",
+       "zh-hans": "维基百科",
+       "zh-hant": "維基百科"
+      },
+      "sections": [
+       {
+        "id": "s7",
+        "title": "",
+        "items": [
+         {
+          "type": "field",
+          "field": "f_quelle",
+          "w": 6
+         },
+         {
+          "type": "field",
+          "field": "f_wikipedia_id",
+          "w": 3
+         },
+         {
+          "type": "field",
+          "field": "f_abgleich",
+          "w": 3
+         },
+         {
+          "type": "block",
+          "block": "history",
+          "w": 12
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "views": [
+  {
+   "table": "wiki_artikel",
+   "name": "Von A bis Z",
+   "names": {
+    "en": "A to Z",
+    "zh-hans": "按字母排序",
+    "zh-hant": "按字母排序"
+   },
+   "config": {
+    "sort": [
+     {
+      "column": "f_titel",
+      "dir": "asc"
+     }
+    ]
+   }
+  }
+ ],
+ "demo": {
+  "wiki_artikel": [
+   {
+    "f_titel": "Wikipedia übernehmen",
+    "f_beschreibung": "Artikel samt Bildern aus der Wikipedia holen",
+    "f_kategorien": [
+     "Thema"
+    ],
+    "f_text": "**Aus Wikipedia übernehmen** in der Liste der Artikel sucht in der Wikipedia (Sprache wählbar) und legt den gewählten Artikel hier an: mit Text, Kurzbeschreibung, Hauptbild, weiteren Bildern und der Quelle.\n\nLinks auf andere Wikipedia-Artikel führen zum Artikel dieses Wikis, sobald es ihn gibt, sonst zur Wikipedia.\n\n# Lizenzen\n\nTexte der Wikipedia stehen unter CC BY-SA 4.0, Bilder unter ihren eigenen Lizenzen. Beides steht beim Artikel unter **Quellen und Lizenzen** und bleibt so bei jeder Weitergabe dabei.\n\n**Mit Wikipedia aktualisieren** holt Text und Bilder neu; eigene Notizen, Kategorien, Verweise, Dokumente und Weblinks bleiben.\n\nZurück zu [[Willkommen im Wiki]].\n"
+   },
+   {
+    "f_titel": "Willkommen im Wiki",
+    "f_beschreibung": "Wie dieses Wiki funktioniert",
+    "f_kategorien": [
+     "Thema"
+    ],
+    "f_text": "Dieses Wiki sammelt Artikel, die aufeinander verweisen – wie die Wikipedia, nur für dich.\n\n# Schreiben\n\nUnter **Bearbeiten** steht der Text mit einer Werkzeugleiste: **fett**, *kursiv*, ++unterstrichen++, Überschriften, Listen, Zitate und [Links](https://datafluss.de).\n\n- Ein Link auf einen anderen Artikel des Wikis sieht so aus: [[Wikipedia übernehmen]].\n- Gibt es den Artikel noch nicht, ist der Link rot.\n\n# Bilder und Dateien\n\nBilder, PDFs und Weblinks kommen in den Reiter **Bilder & Dateien**.\n\n> Unter **Siehe auch** lassen sich Artikel auch ohne Text verknüpfen; der andere Artikel zeigt sie unter **Verlinkt von**.\n",
+    "f_verweise": [
+     "Wikipedia übernehmen"
+    ]
+   }
+  ]
+ }
+}

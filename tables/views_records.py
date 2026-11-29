@@ -19,7 +19,7 @@ from core import audit, fieldrules, fieldtypes as ft
 from core.models import ChangeLog, SavedView
 from vault.services import rate_limited
 
-from . import formula, links, look as table_look, masks as table_masks, services
+from . import formula, links, look as table_look, markdown, masks as table_masks, services
 from .models import Attachment, Record, Table
 
 GRID_EDITABLE = {"text", "textarea", "number", "rating", "bool", "choice", "date", "email", "phone", "url"}
@@ -55,7 +55,8 @@ def _columns(table, user):
         grid = services.RESULTS.get((field.config or {}).get("result"), "text") if field.type == "formula" else kind.grid
         columns.append({
             "key": field.key, "title": str(field.display_label), "type": grid, "visible": field.in_grid,
-            "editable": editable and field.type in GRID_EDITABLE and field.key not in fixed, "options": field.option_values,
+            "editable": editable and field.type in GRID_EDITABLE and field.key not in fixed and not markdown.is_formatted(field),
+            "options": field.option_values,
             "optionLabels": {v: str(label) for v, label in field.option_choices},
             "decimals": None if field.type == "formula" and "decimals" not in (field.config or {}) else ft.decimals(field),
             "unit": ft.config(field).get("unit", ""), "stars": ft.stars(field), "half": ft.half_stars(field), "wide": bool(named and field.key == named.key) or field.type == "textarea",
@@ -133,6 +134,9 @@ def rows(table, user, ids=None):
                 row[field.key] = related.get((record.pk, field.key))
                 continue
             raw = (record.values or {}).get(field.key)
+            if raw not in (None, "") and markdown.is_formatted(field):
+                row[field.key] = markdown.preview(raw)  # an article may be long; the list shows its start
+                continue
             row[field.key] = _grid_value(field, raw) if raw not in (None, "") else None
         out.append(row)
     return out
@@ -166,9 +170,10 @@ def records_page(request, key):
         "templates": [{"id": str(t.pk), "name": t.name} for t in _print_templates(table, request.user)], "canEdit": can_edit, "canArchive": False, "canDelete": can_edit, "preset": "",
         "look": table_look.grid_config(table, request.user),
     }
-    from . import tmdb
+    from . import tmdb, wikipedia
 
     return render(request, "tables/records.html", {"config": config, "table": table, "can_edit": can_edit, "tmdb": tmdb.page_context(table, request.user),
+                                                   "wiki": wikipedia.page_context(table, request.user),
                                                    "active_nav": f"/tabellen/{table.key}/"})
 
 
@@ -241,10 +246,12 @@ def _context(request, table, record):
     tabs = table_masks.build_view(table_masks.tree_for(table, request.user), record, request.user)
     _fill_first_tab(request, record, tabs)
     can_edit = services.may_edit(request.user, table)
-    from . import tmdb
+    from . import tmdb, wikipedia
 
     film = tmdb.page_context(table, request.user, record)
-    return {"tmdb": film, "head_actions": "tables/_tmdb_head.html" if film else "", "cast": tmdb.cast_context(record, request.user) if film else [],"table": table, "record": record, "tabs": tabs, "form_url": reverse("record_form", args=[table.key, record.pk]),
+    wiki = None if film else wikipedia.page_context(table, request.user, record)
+    head_actions = "tables/_tmdb_head.html" if film else "tables/_wiki_head.html" if wiki else ""
+    return {"tmdb": film, "wiki": wiki, "head_actions": head_actions, "cast": tmdb.cast_context(record, request.user) if film else [],"table": table, "record": record, "tabs": tabs, "form_url": reverse("record_form", args=[table.key, record.pk]),
             "form_kind": f"table-{table.key}", "can_edit": can_edit, "head": table_look.head(record, request.user, can_edit),
             "print_templates": _print_templates(table, request.user), "active_nav": f"/tabellen/{table.key}/"}
 
@@ -291,11 +298,14 @@ def record_field(request, key, pk, field_key):
     has_formulas = any(f.type == "formula" for f in services.fields_of(table))  # computed values follow every change
     reload_form = has_formulas or field_key in table_masks.condition_fields(tree)  # the heading follows the title by itself
     undoable = field.type not in ("secret", "multichoice") and str(previous) != str(saved)
-    response["HX-Trigger"] = json.dumps({"fieldSaved": {
+    saved_detail = {
         "key": field_key, "label": str(field.display_label), "undoable": undoable, "old": str(previous),
         "url": reverse("record_field", args=[table.key, record.pk, field_key]), "reload": reload_form,
         "title": record.title or _("(ohne Titel)"),
-    }})
+    }
+    if markdown.is_formatted(field):  # the formatted view follows the text (templates/tables/_markdown_widget.html)
+        saved_detail["html"] = markdown.render(services.form(record, field), wiki=markdown.resolver(record))
+    response["HX-Trigger"] = json.dumps({"fieldSaved": saved_detail})
     return response
 
 

@@ -1,0 +1,7 @@
+{% load i18n ui %}{% if problem %}<p class="p-4 text-[13px] text-[var(--bad)]" role="alert">{{ problem }}</p>
+{% elif q and not results %}<p class="p-4 muted text-[13px]">{% blocktranslate trimmed %}Nichts gefunden für „{{ q }}“.{% endblocktranslate %}</p>
+{% else %}{% for r in results %}<div class="tmdb-result cursor-pointer" role="option" aria-selected="false" data-kind="{{ r.lang }}" data-id="{{ r.id }}" {% if r.record_url %}data-url="{{ r.record_url }}"{% endif %}>
+  {% if r.thumb_url %}<img class="wiki-thumb" src="{{ r.thumb_url }}" alt="" loading="lazy">{% else %}<span class="wiki-thumb grid place-items-center muted">{% icon 'book' %}</span>{% endif %}
+  <span class="min-w-0 flex-1"><span class="flex flex-wrap items-baseline gap-x-2"><span class="font-semibold text-[13.5px]">{{ r.title }}</span>{% if r.record_url %}<span class="badge badge-ok">{% icon 'check' %}{% translate "schon im Wiki" %}</span>{% endif %}</span>
+    {% if r.description %}<span class="block soft text-[12px] mt-0.5 line-clamp-2">{{ r.description }}</span>{% endif %}</span>
+</div>{% endfor %}{% endif %}

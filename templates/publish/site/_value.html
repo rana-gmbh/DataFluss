@@ -8,6 +8,7 @@
     <div class="site-chips">{% for file in item.files %}{% if file.href %}<a class="badge badge-accent" href="{{ root }}{{ file.href }}" download="{{ file.name }}">{{ file.name }}</a>{% else %}<span class="badge">{{ file.name }}</span>{% endif %}{% empty %}<span class="muted">–</span>{% endfor %}</div>
   {% elif item.type == 'rating' %}
     {% if item.rating is not None %}<div class="rating-input" aria-readonly="true">{% stars item.rating item.stars %}<span class="rating-value">{{ item.text }}</span></div>{% else %}<div class="site-value">–</div>{% endif %}
+  {% elif item.html is not None and item.html != "" %}<div class="site-value is-long md">{{ item.html|safe }}</div>
   {% elif item.type == 'url' and item.text|web_url %}<div class="site-value"><a class="site-link" href="{{ item.text|web_url }}" rel="noopener nofollow">{{ item.text }}</a></div>
   {% elif item.type == 'email' and item.text %}<div class="site-value"><a class="site-link" href="mailto:{{ item.text }}">{{ item.text }}</a></div>
   {% else %}<div class="site-value{% if item.type == 'textarea' %} is-long{% endif %}">{{ item.text|default:"–" }}</div>{% endif %}

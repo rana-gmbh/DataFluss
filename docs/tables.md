@@ -43,7 +43,7 @@ imports every row; the import can be taken back under Import & Export within 24 
 
 | Type | Notes |
 |---|---|
-| Text, Text (mehrzeilig) | |
+| Text, Text (mehrzeilig) | A multi-line field can be **Formatierter Text** (see *Formatted text*) |
 | Zahl | Decimal places (0–6), a unit such as € or kg, minimum and maximum |
 | Bewertung | Stars: 3–10 (default 5), in half or whole steps. Set by click (left half of a star = half), by keyboard (arrows, 1–9, Home/End, Delete) or typed as "3,5"; clicking the same value again clears it. Counts as a number in formulas, sorting and filters; prints as ★★★½☆ |
 | Ja/Nein | |
@@ -61,6 +61,29 @@ also become a choice (its values become the options), a number or a date, when e
 values that do not are named. A number can become a rating and back. For anything else, create a new
 field.
 Archiving a field hides it and keeps its values.
+
+### Formatted text
+
+A multi-line text field with **Formatierter Text** ticked (field settings, or when creating it) is shown
+formatted on the record page and on a published site. **Bearbeiten** (or a double click) opens the text
+with a toolbar: bold, italic, underlined, struck through, heading (one click per level, three levels),
+list, numbered list, quote, link and link to another article; ⌘B, ⌘I, ⌘U and ⌘K work too, **Fertig**
+shows it formatted again. What the toolbar writes is a small Markdown, stored as plain text:
+
+| Written | Shown |
+|---|---|
+| `# Heading`, `## …`, `### …` | headings |
+| `**bold**`, `*italic*`, `++underlined++`, `~~struck~~`, `` `code` `` | as named |
+| `- item`, `1. item` (two spaces in front for a sub-item), `> quote`, `---` | lists, quote, a line |
+| `[text](https://…)`, a bare `https://…` | links (only http, https and mailto) |
+| `[[Title]]`, `[[Title|text]]` | the record of the same table with that title |
+
+Nothing else counts: HTML in the text is shown as text, so neither a person nor an import can put
+anything of their own on the page (`tables/markdown.py`). Lists, exports, filters, formulas, search and
+sync see the plain text. A `[[Title]]` link is resolved whenever the text is shown (case does not matter):
+to that record if there is one, else, for an article taken from Wikipedia, to the article on Wikipedia,
+else it is shown in red, like a missing article on Wikipedia. On a published site it leads to the record's
+page when that record is published.
 
 ## Sections in the sidebar
 
@@ -199,7 +222,7 @@ deleted, and what you changed is kept and named. When an update of DataFluss bri
 template applied here, the start page and the list of tables say so, with what it brings, and
 **Ergänzen** adds it (for those who may design tables).
 
-DataFluss comes with four **database templates**, each a database of its own:
+DataFluss comes with five **database templates**, each a database of its own:
 
 | Template | What it holds |
 |---|---|
@@ -207,6 +230,7 @@ DataFluss comes with four **database templates**, each a database of its own:
 | **Bibliothek** | Books, readers and loans, with loan slip, book card and overdue list |
 | **Termine** | Events with place, kind and who is in charge, with a notice to print |
 | **Inventar** | Rooms and the items in them, with value, condition, labels and room lists |
+| **Persönliches Wiki** | Articles that link to each other, with pictures, documents and web links, from Wikipedia if wanted (see below) |
 
 **Neue Datenbank** in the app offers, in this order: **Leer**, **Schulverwaltung** (with sample data if
 wanted), then the database templates. A database template is never mixed with the school's tables or with
@@ -296,6 +320,42 @@ is asked for again five months later. Each round with updates leaves an entry in
 Which fields TMDB fills is set in the template, under `look.tmdb` (see below), so another template can use
 TMDB with its own fields.
 
+### Persönliches Wiki
+
+Articles of your own, like Wikipedia, in the section "Wiki". The table **Artikel** holds per article:
+title, short description, categories (Person, Ort, Ereignis, Thema, Werk, Organisation – more under the
+field's settings), the **article** as formatted text, **Siehe auch** (links to other articles; the other
+article shows them under **Verlinkt von**), main picture, more pictures, documents (PDF and other files),
+web links (formatted text, one link per line), own notes, **Quellen und Lizenzen**, and the source:
+Wikipedia address, Wikipedia id (`de/12345`, language and page id) and the day of the last fetch. Articles
+link to each other in two ways: `[[Title]]` in the text, and the link field **Siehe auch**. With sample
+records, two articles explain the wiki.
+
+**Aus Wikipedia übernehmen** (list of articles) searches Wikipedia in a language to choose (German,
+English and twelve more; the language of the interface first, then the last one used), with arrow keys and
+Enter; an article already in the wiki opens instead of being added twice. The server talks to Wikipedia
+(the MediaWiki Action API of that language, over https, with the User-Agent
+`DataFluss (+https://datafluss.de)` as Wikimedia asks; no key), never the browser. What comes over:
+
+- title, short description, the source address and the Wikipedia id;
+- the text as formatted text: headings, paragraphs, lists, quotes, bold and italic, links to web pages and
+  to other articles. Tables, infoboxes, references, navigation boxes, notes on other meanings and empty
+  sections are left out. A link to another Wikipedia article becomes `[[Article|text]]`: it leads to the
+  wiki's own article of that name as soon as there is one, until then to Wikipedia;
+- the main picture and up to 8 more pictures that the article shows (no icons, nothing smaller than 120
+  px), as files of the record, scaled down to 1600 px and re-encoded without metadata. An SVG is taken in
+  Wikimedia's PNG rendering, never as SVG; only pictures from upload.wikimedia.org are fetched;
+- **Quellen und Lizenzen**: the text's source with links to the article and its authors (the version
+  history) and its licence, CC BY-SA 4.0, with the day of the fetch; then per picture its author and
+  licence from the file's description page (Commons), with a link to it. It is shown with the article
+  wherever the article is shown (record page, published site, prints), as the licences ask.
+
+**Mit Wikipedia aktualisieren** on an article's page fetches text, short description, pictures and
+credits again, replacing changes made to them here; notes, categories, **Siehe auch**, documents and web
+links stay. An article written here gets **In der Wikipedia suchen** instead, to take an article over into
+it. Wikipedia data has no time limit, so nothing is fetched again by itself.
+
+Which fields an article fills is set in the template, under `look.wikipedia` (see below).
 
 ### Templates from datafluss.de and from files
 
@@ -398,6 +458,10 @@ a bundle like any other module.
   automatic update) to field keys, `kinds` names the
   options for film and series, `genres` maps TMDB genre ids to options, and `watch` names the status
   field, its values and the viewings table. `tables/library/filme.json` is the full example.
+  `look.wikipedia.fields` maps what a Wikipedia article brings (`title`, `description`, `text` – a formatted
+  multi-line field –, `url`, `wikipedia_id`, `main_image`, `images`, `credits` – formatted multi-line –,
+  `synced` – a date field) to field keys; `tables/library/wiki.json` is the example.
+- A multi-line field may set `"config": {"format": "markdown"}` for formatted text.
 
 ## Databases without Schulverwaltung
 

@@ -1,0 +1,18 @@
+{% load i18n ui %}<dialog class="tmdb-dialog" x-data="wikiSearch('{{ wiki.search_url }}', '{{ wiki.language }}')" x-ref="dialog" @wiki-open.window="show($event.detail)" @close="reset()" aria-labelledby="wiki-title">
+<form method="post" x-ref="form" :action="action" class="flex flex-col max-h-[calc(100vh-3rem-2px)]" @submit="busy = true">{% csrf_token %}
+  <input type="hidden" name="lang" x-ref="kind"><input type="hidden" name="id" x-ref="id">
+  <div class="p-4 pb-3 border-b space-y-3" style="border-color: var(--line)">
+    <div class="flex items-center gap-2"><h2 id="wiki-title" class="font-semibold text-[15px] flex-1 inline-flex items-center gap-2">{% icon 'globe' 'text-[var(--accent)]' %}<span x-text="title"></span></h2>
+      <button type="button" class="btn btn-ghost btn-icon" @click="$refs.dialog.close()" aria-label="{% translate 'Schließen' %}">{% icon 'x' %}</button></div>
+    {% translate "Titel oder Stichwort" as search_label %}
+    <div class="flex gap-2">
+      <div class="relative flex-1"><span class="absolute left-2.5 top-2.5 muted">{% icon 'search' %}</span>
+        <input class="input pl-8" x-ref="q" x-model="q" @input.debounce.350ms="find()" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter.prevent="choose()"
+          placeholder="{{ search_label }}" aria-label="{{ search_label }}" autocomplete="off" spellcheck="false" role="combobox" aria-controls="wiki-results" aria-autocomplete="list"></div>
+      <select class="input w-auto" x-model="kind" @change="find()" aria-label="{% translate 'Sprache der Wikipedia' %}">{% for code, name in wiki.languages %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select>
+    </div>
+  </div>
+  <div id="wiki-results" x-ref="results" class="flex-1 overflow-y-auto p-2 min-h-[14rem]" role="listbox" aria-label="{% translate 'Treffer' %}" @click="pick($event)" x-show="!busy"></div>
+  <div class="flex-1 grid place-items-center min-h-[14rem] text-[13px] soft" x-show="busy" x-cloak role="status">{% translate "Wird aus der Wikipedia übernommen, mit Bildern …" %}</div>
+  <p class="tmdb-credit px-4 py-2 border-t" style="border-color: var(--line)">{% translate "Texte der Wikipedia stehen unter CC BY-SA 4.0, Bilder unter ihren eigenen Lizenzen. Quelle, Autoren und Lizenzen werden beim Artikel vermerkt." %}</p>
+</form></dialog>

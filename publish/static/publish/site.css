@@ -65,3 +65,4 @@
 .site-credit { margin-top: 1.5rem; }
 [hidden] { display: none !important; }
 .gallery-card > .stars { align-self: flex-start; }  /* a flex item would stretch the row and fill every star */
+.site-value.md { display: block; white-space: normal; padding: 0.6rem 0.75rem; max-width: none; }

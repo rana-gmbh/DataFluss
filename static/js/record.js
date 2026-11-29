@@ -62,14 +62,131 @@ document.addEventListener("alpine:init", () => {
     text() { const v = this.preview ?? this.value; return v ? String(v).replace(".", ",") : "–"; },
   }));
 
-  // Search at TMDB (templates/tables/_tmdb_dialog.html): type, arrows, Enter takes the title over.
-  Alpine.data("tmdbSearch", (url) => ({
-    q: "", kind: "", mode: "add", action: "", title: "", active: 0, status: "watched", how: "", busy: false, request: null,
+  // A formatted text field (templates/tables/_markdown_widget.html): the toolbar writes Markdown into the
+  // textarea (tables/markdown.py reads it); saving goes through htmx like any field, and the server's answer
+  // (fieldSaved, with "html") replaces the formatted view.
+  Alpine.data("markdownField", (key) => ({
+    editing: false, saved: "", pending: null, link: { kind: "web", text: "", url: "", article: "" }, range: [0, 0],
     init() {
-      try { this.status = localStorage.getItem("tmdb-status") || "watched"; this.how = localStorage.getItem("tmdb-how") || ""; } catch (e) {}
-      this.$watch("status", (v) => { try { localStorage.setItem("tmdb-status", v); } catch (e) {} });
-      this.$watch("how", (v) => { try { localStorage.setItem("tmdb-how", v); } catch (e) {} });
+      const input = this.$refs.input;
+      if (!input) return;
+      this.saved = input.value;
+      if (!input.value.trim()) this.editing = true;
+      input.addEventListener("change", () => { this.pending = input.value; });
+      document.addEventListener("fieldSaved", (e) => {
+        if (e.detail.key !== key) return;
+        this.saved = this.pending ?? input.value;
+        this.pending = null;
+        if (typeof e.detail.html === "string") this.$refs.view.innerHTML = e.detail.html || `<p class="muted">–</p>`;
+      });
+      this.$nextTick(() => this.grow());
     },
+    edit() {
+      this.editing = true;
+      this.$nextTick(() => { this.grow(); this.$refs.input.focus(); });
+    },
+    done() {
+      const input = this.$refs.input;
+      if (input.value !== this.saved && input.value !== this.pending) input.dispatchEvent(new Event("change", { bubbles: true }));
+      this.editing = false;
+    },
+    grow() {
+      const input = this.$refs.input;
+      if (!input || !this.editing) return;
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight + 2, window.innerHeight * 0.7)}px`;
+    },
+    put(text, start, end, select) {
+      const input = this.$refs.input;
+      input.focus();
+      input.setSelectionRange(start, end);
+      // insertText keeps the browser's undo; setRangeText where it is missing.
+      if (!document.execCommand?.("insertText", false, text)) input.setRangeText(text, start, end, "end");
+      if (select) input.setSelectionRange(select[0], select[1]);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    },
+    wrap(mark) {
+      const input = this.$refs.input;
+      let [start, end] = [input.selectionStart, input.selectionEnd];
+      const value = input.value;
+      // Spaces at the edges of a selection stay outside, so "**word **" never happens.
+      while (start < end && /\s/.test(value[start])) start++;
+      while (end > start && /\s/.test(value[end - 1])) end--;
+      const inner = value.slice(start, end);
+      const n = mark.length;
+      if (value.slice(start - n, start) === mark && value.slice(end, end + n) === mark) {
+        this.put(inner, start - n, end + n, [start - n, end - n]);
+      } else if (inner.length > 2 * n && inner.startsWith(mark) && inner.endsWith(mark)) {
+        this.put(inner.slice(n, -n), start, end, [start, end - 2 * n]);
+      } else {
+        this.put(mark + inner + mark, start, end, [start + n, end + n]);
+      }
+    },
+    lineRange() {
+      const input = this.$refs.input;
+      const value = input.value;
+      const start = value.lastIndexOf("\n", input.selectionStart - 1) + 1;
+      let end = value.indexOf("\n", Math.max(input.selectionEnd - (input.selectionEnd > input.selectionStart && value[input.selectionEnd - 1] === "\n" ? 1 : 0), start));
+      if (end < 0) end = value.length;
+      return [start, end];
+    },
+    lines(prefix) {
+      const [start, end] = this.lineRange();
+      const rows = this.$refs.input.value.slice(start, end).split("\n");
+      const pattern = prefix === "1. " ? /^\d+\. / : new RegExp("^" + prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const all = rows.every((row) => pattern.test(row));
+      const text = rows.map((row, n) => all ? row.replace(pattern, "") : (prefix === "1. " ? `${n + 1}. ` : prefix) + row.replace(/^(\d+\. |[-*+] |> )/, "")).join("\n");
+      this.put(text, start, end, [start, start + text.length]);
+    },
+    heading() {
+      const [start, end] = this.lineRange();
+      const row = this.$refs.input.value.slice(start, end);
+      const level = (row.match(/^(#{1,6}) /) || ["", ""])[1].length;
+      const text = (level >= 3 ? "" : "#".repeat(level + 1) + " ") + row.replace(/^#{1,6} /, "");
+      this.put(text, start, end, [start + text.length, start + text.length]);
+    },
+    openLink(kind) {
+      const input = this.$refs.input;
+      this.range = [input.selectionStart, input.selectionEnd];
+      const text = input.value.slice(...this.range).trim();
+      this.link = { kind, text, url: /^https?:\/\//.test(text) ? text : "", article: kind === "wiki" ? text : "" };
+      const dialog = this.$refs.linkDialog;
+      const field = () => dialog.querySelector(kind === "wiki" ? "[id$=link-article]" : (text ? "[id$=link-url]" : "[id$=link-text]"));
+      dialog.showModal();
+      field().focus();
+      this.$nextTick(() => { if (document.activeElement !== field()) field().focus(); });  // shown only now (kind changed)
+    },
+    insertLink() {
+      const clean = (s) => s.replace(/[\[\]|\n]/g, " ").trim();
+      const text = clean(this.link.text);
+      let markup;
+      if (this.link.kind === "wiki") {
+        const article = clean(this.link.article);
+        if (!article) return;
+        markup = !text || text === article ? `[[${article}]]` : `[[${article}|${text}]]`;
+      } else {
+        let url = this.link.url.trim();
+        if (!url) return;
+        if (!/^(https?:\/\/|mailto:)/i.test(url)) url = (url.includes("@") && !url.includes("/") ? "mailto:" : "https://") + url;
+        markup = `[${text || url}](${url.replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/\s/g, "%20")})`;
+      }
+      this.$refs.linkDialog.close();
+      this.put(markup, this.range[0], this.range[1]);
+    },
+    linkClosed() { this.$nextTick(() => this.$refs.input?.focus()); },
+    keys(event) {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+      const action = { b: () => this.wrap("**"), i: () => this.wrap("*"), u: () => this.wrap("++"), k: () => this.openLink("web") }[event.key.toLowerCase()];
+      if (!action) return;
+      event.preventDefault();
+      action();
+    },
+  }));
+
+  // Search at TMDB or Wikipedia (templates/tables/_tmdb_dialog.html, _wiki_dialog.html): type, arrows,
+  // Enter takes the title over. `kind` is TMDB's kind of title or the language of the Wikipedia.
+  const searchDialog = (url, param, more) => ({
+    q: "", kind: "", mode: "add", action: "", title: "", active: 0, busy: false, request: null,
     show(detail) {
       Object.assign(this, { mode: detail.mode || "add", action: detail.action, title: detail.title || "", q: detail.q || "", busy: false });
       this.$refs.results.innerHTML = "";
@@ -86,7 +203,7 @@ document.addEventListener("alpine:init", () => {
       this.request = new AbortController();
       this.$refs.results.classList.add("is-loading");
       try {
-        const res = await fetch(`${url}?${new URLSearchParams({ q, art: this.kind })}`, { signal: this.request.signal });
+        const res = await fetch(`${url}?${new URLSearchParams({ q, [param]: this.kind })}`, { signal: this.request.signal });
         if (!res.ok) throw new Error(String(res.status));
         this.$refs.results.innerHTML = await res.text();
         this.active = 0;
@@ -115,6 +232,26 @@ document.addEventListener("alpine:init", () => {
       this.$refs.id.value = option.dataset.id;
       this.busy = true;
       this.$refs.form.requestSubmit();
+    },
+    ...more,
+  });
+
+  Alpine.data("tmdbSearch", (url) => searchDialog(url, "art", {
+    status: "watched", how: "",
+    init() {
+      try { this.status = localStorage.getItem("tmdb-status") || "watched"; this.how = localStorage.getItem("tmdb-how") || ""; } catch (e) {}
+      this.$watch("status", (v) => { try { localStorage.setItem("tmdb-status", v); } catch (e) {} });
+      this.$watch("how", (v) => { try { localStorage.setItem("tmdb-how", v); } catch (e) {} });
+    },
+  }));
+
+  // The language last searched in stays chosen; an article's own page searches in its language.
+  Alpine.data("wikiSearch", (url, lang) => searchDialog(url, "sprache", {
+    kind: lang,
+    init() {
+      try { this.kind = localStorage.getItem("wiki-language") || lang; } catch (e) {}
+      if (![...this.$root.querySelectorAll("select option")].some((o) => o.value === this.kind)) this.kind = lang;
+      this.$watch("kind", (v) => { try { localStorage.setItem("wiki-language", v); } catch (e) {} });
     },
   }));
 

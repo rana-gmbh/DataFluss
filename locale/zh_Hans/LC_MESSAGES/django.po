@@ -6365,3 +6365,172 @@ msgstr "登录只需密码。处理真实个人数据时应开启此功能：每
 #, python-format
 msgid "%(name)s vergrößern"
 msgstr "放大 %(name)s"
+
+msgid "Wikipedia hat eine zu große Antwort geschickt."
+msgstr "维基百科返回的内容过大。"
+
+msgid "Diesen Artikel gibt es in der Wikipedia nicht (mehr)."
+msgstr "维基百科中没有（或不再有）这篇条目。"
+
+msgid ""
+"Wikipedia bittet um eine kurze Pause. Bitte gleich noch einmal versuchen."
+msgstr "维基百科请求稍作等待，请稍后再试。"
+
+#, python-format
+msgid ""
+"Wikipedia antwortet mit einem Fehler (%(code)s). Bitte später noch einmal "
+"versuchen."
+msgstr "维基百科返回错误（%(code)s），请稍后再试。"
+
+msgid "Wikipedia ist nicht erreichbar. Besteht eine Internetverbindung?"
+msgstr "无法连接维基百科。网络连接正常吗？"
+
+msgid "Unbekannte Sprache."
+msgstr "未知语言。"
+
+msgid ""
+"Wikipedia hat unerwartet geantwortet. Bitte später noch einmal versuchen."
+msgstr "维基百科返回了意外的内容，请稍后再试。"
+
+msgid "Ungültige Bildadresse."
+msgstr "图片地址无效。"
+
+msgid "Wikipedia hat kein Bild geschickt."
+msgstr "维基百科没有返回图片。"
+
+#, python-format
+msgid ""
+"Text: Artikel %(article)s der Wikipedia (%(language)s), %(authors)s, Lizenz "
+"%(license)s, abgerufen am %(day)s."
+msgstr ""
+"正文：维基百科（%(language)s）条目 %(article)s，%(authors)s，许可协议 %(license)s，获取于 "
+"%(day)s。"
+
+msgid "Bilder:"
+msgstr "图片："
+
+msgid "Urheber unbekannt"
+msgstr "作者不详"
+
+msgid "Autoren"
+msgstr "作者"
+
+msgid "Dateiseite"
+msgstr "文件页面"
+
+#, python-format
+msgid "Nicht alles kam von Wikipedia an: %(problems)s"
+msgstr "并非所有内容都已从维基百科获取：%(problems)s"
+
+#, python-format
+msgid "%(title)s wurde aus der Wikipedia übernommen."
+msgstr "已从维基百科导入 %(title)s。"
+
+#, python-format
+msgid "%(title)s ist schon im Wiki."
+msgstr "%(title)s 已在维基中。"
+
+#, python-format
+msgid "Dieser Artikel ist schon als %(title)s im Wiki."
+msgstr "这篇条目已以 %(title)s 存在于维基中。"
+
+#, python-format
+msgid "%(title)s wurde mit der Wikipedia abgeglichen."
+msgstr "已与维基百科同步 %(title)s。"
+
+msgid "Link zu einem Artikel"
+msgstr "链接到条目"
+
+msgid "Link einfügen"
+msgstr "插入链接"
+
+msgid "Fett (⌘B)"
+msgstr "粗体 (⌘B)"
+
+msgid "Kursiv (⌘I)"
+msgstr "斜体 (⌘I)"
+
+msgid "Unterstrichen (⌘U)"
+msgstr "下划线 (⌘U)"
+
+msgid "Durchgestrichen"
+msgstr "删除线"
+
+msgid "Überschrift"
+msgstr "标题"
+
+msgid "Nummerierte Liste"
+msgstr "编号列表"
+
+msgid "Zitat"
+msgstr "引用"
+
+msgid "Link (⌘K)"
+msgstr "链接 (⌘K)"
+
+msgid "Link zu einem anderen Artikel"
+msgstr "链接到其他条目"
+
+msgid "Titel des Artikels"
+msgstr "条目标题"
+
+msgid "Führt zum Artikel dieses Titels, sobald es ihn gibt."
+msgstr "一旦有此标题的条目，即链接到该条目。"
+
+msgid "Einfügen"
+msgstr "插入"
+
+msgid "Formatierung"
+msgstr "格式"
+
+msgid "Titel oder Stichwort"
+msgstr "标题或关键词"
+
+msgid "Wird aus der Wikipedia übernommen, mit Bildern …"
+msgstr "正在从维基百科导入，包括图片……"
+
+msgid ""
+"Texte der Wikipedia stehen unter CC BY-SA 4.0, Bilder unter ihren eigenen "
+"Lizenzen. Quelle, Autoren und Lizenzen werden beim Artikel vermerkt."
+msgstr "维基百科的文字采用 CC BY-SA 4.0 许可，图片使用各自的许可。来源、作者和许可会记录在条目中。"
+
+msgid "Sprache der Wikipedia"
+msgstr "维基百科语言"
+
+msgid "In der Wikipedia suchen und übernehmen"
+msgstr "在维基百科中搜索并导入"
+
+msgid "Mit Wikipedia aktualisieren"
+msgstr "从维基百科更新"
+
+msgid "In der Wikipedia suchen"
+msgstr "在维基百科中搜索"
+
+msgid ""
+"Text, Kurzbeschreibung, Bilder und Nachweise neu aus der Wikipedia holen? "
+"Eigene Änderungen an diesen Feldern gehen dabei verloren; Notizen, "
+"Kategorien, Verweise, Dokumente und Weblinks bleiben."
+msgstr "从维基百科重新获取正文、简介、图片和来源说明？对这些字段的修改将丢失；笔记、分类、链接、文档和外部链接保留。"
+
+msgid "schon im Wiki"
+msgstr "已在维基中"
+
+msgid "Artikel aus der Wikipedia übernehmen"
+msgstr "从维基百科导入条目"
+
+msgid "Neuer Artikel"
+msgstr "新条目"
+
+msgid "Aus Wikipedia übernehmen"
+msgstr "从维基百科导入"
+
+msgid "Formatierter Text"
+msgstr "格式化文本"
+
+msgid ""
+"Mit Werkzeugleiste für fett, kursiv, Überschriften, Listen und Links; "
+"gespeichert als Markdown."
+msgstr "带有粗体、斜体、标题、列表和链接的工具栏；以 Markdown 格式保存。"
+
+msgid "Gekürzt: Der ganze Artikel steht in der Wikipedia."
+msgstr "已截短：完整条目请见维基百科。"

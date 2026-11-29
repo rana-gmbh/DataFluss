@@ -6614,3 +6614,179 @@ msgstr ""
 #, python-format
 msgid "%(name)s vergrößern"
 msgstr "Enlarge %(name)s"
+
+msgid "Wikipedia hat eine zu große Antwort geschickt."
+msgstr "Wikipedia sent an answer that is too large."
+
+msgid "Diesen Artikel gibt es in der Wikipedia nicht (mehr)."
+msgstr "Wikipedia does not have this article (any more)."
+
+msgid ""
+"Wikipedia bittet um eine kurze Pause. Bitte gleich noch einmal versuchen."
+msgstr "Wikipedia asks for a short break. Please try again in a moment."
+
+#, python-format
+msgid ""
+"Wikipedia antwortet mit einem Fehler (%(code)s). Bitte später noch einmal "
+"versuchen."
+msgstr "Wikipedia answers with an error (%(code)s). Please try again later."
+
+msgid "Wikipedia ist nicht erreichbar. Besteht eine Internetverbindung?"
+msgstr "Wikipedia cannot be reached. Is there an internet connection?"
+
+msgid "Unbekannte Sprache."
+msgstr "Unknown language."
+
+msgid ""
+"Wikipedia hat unerwartet geantwortet. Bitte später noch einmal versuchen."
+msgstr "Wikipedia gave an unexpected answer. Please try again later."
+
+msgid "Ungültige Bildadresse."
+msgstr "Invalid picture address."
+
+msgid "Wikipedia hat kein Bild geschickt."
+msgstr "Wikipedia did not send a picture."
+
+#, python-format
+msgid ""
+"Text: Artikel %(article)s der Wikipedia (%(language)s), %(authors)s, Lizenz "
+"%(license)s, abgerufen am %(day)s."
+msgstr ""
+"Text: article %(article)s of Wikipedia (%(language)s), %(authors)s, licence "
+"%(license)s, retrieved on %(day)s."
+
+msgid "Bilder:"
+msgstr "Pictures:"
+
+msgid "Urheber unbekannt"
+msgstr "Author unknown"
+
+msgid "Autoren"
+msgstr "authors"
+
+msgid "Dateiseite"
+msgstr "file page"
+
+#, python-format
+msgid "Nicht alles kam von Wikipedia an: %(problems)s"
+msgstr "Not everything arrived from Wikipedia: %(problems)s"
+
+#, python-format
+msgid "%(title)s wurde aus der Wikipedia übernommen."
+msgstr "%(title)s was taken over from Wikipedia."
+
+#, python-format
+msgid "%(title)s ist schon im Wiki."
+msgstr "%(title)s is already in the wiki."
+
+#, python-format
+msgid "Dieser Artikel ist schon als %(title)s im Wiki."
+msgstr "This article is already in the wiki as %(title)s."
+
+#, python-format
+msgid "%(title)s wurde mit der Wikipedia abgeglichen."
+msgstr "%(title)s was updated from Wikipedia."
+
+msgid "Link zu einem Artikel"
+msgstr "Link to an article"
+
+msgid "Link einfügen"
+msgstr "Insert link"
+
+msgid "Fett (⌘B)"
+msgstr "Bold (⌘B)"
+
+msgid "Kursiv (⌘I)"
+msgstr "Italic (⌘I)"
+
+msgid "Unterstrichen (⌘U)"
+msgstr "Underlined (⌘U)"
+
+msgid "Durchgestrichen"
+msgstr "Struck through"
+
+msgid "Überschrift"
+msgstr "Heading"
+
+msgid "Nummerierte Liste"
+msgstr "Numbered list"
+
+msgid "Zitat"
+msgstr "Quote"
+
+msgid "Link (⌘K)"
+msgstr "Link (⌘K)"
+
+msgid "Link zu einem anderen Artikel"
+msgstr "Link to another article"
+
+msgid "Titel des Artikels"
+msgstr "Title of the article"
+
+msgid "Führt zum Artikel dieses Titels, sobald es ihn gibt."
+msgstr "Leads to the article with this title as soon as there is one."
+
+msgid "Einfügen"
+msgstr "Insert"
+
+msgid "Formatierung"
+msgstr "Formatting"
+
+msgid "Titel oder Stichwort"
+msgstr "Title or keyword"
+
+msgid "Wird aus der Wikipedia übernommen, mit Bildern …"
+msgstr "Taking it over from Wikipedia, with pictures …"
+
+msgid ""
+"Texte der Wikipedia stehen unter CC BY-SA 4.0, Bilder unter ihren eigenen "
+"Lizenzen. Quelle, Autoren und Lizenzen werden beim Artikel vermerkt."
+msgstr ""
+"Wikipedia's texts are under CC BY-SA 4.0, pictures under their own licences."
+" Source, authors and licences are noted with the article."
+
+msgid "Sprache der Wikipedia"
+msgstr "Language of Wikipedia"
+
+msgid "In der Wikipedia suchen und übernehmen"
+msgstr "Search Wikipedia and take over"
+
+msgid "Mit Wikipedia aktualisieren"
+msgstr "Update from Wikipedia"
+
+msgid "In der Wikipedia suchen"
+msgstr "Search Wikipedia"
+
+msgid ""
+"Text, Kurzbeschreibung, Bilder und Nachweise neu aus der Wikipedia holen? "
+"Eigene Änderungen an diesen Feldern gehen dabei verloren; Notizen, "
+"Kategorien, Verweise, Dokumente und Weblinks bleiben."
+msgstr ""
+"Fetch text, short description, pictures and credits again from Wikipedia? "
+"Own changes to these fields are lost; notes, categories, links, documents "
+"and web links stay."
+
+msgid "schon im Wiki"
+msgstr "already in the wiki"
+
+msgid "Artikel aus der Wikipedia übernehmen"
+msgstr "Take over an article from Wikipedia"
+
+msgid "Neuer Artikel"
+msgstr "New article"
+
+msgid "Aus Wikipedia übernehmen"
+msgstr "Take over from Wikipedia"
+
+msgid "Formatierter Text"
+msgstr "Formatted text"
+
+msgid ""
+"Mit Werkzeugleiste für fett, kursiv, Überschriften, Listen und Links; "
+"gespeichert als Markdown."
+msgstr ""
+"With a toolbar for bold, italic, headings, lists and links; stored as "
+"Markdown."
+
+msgid "Gekürzt: Der ganze Artikel steht in der Wikipedia."
+msgstr "Shortened: the whole article is on Wikipedia."

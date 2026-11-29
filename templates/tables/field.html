@@ -18,6 +18,8 @@
   {% endif %}
   {% if field.type == 'link' %}<div><div class="label">{% translate "Zeigt auf" %}</div><div class="input flex items-center" style="background: var(--surface-2)">{{ target_label }}</div></div>
   <div><label class="label" for="f-reverse">{% translate "Name auf der Gegenseite" %}</label><input id="f-reverse" class="input" name="reverse" maxlength="100" value="{{ field.config.reverse|default:'' }}"></div>{% endif %}
+  {% if field.type == 'textarea' %}<label class="flex items-start gap-2 text-[13px]"><input type="checkbox" name="format" value="markdown" {% if field.config.format == 'markdown' %}checked{% endif %} class="mt-0.5 accent-[var(--accent)]">
+    <span>{% translate "Formatierter Text" %}<span class="block muted text-[12px]">{% translate "Mit Werkzeugleiste für fett, kursiv, Überschriften, Listen und Links; gespeichert als Markdown." %}</span></span></label>{% endif %}
   {% if field.type == 'link' or field.type == 'file' or field.type == 'image' %}<label class="flex items-center gap-2 text-[13px]"><input type="checkbox" name="multiple" {% if field.config.multiple %}checked{% endif %} class="accent-[var(--accent)]">{% translate "Mehrere erlaubt" %}</label>{% endif %}
   {% if field.type == 'formula' %}<input type="hidden" name="field" value="{{ field.key }}">{% include "tables/_formula_editor.html" %}
     <div class="max-w-48"><label class="label" for="f-fdecimals">{% translate "Nachkommastellen (bei Zahlen)" %}</label><input id="f-fdecimals" class="input" name="decimals" type="number" min="0" max="6" placeholder="{% translate 'automatisch' %}" value="{{ field.config.decimals|default_if_none:'' }}"></div>{% endif %}

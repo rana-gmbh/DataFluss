@@ -44,6 +44,7 @@
     <h1 class="page-title truncate" data-record-title>{{ record.title|default:_("(ohne Titel)") }}</h1>
     <div class="flex flex-wrap items-center gap-1.5 mt-0.5"><a class="badge badge-accent" href="{% url 'table_records' table.key %}">{{ table.display_name }}</a></div>
   </div>
+  {% if head_actions %}{% include head_actions %}{% endif %}
   {% if print_templates %}
   <div class="relative" x-data="{ open: false }" @click.outside="open = false">
     <button class="btn" @click="open = !open">{% icon 'printer' %}{% translate "Drucken" %}{% icon 'chevron-down' %}</button>

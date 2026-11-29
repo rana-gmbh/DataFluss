@@ -34,6 +34,8 @@
   <div x-show="type === 'formula'" x-cloak class="space-y-3">{% include "tables/_formula_editor.html" %}
     <div><label class="label" for="f-fdecimals">{% translate "Nachkommastellen (bei Zahlen)" %}</label><input id="f-fdecimals" class="input" name="decimals" type="number" min="0" max="6" placeholder="{% translate 'automatisch' %}" :disabled="type !== 'formula'"></div></div>
   <label x-show="type === 'link' || type === 'file' || type === 'image'" x-cloak class="flex items-center gap-2 text-[13px]"><input type="checkbox" name="multiple" class="accent-[var(--accent)]">{% translate "Mehrere erlaubt" %}</label>
+  <label x-show="type === 'textarea'" x-cloak class="flex items-start gap-2 text-[13px]"><input type="checkbox" name="format" value="markdown" class="mt-0.5 accent-[var(--accent)]">
+    <span>{% translate "Formatierter Text" %}<span class="block muted text-[12px]">{% translate "Mit Werkzeugleiste für fett, kursiv, Überschriften, Listen und Links; gespeichert als Markdown." %}</span></span></label>
   <div><label class="label" for="f-help_text">{% translate "Hilfetext" %}</label><input id="f-help_text" class="input" name="help_text" maxlength="200"></div>
   <label class="flex items-center gap-2 text-[13px]"><input type="checkbox" name="required" class="accent-[var(--accent)]">{% translate "Pflichtfeld" %}</label>
   <label class="flex items-center gap-2 text-[13px]"><input type="checkbox" name="in_grid" checked class="accent-[var(--accent)]">{% translate "In der Liste anzeigen" %}</label>

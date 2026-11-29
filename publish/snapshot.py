@@ -21,7 +21,7 @@ from django.utils.translation import gettext as _, override
 
 from core import fieldtypes as ft
 from core.models import SchoolSettings
-from tables import formula, links, look, masks as table_masks, services
+from tables import formula, links, look, markdown, masks as table_masks, services
 from tables.models import Attachment, Record
 
 from .viewer import PublicationViewer
@@ -296,12 +296,17 @@ def _tree(table, viewer):
     return {"tabs": tabs}
 
 
-def _item(entry, collector, pages):
+def _item(entry, collector, pages, record=None):
     """One field of a record page as plain data."""
     field = entry["fd"]
     kind = field.type
     item = {"w": entry["w"], "kind": "field", "key": field.key, "type": kind, "label": str(entry["label"]), "help": str(entry.get("help") or ""),
             "text": "", "rating": None, "stars": 0, "targets": [], "files": []}
+    if entry.get("markdown") and record is not None:
+        # Formatted text (tables/markdown.py): [[Article]] leads to that record's page where it is published.
+        item["text"] = str(entry.get("value") or "")
+        item["html"] = markdown.render(item["text"], wiki=markdown.resolver(record, href=lambda url: _href(url, pages) and "../" + _href(url, pages)))
+        return item
     if kind in ("link", "backlink"):
         item["targets"] = [{"title": str(t["title"]), "href": _href(t.get("url"), pages)} for t in entry.get("targets", []) if t.get("visible")]
     elif kind in ("file", "image"):
@@ -335,7 +340,7 @@ def _page(table, record, viewer, collector, pages):
             items = []
             for entry in section["items"]:
                 if entry["type"] == "field":
-                    items.append(_item(entry, collector, pages))
+                    items.append(_item(entry, collector, pages, record))
                 elif entry["type"] == "note":
                     items.append({"w": entry["w"], "kind": "note", "text": str(entry.get("text") or "")})
             if items:

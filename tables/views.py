@@ -19,7 +19,7 @@ from . import blueprints, formula, infer, links, look as table_look, masks as ta
 from .models import EDIT, NONE, READ, Field, Record, Table
 
 ICONS = ["table", "book", "list", "calendar", "users", "tag", "archive", "laptop", "clipboard", "heart", "school", "file", "image", "key", "wrench",
-         "film", "tv", "clapper", "popcorn", "star", "bookmark"]
+         "film", "tv", "clapper", "popcorn", "star", "bookmark", "notebook", "globe"]
 TABS = ("felder", "seite", "rechte", "allgemein")
 
 
