@@ -6602,3 +6602,15 @@ msgstr "Creating pages: %(n)s"
 
 msgid "Fortschritt"
 msgstr "Progress"
+
+msgid ""
+"Zur Anmeldung genügt das Passwort. Für echte personenbezogene Daten sollten "
+"Sie sie einschalten: Jeder Benutzer richtet dann bei der nächsten Anmeldung "
+"eine Authenticator-App ein."
+msgstr ""
+"A password is enough to sign in. For real personal data you should switch it"
+" on: every user then sets up an authenticator app at their next sign-in."
+
+#, python-format
+msgid "%(name)s vergrößern"
+msgstr "Enlarge %(name)s"

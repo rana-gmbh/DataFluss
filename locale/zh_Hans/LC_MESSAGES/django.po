@@ -6355,3 +6355,13 @@ msgstr "正在生成页面：%(n)s"
 
 msgid "Fortschritt"
 msgstr "进度"
+
+msgid ""
+"Zur Anmeldung genügt das Passwort. Für echte personenbezogene Daten sollten "
+"Sie sie einschalten: Jeder Benutzer richtet dann bei der nächsten Anmeldung "
+"eine Authenticator-App ein."
+msgstr "登录只需密码。处理真实个人数据时应开启此功能：每位用户在下次登录时设置身份验证器应用。"
+
+#, python-format
+msgid "%(name)s vergrößern"
+msgstr "放大 %(name)s"
