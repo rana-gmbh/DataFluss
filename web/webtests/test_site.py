@@ -296,7 +296,7 @@ class ApiAndDownloadTests(SiteCase):
 
         call_command("import_library", stdout=StringIO())
         keys = set(Template.objects.filter(official=True, published__isnull=False).values_list("key", flat=True))
-        self.assertEqual(keys, {"filme", "buecherei", "termine", "inventar"})
+        self.assertEqual(keys, {"filme", "buecherei", "termine", "inventar", "wiki"})
         self.assertEqual(Template.objects.get(key="filme").author, "DataFluss")
 
     def test_pages_carry_a_strict_policy(self):
