@@ -406,8 +406,8 @@ function afterStart() {
     school.parentElement.firstChild.textContent = t("Name (Schule, Verein, Firma …)");
     school.placeholder = chosenTemplate ? pick(chosenTemplate.title, chosenTemplate.titles) : t("z. B. Bibliothek am Markt");
     sheet.querySelector("p.muted").textContent = chosenTemplate
-      ? t("Mit den Tabellen der Vorlage und dem ersten IT-Konto. Beim ersten Anmelden wird die Zwei-Faktor-Anmeldung eingerichtet.")
-      : t("Noch ohne Tabellen, mit dem ersten IT-Konto. Beim ersten Anmelden wird die Zwei-Faktor-Anmeldung eingerichtet.");
+      ? t("Mit den Tabellen der Vorlage und dem ersten IT-Konto. Die Zwei-Faktor-Anmeldung können Sie später unter Einstellungen → Benutzer einschalten.")
+      : t("Noch ohne Tabellen, mit dem ersten IT-Konto. Die Zwei-Faktor-Anmeldung können Sie später unter Einstellungen → Benutzer einschalten.");
   }
 }
 

@@ -146,7 +146,7 @@ def _choose_modules(data):
 
 
 def _task_create(data, progress, db_dir):
-    """A new, empty school database with its first IT account. The account sets up 2FA at first sign-in."""
+    """A new, empty school database with its first IT account. Two-factor sign-in starts off (settings.REQUIRE_2FA)."""
     from django.contrib.auth.password_validation import validate_password
     from django.core.exceptions import ValidationError
     from django.core.management import call_command

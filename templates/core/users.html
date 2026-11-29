@@ -18,10 +18,10 @@
 </tr>{% endfor %}</tbody></table></div>
 <div class="space-y-4">
 <form method="post" action="{% url 'two_factor_switch' %}" class="surface p-4 space-y-2">{% csrf_token %}
-  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">{% translate "Zwei-Faktor-Anmeldung" %}</h2>{% if two_factor_on %}<span class="badge badge-ok">{% translate "Eingeschaltet" %}</span>{% else %}<span class="badge badge-warn">{% translate "Ausgeschaltet" %}</span>{% endif %}</div>
+  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">{% translate "Zwei-Faktor-Anmeldung" %}</h2>{% if two_factor_on %}<span class="badge badge-ok">{% translate "Eingeschaltet" %}</span>{% else %}<span class="badge">{% translate "Ausgeschaltet" %}</span>{% endif %}</div>
   {% if two_factor_on %}<p class="muted text-[13px]">{% translate "Alle Benutzer brauchen bei der Anmeldung einen Code aus ihrer Authenticator-App." %}</p>
   <button class="btn btn-sm" name="action" value="off" data-confirm="{% translate 'Zwei-Faktor-Anmeldung für alle Benutzer ausschalten? Danach genügt das Passwort.' %}">{% translate "Ausschalten" %}</button>
-  {% else %}<p class="muted text-[13px]">{% translate "Zur Anmeldung genügt das Passwort. Nur für Demos ohne echte Daten gedacht. Bereits eingerichtete Apps gelten nach dem Einschalten weiter." %}</p>
+  {% else %}<p class="muted text-[13px]">{% translate "Zur Anmeldung genügt das Passwort. Für echte personenbezogene Daten sollten Sie sie einschalten: Jeder Benutzer richtet dann bei der nächsten Anmeldung eine Authenticator-App ein." %}</p>
   <button class="btn btn-sm" name="action" value="on">{% translate "Einschalten" %}</button>{% endif %}
 </form>
 <form method="post" class="surface p-4 space-y-3">{% csrf_token %}<h2 class="font-semibold">{% translate "Neuer Benutzer" %}</h2>

@@ -102,7 +102,8 @@ browser, plus sync for the apps. See [docs/server.md](docs/server.md) for Docker
 ## Security
 
 Databases are encrypted on disk (SQLCipher); keys stay in the macOS Keychain or the Windows Credential
-Manager. Sign-in uses two-factor authentication. Updates and modules are signed. Please report
+Manager. Two-factor sign-in can be required for everyone (off at the start, switched on under
+Einstellungen → Benutzer). Updates and modules are signed. Please report
 vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 ## Languages

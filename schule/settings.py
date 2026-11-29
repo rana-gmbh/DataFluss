@@ -211,7 +211,9 @@ if not DEBUG and not os.environ.get("TESTING"):
 # Application settings
 VAULT_KEY = os.environ.get("VAULT_KEY", "")
 VAULT_KEY_FILE = os.environ.get("VAULT_KEY_FILE", str(BASE_DIR / ".secrets" / "vault.key"))
-REQUIRE_2FA = env_bool("REQUIRE_2FA", True)
+# Start value of a new database only (SchoolSettings.require_2fa); IT switches it under Einstellungen → Benutzer.
+# Off by default: the first steps need only a password.
+REQUIRE_2FA = env_bool("REQUIRE_2FA", False)
 SERVER_ID = os.environ.get("SERVER_ID", "eu")
 # Each server draws device numbers from its own range, so two-way sync cannot collide.
 DEVICE_NUMBER_STEP = int(os.environ.get("DEVICE_NUMBER_STEP", "2"))

@@ -138,11 +138,12 @@ In the application, open the **Terminal** tab, connect to the container, and run
 python manage.py create_admin yourname
 ```
 
-Choose a password of at least 12 characters, then sign in. You will be asked to set up two-factor
-sign-in, so have an authenticator app ready. Then upload your logo under **Einstellungen → Schule**.
+Choose a password of at least 12 characters, then sign in. Then upload your logo under
+**Einstellungen → Schule**.
 
-For a demo without real data, IT users can switch two-factor sign-in off for everyone under
-**Einstellungen → Benutzer**. Switch it back on before real data goes in.
+Two-factor sign-in starts off, so the first steps need only a password. Before real personal data goes
+in, switch it on under **Einstellungen → Benutzer**: everyone then sets up an authenticator app at their
+next sign-in. (`REQUIRE_2FA=1` makes a new database start with it on.)
 
 ## 10. Optional: load demo data
 

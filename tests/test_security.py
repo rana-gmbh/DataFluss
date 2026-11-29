@@ -163,6 +163,29 @@ class SignInTests(AppTestCase):
         response = self.client.post(reverse("login") + "?next=https://evil.example/", {"username": "it", "password": "x" * 14, "next": "https://evil.example/"})
         self.assertEqual(response.headers["Location"], "/")
 
+    @override_settings(REQUIRE_2FA=False)
+    def test_a_new_database_starts_without_two_factor_and_it_can_be_switched_on(self):
+        """Off at the start (settings.REQUIRE_2FA), so the first steps need only a password; IT switches it on."""
+        import os
+        import subprocess
+        import sys
+
+        from django.conf import settings
+
+        dotenv = settings.BASE_DIR / ".env"
+        if "REQUIRE_2FA" not in (dotenv.read_text() if dotenv.exists() else ""):  # a developer's .env would decide instead
+            env = {k: v for k, v in os.environ.items() if k != "REQUIRE_2FA"}
+            default = subprocess.run([sys.executable, "-c", "import schule.settings as s; print(s.REQUIRE_2FA)"], env=env,
+                                     capture_output=True, text=True, check=True).stdout.strip()
+            self.assertEqual(default, "False")
+        SchoolSettings.objects.all().delete()
+        self.assertFalse(SchoolSettings.load().require_2fa)
+        self.client.post(reverse("login"), {"username": "it", "password": "x" * 14})
+        self.assertEqual(self.client.get("/").status_code, 200)
+        self.client.post(reverse("two_factor_switch"), {"action": "on"})
+        self.assertTrue(SchoolSettings.load().require_2fa)
+        self.assertIn("einrichten", self.client.get("/").headers["Location"])
+
     def test_two_factor_is_enforced_then_works(self):
         SchoolSettings.objects.update(require_2fa=True)
         self.client.post(reverse("login"), {"username": "it", "password": "x" * 14})

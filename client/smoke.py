@@ -6,7 +6,7 @@
 It talks to the sidecar exactly as the shell does (frames over stdin and stdout, see sidecar.py):
 1. a demo database: sign in as IT and open the main pages,
 2. a backup of it, restored into a new database: sign in, open the same pages, and run its regular backup,
-3. a new, empty database: the sign-in page answers and the first account must set up 2FA.
+3. a new, empty database: the sign-in page answers and the first account gets in with its password.
 
 Everything happens in a temporary folder that is removed afterwards. Exit code 0 means all passed.
 """
@@ -43,9 +43,9 @@ def premium_installed():
 
 class Sidecar:
     def __init__(self, command, db_dir, keys, task=None, env=None):
-        # REQUIRE_2FA as in the built app, whatever a developer's .env says.
+        # REQUIRE_2FA as in the built app (off unless set), whatever a developer's .env says.
         extra = env
-        env = {**os.environ, "SCHULE_DB_DIR": str(db_dir), "PYTHONPATH": str(ROOT), "REQUIRE_2FA": "1",
+        env = {**os.environ, "SCHULE_DB_DIR": str(db_dir), "PYTHONPATH": str(ROOT), "REQUIRE_2FA": "0",
                "SCHULE_CLIENT_DB_NAME": db_dir.name, **keys}
         env.pop("DJANGO_SETTINGS_MODULE", None)
         if task:
@@ -268,8 +268,8 @@ def main():
         sidecar.run_task("create", account)
         sidecar.wait_ready()
         check("new: first account signs in", sidecar.sign_in(account["username"], account["password"]), (302, "/"))
-        status, _, location = sidecar.request("GET", "/")
-        check("new: first account must set up 2FA", (status, location), (302, "/anmelden/zwei-faktor/einrichten/"))
+        status, _, _location = sidecar.request("GET", "/")
+        check("new: no second factor asked at first", status, 200)
         sidecar.close()
 
         # 4. The wizard's card "Leer": own tables only, no people (tables/blueprints.py, SchoolSettings.modules_off)
