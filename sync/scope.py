@@ -66,6 +66,9 @@ class ModuleScope:
         """Keys of the module's own models that this device never sends, as Scope.ignored_keys."""
         return set()
 
+    def after_push(self, scope, touched):
+        """After a push was taken: work on the records it changed ({(model, pk)}), such as caches the server keeps."""
+
 
 def _upload_folder(field):
     """The folder a file field stores its files in: its upload_to, or the first folder of what a callable makes."""

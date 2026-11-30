@@ -398,3 +398,58 @@ class SmallThingsTests(AppTestCase):
 
         with mock.patch.object(nightly, "is_set_up", return_value=False):
             self.assertIn("Umgebungsvariable BACKUP_PASSWORD", nightly.summary()["text"])
+
+
+from .test_tables_links import LinkCase  # noqa: E402
+
+
+class SyncDeleteTests(LinkCase):
+    """A deleted record is gone before the scope check after a push, so deletions are checked on their own."""
+
+    def test_a_device_deletes_only_what_it_may_change(self):
+        from tables import links
+        from tables.models import Link
+
+        links.set_targets(self.loan, self.book, [str(self.momo.pk)])
+        links.set_targets(self.loan, self.readers, [str(self.pupil.pk)])
+        role = UserRole.objects.get(key=Role.SEKRETARIAT)
+        role.fields = {"table:ausleihen": {"f_buch": "read"}}
+        role.save()
+        device = device_for(User.objects.get(pk=self.sek.pk))
+        first_copy(device)
+        fixed = links.link_id(self.loan.pk, "f_buch")
+        free = links.link_id(self.loan.pk, "f_leser", self.pupil.pk)
+        answer = server.push(device, "b1", [{"e": "tables.link", "id": str(pk), "op": "delete", "v": hlc.tick()} for pk in (fixed, free)])
+        self.assertTrue(Link.objects.filter(pk=fixed).exists())
+        self.assertFalse(Link.objects.filter(pk=free).exists())
+        self.assertEqual([r["id"] for r in answer["rejected"]], [str(fixed)])
+
+
+class SyncSearchWordsTests(AppTestCase):
+    """A device knows only the fields its role sees, so the server keeps the search words of all fields."""
+
+    def test_pushed_search_words_do_not_replace_the_servers(self):
+        from core.context_user import set_current_user
+        from tables import services
+        from tables.models import Record
+
+        set_current_user(self.it)
+        table = services.create_table("Bücher")
+        services.create_field(table, "Intern", "text")
+        services.set_rights(table, {Role.SEKRETARIAT: "edit"})
+        momo = services.create_record(table, {"f_name": "Momo", "f_intern": "Lieblingsbuch"})
+        set_current_user(None)
+        role = UserRole.objects.get(key=Role.SEKRETARIAT)
+        role.fields = {"table:buecher": {"f_intern": "hidden"}}
+        role.save()
+        device = device_for(User.objects.get(pk=self.sek.pk))
+        first_copy(device)
+        base = FieldVersion.objects.get(record_id=momo.pk, key="+").hlc
+        server.push(device, "b1", [
+            {"e": "tables.record", "id": str(momo.pk), "op": "set", "k": "search_text", "val": "momo", "v": hlc.tick(), "base": base},
+            {"e": "tables.record", "id": str(momo.pk), "op": "set", "k": "values.f_name", "val": "Momo Neu", "v": hlc.tick(), "base": base},
+        ])
+        momo = Record.objects.get(pk=momo.pk)
+        self.assertEqual(momo.values["f_name"], "Momo Neu")
+        self.assertIn("momo neu", momo.search_text)
+        self.assertIn("lieblingsbuch", momo.search_text)

@@ -134,8 +134,25 @@ class TablesScope(ModuleScope):
         return {"values": values, "search_text": search_text}
 
     def ignored(self, scope, model):
-        if scope.vault or model._meta.label_lower != "tables.record":
+        if model._meta.label_lower != "tables.record":
             return set()
+        # A device computes the search words from the fields its role sees; the server keeps its own (after_push).
+        if scope.vault:
+            return {"search_text"}
         from .models import Field
 
-        return {f"values.{key}" for key in Field.objects.filter(type="secret").values_list("key", flat=True)}
+        return {"search_text"} | {f"values.{key}" for key in Field.objects.filter(type="secret").values_list("key", flat=True)}
+
+    def after_push(self, scope, touched):
+        """The server's search words of pushed records, from all their fields, not just those the device's role sees."""
+        from . import services
+        from .models import Record
+
+        pks = [pk for model, pk in touched if model is Record]
+        fields = {}
+        for record in Record._base_manager.filter(pk__in=pks).select_related("table"):
+            if record.table_id not in fields:
+                fields[record.table_id] = services.fields_of(record.table)
+            words = services.search_text(record, fields[record.table_id])
+            if words != record.search_text:
+                Record._base_manager.filter(pk=record.pk).update(search_text=words)

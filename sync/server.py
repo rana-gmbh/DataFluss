@@ -246,6 +246,12 @@ def _apply_items(device, scope, items, refused):
         if not scope.may_write(model, pk, keys) or not files_in_place(model, pk, pushed if isinstance(pushed, dict) else {}):
             refused.add((entity, pk))
             continue
+        if op == "delete" and (model, pk) not in outcome["touched"] and model._base_manager.filter(pk=pk).exists() and not (
+                scope.holds(model, pk) and scope.allows(model, pk, scope.when)):
+            # A deleted record is gone before the scope check after the push, so it is checked here: a device
+            # may delete only what it holds and may change (not another class's person, not someone's comment).
+            refused.add((entity, pk))
+            continue
         ignored = scope.ignored_keys(model)
         with transaction.atomic():  # one record's change; a unique clash refuses only this one
             try:
@@ -291,6 +297,8 @@ def push(device, batch, items):
         outside = {(codec.entity_of(m), pk) for m, pk in outcome["touched"]
                    if not after.holds(m, pk) or not after.allows(m, pk, outcome["when"].get((m, pk)))}
         if not outside:
+            for module in after.modules:
+                module.after_push(after, outcome["touched"])
             transaction.savepoint_commit(sid)
             break
         transaction.savepoint_rollback(sid)
