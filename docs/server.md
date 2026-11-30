@@ -46,6 +46,15 @@ Then create the first account:
 docker compose exec app python manage.py create_admin yourname
 ```
 
+The server starts as a school administration (module *Schulverwaltung*). For own tables only, as the app's
+"Leer" or a template database, create the first account like this instead:
+
+```bash
+docker compose exec app python manage.py create_admin yourname --without-schulverwaltung --name "Our club"
+```
+
+Then add tables under **Einstellungen → Tabellen → Vorlage hinzufügen …**, from the built-in templates or the catalog.
+
 ## Moving a database from the app to the server
 
 A database that started in the desktop app can become the server's data, with all its accounts,

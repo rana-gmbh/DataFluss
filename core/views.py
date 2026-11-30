@@ -480,6 +480,8 @@ def users(request):
 @require_POST
 def two_factor_switch(request):
     school = SchoolSettings.load()
+    if request.POST.get("action") != "on" and request.user.role != Role.IT:
+        raise PermissionDenied  # switching it on protects everyone; only IT may switch the protection off
     school.require_2fa = request.POST.get("action") == "on"
     school.save(update_fields=["require_2fa"])
     state = "eingeschaltet" if school.require_2fa else "ausgeschaltet"
@@ -550,11 +552,33 @@ def school_settings(request):
     return render(request, "core/school.html", {"school": school})
 
 
+def _owned_file(user, name):
+    """Photos and attachments belong to people (or support cases): True or False when the file has such an owner,
+    None when it has none. person.view alone is not enough, it holds as soon as a role sees any one kind."""
+    if not name.startswith(("photos/", "attachments/")) or "people" not in settings.INSTALLED_APPS:
+        return None
+    from people import access
+    from people.models import Attachment, Person
+
+    if name.startswith("photos/"):
+        kinds = set(Person.objects.filter(photo=name).values_list("kind", flat=True))
+        return any(access.may(user, kind) for kind in kinds) if kinds else None
+    rows = list(Attachment.objects.filter(file=name).values_list("person__kind", "support_case_id"))
+    if not rows:
+        return None
+    return any((kind and access.may(user, kind)) or (case and user.can("device.view")) for kind, case in rows)
+
+
 def _may_open_upload(user, name):
     """Files of a module's section have their own views. Without person.view, an account gets the logo and what a module allows."""
-    if name.startswith(tuple(prefix for prefixes in modules.hooks("private_media") for prefix in prefixes)):
-        return False
-    if user.can("person.view") or name == SchoolSettings.load().logo.name:
+    if name.startswith(tuple(prefix for prefixes in modules.hooks("private_media") for prefix in prefixes) + (".thumbs/",)):
+        return False  # thumbnails only through person_thumb, which checks the photo they come from
+    if name == SchoolSettings.load().logo.name:
+        return True
+    owned = _owned_file(user, name)
+    if owned is not None:
+        return owned or any(allowed(user, name) for allowed in modules.hooks("media_access"))
+    if user.can("person.view"):
         return True
     return any(allowed(user, name) for allowed in modules.hooks("media_access"))
 

@@ -1,6 +1,6 @@
 # What the template site needs. The image installs the platform's requirements.lock (same pinned and hashed
 # versions as DataFluss), which includes all of these.
-Django>=5.2.8,<5.3
+Django>=5.2.19,<5.3
 psycopg[binary]>=3.2
 gunicorn>=23
 whitenoise>=6.7

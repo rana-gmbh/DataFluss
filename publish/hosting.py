@@ -118,7 +118,9 @@ def api(request, root, path, quota, info):
                 raise Refused(404, "not found")
             return FileResponse(target.open("rb"), content_type="application/octet-stream")
         if request.method == "PUT":
-            store(root, path, request.body, quota)
+            # Read from the stream, not request.body: that stops at DATA_UPLOAD_MAX_MEMORY_SIZE (a few MB), far below
+            # MAX_FILE, so every larger picture or PDF failed. store() refuses more than MAX_FILE.
+            store(root, path, request.read(MAX_FILE + 1), quota)
             return JsonResponse({"ok": True}, status=201)
         if request.method == "DELETE":
             remove(root, path)
@@ -145,6 +147,8 @@ def serve(root, path, indexable=True):
     if ext not in INLINE:
         response["Content-Disposition"] = "attachment"
     response["Content-Security-Policy"] = SANDBOX_CSP
+    if ext == "woff2":  # a sandboxed page has no origin, and fonts load with CORS: the site's own fonts are public
+        response["Access-Control-Allow-Origin"] = "*"
     response["X-Content-Type-Options"] = "nosniff"
     response["Referrer-Policy"] = "no-referrer"
     response["Cache-Control"] = "public, max-age=31536000, immutable" if path.startswith("_media/") else "public, no-cache"

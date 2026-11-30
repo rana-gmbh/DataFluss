@@ -165,7 +165,7 @@ def count_download(template):
 
 
 def forget_user(user):
-    """Deletes an account: its reviews go, templates never published go, published ones stay under
+    """Deletes an account: its reviews and websites go, templates never published go, published ones stay under
     "gelöschtes Konto" (they were shared under CC BY 4.0) without anything still waiting."""
     with transaction.atomic():
         for template in Template.objects.filter(owner=user):
@@ -174,6 +174,13 @@ def forget_user(user):
             else:
                 template.versions.filter(status=Version.SUBMITTED).update(status=Version.WITHDRAWN)
         touched = list(Template.objects.filter(reviews__user=user).distinct())
+        # The account's websites go with it, and so do their files: a new site with the same name gets the same
+        # folder (seiten/hosting.py root), so nothing of this account may stay there.
+        from publish.hosting import remove_all
+        from seiten.hosting import root
+
+        folders = [root(site) for site in user.sites.all()]
+        transaction.on_commit(lambda: [remove_all(folder) for folder in folders])
         user.delete()
         for template in touched:
             recount(template)

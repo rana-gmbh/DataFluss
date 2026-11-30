@@ -14,11 +14,12 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.db.models import Max
 
+from core import hlc as clock
 from core.models import SchoolSettings, User
 
 from . import apply, codec
 from .models import CREATED, DELETED, Conflict, Device, FieldVersion, Holding, Journal, PushBatch
-from .scope import Scope
+from .scope import Scope, files_in_place
 
 MAX_RECORDS = 400
 MAX_CHANGES = 2000
@@ -237,8 +238,12 @@ def _apply_items(device, scope, items, refused):
         op = item["op"]
         keys = list(item.get("f", {})) if op == "upsert" else [item.get("k", DELETED)]
         stamps = item["v"].values() if isinstance(item.get("v"), dict) else [item.get("v")]
+        if not all(clock.acceptable(stamp) for stamp in stamps if stamp):
+            outcome["rejected"].append({"e": entity, "id": str(pk), "reason": "clock"})
+            continue
         scope.when = outcome["when"][(model, pk)] = scope.change_day(stamps)
-        if not scope.may_write(model, pk, keys):
+        pushed = item.get("f", {}) if op == "upsert" else {item.get("k"): item.get("val")} if op == "set" else {}
+        if not scope.may_write(model, pk, keys) or not files_in_place(model, pk, pushed if isinstance(pushed, dict) else {}):
             refused.add((entity, pk))
             continue
         ignored = scope.ignored_keys(model)
@@ -249,13 +254,15 @@ def _apply_items(device, scope, items, refused):
                     if exists:
                         for name, raw in item["f"].items():
                             stamp = item["v"].get(name) or item["v"].get(CREATED)
-                            if name not in ignored and stamp:
+                            # A whole dictionary would overwrite the ignored keys in it (secrets the device lacks).
+                            whole_with_ignored = any(key.startswith(f"{name}.") for key in ignored)
+                            if name not in ignored and not whole_with_ignored and stamp:
                                 _receive_key(device, model, pk, name, raw, stamp, "", outcome)
                     else:
                         fields = {k: v for k, v in item["f"].items() if k not in ignored}
                         apply.upsert(model, pk, fields, item["v"], device.node, journal=True)
                 elif op == "set":
-                    if item["k"] not in ignored:
+                    if item["k"] not in ignored and not any(key.startswith(f"{item['k']}.") for key in ignored):
                         _receive_key(device, model, pk, item["k"], item.get("val"), item["v"], item.get("base", ""), outcome)
                 elif op == "delete":
                     if model._base_manager.filter(pk=pk).exists():

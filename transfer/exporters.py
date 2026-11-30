@@ -24,7 +24,7 @@ def to_csv(titles, rows):
     buffer = io.StringIO()
     buffer.write("﻿")
     writer = csv.writer(buffer, delimiter=";", lineterminator="\r\n")
-    writer.writerow(titles)
+    writer.writerow([_safe(title) for title in titles])  # titles are field names people chose
     for row in rows:
         writer.writerow([_safe(v) for v in row])
     return buffer.getvalue().encode("utf-8")
@@ -34,7 +34,7 @@ def to_xlsx(titles, rows, sheet=None):
     book = Workbook()
     ws = book.active
     ws.title = (sheet or _("Daten"))[:31]
-    ws.append(titles)
+    ws.append([_safe(title) for title in titles])
     for cell in ws[1]:
         cell.font = Font(bold=True, color="FFFFFF")
         cell.fill = PatternFill("solid", fgColor="2553EB")

@@ -29,7 +29,8 @@ def _may_add(data):
 @require("tables.design")
 def catalog_list(request):
     """The catalog's templates, loaded into "Vorlage hinzufügen" after the page (the catalog may answer slowly)."""
-    context = {"enabled": catalog.enabled(), "connected": plan.is_connected(), "free": blueprints.database_free(), "rows": [], "error": ""}
+    context = {"enabled": catalog.enabled(), "connected": plan.is_connected(), "free": blueprints.database_free(), "rows": [], "error": "",
+               "catalog_url": catalog.base_url() + "/", "catalog_host": catalog.base_url().split("://", 1)[-1]}
     if context["enabled"] and not context["connected"]:
         try:
             applied, built_in = blueprints.applied_ids(), catalog.reserved_ids()  # the platform's own come with DataFluss

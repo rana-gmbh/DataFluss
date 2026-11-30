@@ -7315,3 +7315,66 @@ msgid "%(n)s vorbereiteter Schritt"
 msgid_plural "%(n)s vorbereitete Schritte"
 msgstr[0] "%(n)s prepared step"
 msgstr[1] "%(n)s prepared steps"
+
+msgid "DataFluss-Hosting (databases.datafluss.de oder ein DataFluss-Server)"
+msgstr "DataFluss hosting (databases.datafluss.de or a DataFluss server)"
+
+msgid "%(template)s ist angewendet."
+msgstr "%(template)s is applied."
+
+msgid "%(template)s: Es fehlte nichts."
+msgstr "%(template)s: nothing was missing."
+
+msgid "Verbundene Computer übernehmen diese Auswahl beim nächsten Abgleich."
+msgstr "Connected computers take over this choice at the next sync."
+
+msgid "Verbundene Computer und Abgleich"
+msgstr "Connected computers and sync"
+
+msgid ""
+"Die Website legen Sie dort an: kostenlos auf templates.datafluss.de unter "
+"„Websites“ (anmelden, einmal freischalten lassen), oder auf einem DataFluss-"
+"Server unter Einstellungen → Veröffentlichen → Websites von anderen Geräten."
+" Dort steht auch der Token."
+msgstr ""
+"Create the website there: free on templates.datafluss.de under “Websites” "
+"(sign in, have it unlocked once), or on a DataFluss server under Settings → "
+"Publish → Websites from other devices. The token is shown there too."
+
+msgid ""
+"Eine ZIP-Datei lädt man selbst herunter; automatisch veröffentlichen geht "
+"mit jedem anderen Ziel."
+msgstr ""
+"A ZIP file is downloaded by hand; every other target can publish "
+"automatically."
+
+msgid ""
+"Bei den anderen Zielen (Ordner, Hosting, WebDAV, FTP, SFTP, S3, Netlify, "
+"Vercel, GitHub Pages) bleibt die Website liegen, bis Sie sie dort löschen."
+msgstr ""
+"With the other targets (folder, hosting, WebDAV, FTP, SFTP, S3, Netlify, "
+"Vercel, GitHub Pages) the website stays until you delete it there."
+
+msgid ""
+"Computer mit einer Kopie der Daten, und Änderungen, bei denen eine Person "
+"entscheiden sollte."
+msgstr ""
+"Computers with a copy of the data, and changes a person should decide on."
+
+msgid "Verbundene Computer"
+msgstr "Connected computers"
+
+msgid ""
+"Noch keine Vorlagen von anderen: Im Katalog stehen bisher die "
+"mitgelieferten. Eigene Tabellen teilen Sie mit „Als Vorlage exportieren“ und"
+" dem Hochladen dort."
+msgstr ""
+"No templates from others yet: so far the catalog holds the built-in ones. "
+"Share your own tables with “Export as template” and an upload there."
+
+msgid "Aus dem Vorlagenkatalog"
+msgstr "From the template catalog"
+
+msgid "Danach können Sie die Datei im Vorlagenkatalog mit anderen teilen:"
+msgstr ""
+"Afterwards you can share the file with others in the template catalog:"

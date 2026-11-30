@@ -67,6 +67,36 @@ class ModuleScope:
         return set()
 
 
+def _upload_folder(field):
+    """The folder a file field stores its files in: its upload_to, or the first folder of what a callable makes."""
+    if callable(field.upload_to):  # tables.Attachment: tables/<table>/<record>/<pk>-<name>
+        return f"{field.model._meta.app_label}/"
+    return field.upload_to if field.upload_to.endswith("/") else field.upload_to + "/"
+
+
+def files_in_place(model, pk, pushed):
+    """Whether the file names a push sets ({field name: value}) lie in their field's own folder and belong to no
+    other record: otherwise a device could point an attachment at a photo or file it may not see, then fetch it."""
+    from django.db import models as db_models
+
+    for field in model._meta.concrete_fields:
+        if not isinstance(field, db_models.FileField) or field.name not in pushed:
+            continue
+        name = pushed[field.name] or ""
+        if not name:
+            continue
+        if not isinstance(name, str) or not name.startswith(_upload_folder(field)) or ".." in name:
+            return False
+        for other in codec.synced_models():
+            for other_field in (f for f in other._meta.concrete_fields if isinstance(f, db_models.FileField)):
+                held = other._base_manager.filter(**{other_field.attname: name})
+                if other is model:
+                    held = held.exclude(pk=pk)
+                if held.exists():
+                    return False
+    return True
+
+
 def module_scopes():
     from core import modules
 
@@ -283,7 +313,9 @@ class Scope:
             names = {f"values.{key}" for key in fieldrules.read_only(self.user, fieldrules.table_entity(row.table))}
         else:
             return False
-        return bool(names & set(keys))
+        # The whole dictionary ("values", "custom") would replace the fixed keys in it too.
+        whole = {"custom"} if label == "people.person" else {"values"}
+        return bool(names & set(keys)) or bool(names and whole & set(keys))
 
     def may_write(self, model, pk, keys):
         """Whether the device's user may make this change. Scope is checked after the whole push."""

@@ -76,7 +76,7 @@ def report_done(request, pk):
     report = get_object_or_404(Report, pk=pk)
     action = request.POST.get("action")
     if action == "hide_template":
-        Template.objects.filter(pk=report.template_id).update(withdrawn=True)
+        Template.objects.filter(pk=report.template_id).update(withdrawn=True, blocked=True)  # the owner cannot show it again
     elif action == "hide_review" and report.review_id:
         Review.objects.filter(pk=report.review_id).update(text_status=Review.REJECTED)
     report.handled = True

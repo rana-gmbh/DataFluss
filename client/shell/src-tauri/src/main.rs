@@ -37,7 +37,7 @@ use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_opener::OpenerExt;
 
 use databases::{Keys, Node};
-use sidecar::{plain, webview_origin, Sidecar};
+use sidecar::{is_own_url, plain, webview_origin, Sidecar};
 
 const LAUNCHER: &str = "launcher";
 
@@ -77,8 +77,11 @@ fn from_launcher(window: &WebviewWindow) -> Result<(), String> {
 }
 
 fn sidecar_program(app: &AppHandle) -> Result<PathBuf, String> {
+    // For development only: a sidecar outside the bundle. Never in a release build, where it would hand the
+    // database's keys from the Keychain to any program a local process names.
+    #[cfg(debug_assertions)]
     if let Ok(path) = std::env::var("SCHULE_SIDECAR") {
-        return Ok(PathBuf::from(path)); // For development: a sidecar outside the bundle.
+        return Ok(PathBuf::from(path));
     }
     let name = if cfg!(windows) { "schule-sidecar.exe" } else { "schule-sidecar" };
     Ok(app.path().resource_dir().map_err(|e| e.to_string())?.join("sidecar").join(name))
@@ -212,7 +215,7 @@ fn database_of_label(label: &str) -> Option<&str> {
 /// What every window of a database shares: its pages stay inside the app, other sites open in the
 /// default browser, downloads land in Downloads, and target="_blank" opens another window of the app.
 fn database_window<'a>(builder: WebviewWindowBuilder<'a, tauri::Wry, AppHandle>, app: &AppHandle, id: &str, own_label: &str) -> WebviewWindowBuilder<'a, tauri::Wry, AppHandle> {
-    let origin = webview_origin(id);
+    let own_id = id.to_string();
     let opener = app.clone();
     let downloads = app.clone();
     let windows = app.clone();
@@ -228,7 +231,7 @@ fn database_window<'a>(builder: WebviewWindowBuilder<'a, tauri::Wry, AppHandle>,
         // dragging fields into a mask did nothing. Without it WebKit handles drags, files included.
         .disable_drag_drop_handler()
         .on_navigation(move |url| {
-            if url.as_str().starts_with(&origin) || url.as_str() == "about:blank" {
+            if is_own_url(url, &own_id) || url.as_str() == "about:blank" {
                 return true;
             }
             // Einstellungen → Aktualisierung of a local database: the app's own update check (Sparkle).
@@ -259,7 +262,7 @@ fn database_window<'a>(builder: WebviewWindowBuilder<'a, tauri::Wry, AppHandle>,
         // Printing is a form with target="_blank" whose answer is a PDF. WebKit sends the request,
         // form data included, into the window made here, which shows the PDF and prints with ⌘P.
         .on_new_window(move |url, features| {
-            if !url.as_str().starts_with(&webview_origin(&db)) {
+            if !is_own_url(&url, &db) {
                 if matches!(url.scheme(), "http" | "https" | "mailto") {
                     let _ = windows.opener().open_url(url.as_str(), None::<&str>);
                 }

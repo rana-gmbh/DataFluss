@@ -194,4 +194,6 @@ def ai_change_undo(request, pk):
         messages.success(request, _("Rückgängig gemacht: %(summary)s") % {"summary": change.summary})
     except recorder.UndoError as exc:
         messages.error(request, str(exc))
-    return redirect(request.POST.get("next") if request.POST.get("next", "").startswith("/") else "ai_settings")
+    target = request.POST.get("next", "")
+    # Only a path of this site: "//host" and "/\\host" would lead elsewhere.
+    return redirect(target if target.startswith("/") and not target.startswith(("//", "/\\")) else "ai_settings")

@@ -173,8 +173,13 @@ def refresh(record, fields=None):
     fields = fields if fields is not None else fields_of(record.table)
     named = title_field(record.table, fields)
     record.title = _title_text(record, named)[:300] if named else ""
+    record.search_text = search_text(record, fields)
+
+
+def search_text(record, fields):
+    """The words a record is found by, from these of its fields (sync/scope: only those a role sees)."""
     words = [str(display(record, f, localized=False)) for f in fields if f.type in SEARCHABLE and stored(record, f) not in (None, "", [])]
-    record.search_text = " ".join(words).lower()[:5000]
+    return " ".join(words).lower()[:5000]
 
 
 def _assign(record, field, raw):

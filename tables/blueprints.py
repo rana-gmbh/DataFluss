@@ -621,14 +621,21 @@ def _export_demo(table, fields, keys, user):
 
     if user is not None and not services.may_read(user, table):
         return []
+    from core import fieldrules
+
+    unseen = fieldrules.hidden(user, fieldrules.table_entity(table)) if user is not None else set()
     rows = []
     for record in Record.objects.filter(table=table).order_by("created_at")[:DEMO_ROWS]:
         row = {}
         for key, spec in fields.items():
-            if spec["type"] in ("secret", "file", "image", "formula", "backlink"):
+            if spec["type"] in ("secret", "file", "image", "formula", "backlink") or key in unseen:
                 continue
             if spec["type"] == "link":
-                ids = links.targets(record, Field.objects.get(table=table, key=key))
+                field = Field.objects.get(table=table, key=key)
+                target = links.target_table(field)
+                if user is not None and (target is None or not services.may_read(user, target)):
+                    continue
+                ids = links.targets(record, field)
                 titles = list(Record.objects.filter(pk__in=ids).values_list("title", flat=True))
                 if titles:
                     row[key] = titles if (spec.get("config") or {}).get("multiple") else titles[0]

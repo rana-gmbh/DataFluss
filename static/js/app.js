@@ -35,10 +35,10 @@ window.App = (function () {
     }
   };
 
+  // Safe in text and in quoted attributes: innerHTML of a text node leaves " and ' as they are.
   function esc(text) {
-    const d = document.createElement("div");
-    d.textContent = text == null ? "" : String(text);
-    return d.innerHTML;
+    return (text == null ? "" : String(text)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   function toast(text, options = {}) {

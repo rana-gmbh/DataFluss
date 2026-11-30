@@ -60,6 +60,17 @@ def kind_of(field):
     return ft.config(field).get("target", "")
 
 
+def _matching(rows, table, user, terms):
+    """Records with every term. A table with fields the role does not see is searched by title only, since the
+    search text holds them all (as services.search does)."""
+    from core import fieldrules
+
+    private = bool(fieldrules.hidden(user, fieldrules.table_entity(table)))
+    for term in terms:
+        rows = rows.filter(title__icontains=term) if private else rows.filter(search_text__contains=term.lower())
+    return rows
+
+
 def target_table(field):
     return Table.objects.filter(key=ft.config(field).get("table", "")).first() if kind_of(field) == Link.RECORD else None
 
@@ -208,9 +219,7 @@ def candidates(user, field, query, limit=20):
         table = target_table(field)
         if table is None or not services.may_read(user, table):
             return []
-        rows = Record.objects.filter(table=table)
-        for term in query.split():
-            rows = rows.filter(search_text__contains=term)
+        rows = _matching(Record.objects.filter(table=table), table, user, query.split())
         out = [{"id": str(r.pk), "title": r.title or _("(ohne Titel)"), "sub": table.display_name} for r in rows.order_by("title")[:limit]]
     elif kind in (Link.PUPIL, Link.STAFF) and user.can(f"{kind}.view"):
         from django.db.models import Q
@@ -362,9 +371,7 @@ def backlink_candidates(user, field, query, record, limit=20):
     table, _link = backlink_source(field)
     if table is None or not services.may_read(user, table):
         return []
-    rows = Record.objects.filter(table=table)
-    for term in (query or "").strip().lower().split():
-        rows = rows.filter(search_text__contains=term)
+    rows = _matching(Record.objects.filter(table=table), table, user, (query or "").strip().lower().split())
     linked = {r.pk for r in backlink_records(record, field)}
     return [{"id": str(r.pk), "title": r.title or _("(ohne Titel)"), "sub": table.display_name} for r in rows.order_by("title")[:limit + len(linked)]
             if r.pk not in linked][:limit]

@@ -11,3 +11,17 @@ docs
 tests
 web/data
 web/staticfiles
+# Local files that must never end up in an image built from a working copy
+backups
+db.sqlite3
+db.sqlite3-*
+CLAUDE.local.md
+Screenshots
+client/.venv
+client/.venv-win
+client/build
+client/dist
+client/release
+client/shell/node_modules
+client/shell/src-tauri/target
+**/__pycache__

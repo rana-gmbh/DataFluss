@@ -202,6 +202,7 @@ def _export_table(request, key, fmt, columns, ids):
 
 
 @require("data.export")
+@require("device.view")  # the devices with their holders, as the IT pages show them
 def export_assets(request):
     fmt = request.GET.get("format", "xlsx")
     if fmt not in ("csv", "xlsx"):

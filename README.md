@@ -2,6 +2,7 @@
 <h1 align="center">DataFluss</h1>
 <p align="center">Your own database. On your computer, on your server, or both — always in sync.</p>
 <p align="center">
+  <a href="https://datafluss.de">datafluss.de</a> · <a href="https://templates.datafluss.de">Templates</a> ·
   <a href="https://github.com/rana-gmbh/DataFluss/releases/latest">Download</a> ·
   <a href="#quick-start">Quick start</a> · <a href="#modules">Modules</a> · <a href="#run-a-server">Server</a> ·
   <a href="docs/BUILD.md">Build from source</a>
@@ -11,7 +12,8 @@
 
 ## What is DataFluss?
 
-DataFluss keeps structured data — people, classes, devices, logins — in databases you own.
+DataFluss keeps structured data — collections, inventories, a club's members, a personal wiki or a whole
+school — in databases you own. Think Airtable or Ninox, but on your own computer, encrypted and open source.
 
 - **Works offline.** Every database lives on your Mac or PC, encrypted.
 - **Syncs when you want.** Connect a database to a DataFluss server and changes flow both ways, also
@@ -21,6 +23,11 @@ DataFluss keeps structured data — people, classes, devices, logins — in data
 - **Your own tables.** Design tables with links, computed fields, record pages and printouts, or start
   from a template such as [films & series](#example-films--series) or the library. No code needed.
 - **Prints well.** Design ID cards, lists and letters, and print them as PDF.
+- **Publishes.** Chosen tables become a read-only website: on your own server, on Vercel, GitHub Pages and others,
+  or free on databases.datafluss.de.
+- **Shares templates.** Install ready-made databases from [templates.datafluss.de](https://templates.datafluss.de)
+  and share your own.
+- **Optional AI.** Off by default; with your own key, a local model, or from Claude and other AI apps over MCP.
 - **Open source** under the AGPL-3.0.
 
 | | |
@@ -65,10 +72,11 @@ The apps update themselves. Server and apps always carry the same version number
 ## Quick start
 
 1. Install and open DataFluss. A short welcome explains the four ways in.
-2. Click **Mit erfundenen Daten ausprobieren** to look around with invented people, or **Neue Datenbank**
-   to start your own.
-3. Pick a starting point, such as *Schulverwaltung*, name your database and create the first account.
-   A short tour shows you where everything is; it is under **Hilfe** whenever you want it again.
+2. Click **New database** (*Neue Datenbank*) to start your own, or **Try it with invented data** to look around
+   a school administration with invented people.
+3. Start blank, from a template such as *Films & series* or *Personal wiki* (also those of
+   templates.datafluss.de), or as *Schulverwaltung*; name your database and create the first account.
+   A short tour shows you where everything is; it is under **Help** whenever you want it again.
 
 ![The start screen](docs/screenshots/start.png)
 

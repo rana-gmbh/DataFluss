@@ -2,6 +2,7 @@
 import json
 import re
 
+from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db.models import Count
@@ -279,10 +280,15 @@ def table_blueprints(request):
         except blueprints.BlueprintError as exc:
             messages.error(request, str(exc))
             return redirect("table_blueprints")
-        text = _("%(template)s: %(n)s neu angelegt.") % {"template": blueprints.title(template), "n": len(report["created"])}
+        name = blueprints.title(template)
+        text = _("%(template)s ist angewendet.") % {"template": name} if report["created"] else _("%(template)s: Es fehlte nichts.") % {"template": name}
         if report["changed"]:
             text += " " + _("Angepasst und deshalb nicht aktualisiert: %(items)s.") % {"items": ", ".join(report["changed"])}
         messages.success(request, text)
+        # Straight to the template's first table, where its records are; the table list only after an update.
+        first = Table.objects.filter(key=(template.get("tables") or [{}])[0].get("key", ""), archived=False).first()
+        if first is not None and report["created"] and services.may_read(request.user, first):
+            return redirect("table_records", key=first.key)
         return redirect("table_list")
     rows = []
     shown = [t for t in found.values() if blueprints.offered(t, found)]
@@ -331,7 +337,8 @@ def table_export(request):
     else:
         chosen = {str(t.pk) for t in tables if first_section and t.section == first_section} or {str(t.pk) for t in tables}
     return render(request, "tables/export.html", {"groups": groups, "chosen": chosen, "values": values, "problems": problems,
-                                                  "skipped": skipped, "active_nav": "settings_home"})
+                                                  "skipped": skipped, "active_nav": "settings_home",
+                                                  "catalog_upload_url": f"{settings.TEMPLATE_CATALOG_URL}/hochladen/"})
 
 
 # ---------------------------------------------------------------- a new table from a file

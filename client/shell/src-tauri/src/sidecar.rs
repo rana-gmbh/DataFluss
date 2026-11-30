@@ -31,6 +31,14 @@ pub fn webview_origin(id: &str) -> String {
     }
 }
 
+/// Whether `url` belongs to this database's own pages: the same scheme and exactly the same host. A prefix test
+/// of the text would also let https://app.<id>.example.com or https://app.<id>@example.com into the window.
+pub fn is_own_url(url: &tauri::Url, id: &str) -> bool {
+    let host = if cfg!(windows) { format!("app.{id}") } else { id.to_string() };
+    let scheme = if cfg!(windows) { "https" } else { "app" };
+    url.scheme() == scheme && url.host_str() == Some(host.as_str()) && url.username().is_empty() && url.password().is_none() && url.port().is_none()
+}
+
 /// The request headers as the sidecar gets them. Only this database's own windows reach a sidecar
 /// (the scheme handler checks the window), so the shell vouches for the origin. That matters because
 /// WebKit sends neither Origin nor Referer with an XMLHttpRequest on a custom scheme, and htmx saves

@@ -935,7 +935,10 @@ def compute(record, field, context=None):
     try:
         if expression not in context.trees:
             context.trees[expression] = parse(expression)
-        return _evaluate(context.trees[expression], record, context)
+        try:
+            return _evaluate(context.trees[expression], record, context)
+        except (ArithmeticError, ValueError):  # round(x, 100), a date plus a million years: an error, never a crash
+            raise FormulaError(_("Diese Werte lassen sich nicht so berechnen."))
     finally:
         context.computing.pop()
 

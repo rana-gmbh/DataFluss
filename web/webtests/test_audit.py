@@ -1,0 +1,79 @@
+"""Fixes from the audit of 2026-11-30: reviewers' decisions hold, deleted accounts leave nothing behind, the
+sign-in mail carries only a plain path."""
+from pathlib import Path
+
+from django.core import mail
+from django.urls import reverse
+
+from katalog import services
+from katalog.models import Report, Template
+from seiten import hosting
+from seiten.models import Site
+
+from .test_seiten import SitesCase
+from .test_site import SiteCase, human
+
+
+class ReviewerDecisionTests(SiteCase):
+    def test_the_owner_cannot_show_a_template_a_reviewer_blocked(self):
+        template = self.published()
+        Report.objects.create(template=template, reason="Werbung")
+        self.as_reviewer()
+        self.client.post(reverse("review_report", args=[Report.objects.get().pk]), {"action": "hide_template"})
+        template.refresh_from_db()
+        self.assertTrue(template.withdrawn and template.blocked)
+
+        self.client.force_login(self.anna)
+        self.assertContains(self.client.get(reverse("my_templates")), "vom Prüfer gesperrt")
+        self.client.post(reverse("template_withdraw", args=[template.key]), {"action": "restore"})
+        template.refresh_from_db()
+        self.assertTrue(template.withdrawn)
+
+    def test_an_owner_still_withdraws_and_restores_their_own(self):
+        template = self.published()
+        self.client.force_login(self.anna)
+        self.client.post(reverse("template_withdraw", args=[template.key]))
+        self.client.post(reverse("template_withdraw", args=[template.key]), {"action": "restore"})
+        self.assertFalse(Template.objects.get(pk=template.pk).withdrawn)
+
+
+class SignInMailTests(SiteCase):
+    def test_next_never_adds_text_to_the_mail(self):
+        self.client.post(reverse("login"), human({"email": "anna@example.org", "next": "/x\n\nIhr Konto wird gelöscht"}))
+        body = mail.outbox[-1].body
+        self.assertNotIn("gelöscht", body)
+        self.client.post(reverse("login"), human({"email": "ben@example.org", "next": "/vorlagen/?q=a b"}))
+        self.assertNotIn("q=a b", mail.outbox[-1].body)  # refused: spaces end a link in a mail
+
+
+class SiteFilesTests(SitesCase):
+    def test_a_deleted_account_takes_its_site_files_along(self):
+        site, token = self.granted_site()
+        self.api("put", "files/index.html", token, b"<p>ok</p>")
+        folder = hosting.root(site)
+        self.assertTrue((Path(folder) / "index.html").is_file())
+        with self.captureOnCommitCallbacks(execute=True):
+            services.forget_user(self.anna)
+        self.assertFalse(Path(folder).exists())
+
+    def test_a_site_switched_off_keeps_its_address_when_the_owner_deletes_it(self):
+        site, token = self.granted_site()
+        site.disabled = True
+        site.save()
+        self.client.force_login(self.anna)
+        self.client.post(reverse("sites_action"), {"action": "delete", "site": site.pk})
+        self.assertTrue(Site.objects.filter(pk=site.pk).exists())
+        self.assertEqual(self.api("get", "site", token).status_code, 401)  # the old token is gone
+        self.client.post(reverse("sites_action"), {"action": "create", "name": "Filmclub"})
+        self.assertNotEqual(Site.objects.exclude(pk=site.pk).get().slug, site.slug)
+
+
+class LargeFileTests(SitesCase):
+    def test_a_file_larger_than_djangos_body_limit_is_stored(self):
+        from django.test import override_settings
+
+        site, token = self.granted_site()
+        with override_settings(SITES_QUOTA_MB=10):
+            answer = self.api("put", "files/_media/gross.pdf", token, b"x" * (3 * 1024 * 1024))
+        self.assertEqual(answer.status_code, 201)
+        self.assertEqual((Path(hosting.root(site)) / "_media" / "gross.pdf").stat().st_size, 3 * 1024 * 1024)

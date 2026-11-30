@@ -25,14 +25,22 @@ from .models import HostedSite, Publication
 from .render import MANIFEST
 
 LAYOUTS = ("list", "gallery")
-SITE_CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+# The sandbox gives every published file an origin of its own (as hosting.SANDBOX_CSP does on a hosting server):
+# whatever lies in a site's folder, it can never act as a signed-in person of this server.
+SITE_CSP = ("sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads; "
+            "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
             "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+# The preview runs in the app's own window, also on a computer, where a page without an origin may not load the
+# app's files; it shows only what DataFluss rendered, and record files download all the same.
+PREVIEW_CSP = SITE_CSP.split("; ", 1)[1]
+# Pictures of records are re-encoded to WebP (snapshot.py); every other file of a record only downloads.
+INLINE_MEDIA = ("webp",)
 
 
 def _targets():
     """The targets this database offers: a computer hosts nothing, a server has no folder of its own to pick."""
     names = {Publication.ZIP: _("ZIP-Datei"), Publication.FOLDER: _("Ordner auf diesem Computer"),
-             Publication.SERVER: _("Auf diesem Server (/p/…)"), Publication.HOSTING: _("DataFluss-Hosting (datafluss.de oder anderer Server)"),
+             Publication.SERVER: _("Auf diesem Server (/p/…)"), Publication.HOSTING: _("DataFluss-Hosting (databases.datafluss.de oder ein DataFluss-Server)"),
              Publication.WEBDAV: _("WebDAV"), Publication.FTP: _("FTP / FTPS"), Publication.SFTP: "SFTP",
              Publication.S3: _("S3-kompatibel"), Publication.NETLIFY: "Netlify", Publication.VERCEL: "Vercel",
              Publication.GITHUB: "GitHub Pages"}
@@ -40,8 +48,12 @@ def _targets():
     return [(key, names[key]) for key in Publication.TARGETS if key not in hidden]
 
 
-def _roles():
-    return [(value, label) for value, label in role_choices()]
+def _roles(user=None, keep=None):
+    """The roles a publication may show what they see. For a user, only those the user may give an account
+    (core/views_roles.py may_assign), so publishing never shows more than the user may read; `keep` stays offered."""
+    from core.views_roles import may_assign
+
+    return [(value, label) for value, label in role_choices() if user is None or value == keep or may_assign(user, value)]
 
 
 def _default_role():
@@ -146,7 +158,7 @@ def publication_detail(request, pk):
             messages.success(request, _("Gespeichert."))
         return redirect("publication_detail", pk=publication.pk)
     return render(request, "publish/detail.html", {
-        "p": publication, "offer": _offer(publication), "roles": _roles(), "languages": _languages(), "targets": _targets(),
+        "p": publication, "offer": _offer(publication), "roles": _roles(request.user, keep=publication.role), "languages": _languages(), "targets": _targets(),
         "has_password": bool(publication.target_secret), "config": publication.target_config or {},
         "site_url": request.build_absolute_uri(f"/p/{publication.slug}/") if publication.target == Publication.SERVER else "",
         "zip_ready": publication.target == Publication.ZIP and default_storage.exists(service.zip_name(publication)),
@@ -170,7 +182,7 @@ def _save(request, publication):
             publication.slug = slug
         if post.get("language") in dict(_languages()):
             publication.language = post["language"]
-        if post.get("role") in dict(_roles()):
+        if post.get("role") in dict(_roles(request.user, keep=publication.role)):
             publication.role = post["role"]
         publication.indexable = bool(post.get("indexable"))
     elif section == "auto":
@@ -427,7 +439,7 @@ def publication_zip(request, pk):
 def publication_preview(request, pk, path=""):
     """The preview of a site inside the app (published/.preview/<id>/)."""
     publication = _pick(request, pk)
-    return _serve(service.preview_folder(publication), path, indexable=False, private=True)
+    return _serve(service.preview_folder(publication), path, indexable=False, private=True, csp=PREVIEW_CSP)
 
 
 # ---------------------------------------------------------------- the sites of this server
@@ -453,7 +465,7 @@ def site_file(request, slug, path=""):
                   protected=protected)
 
 
-def _serve(folder, path, indexable, private, protected=False):
+def _serve(folder, path, indexable, private, protected=False, csp=SITE_CSP):
     if path == "" or path.endswith("/"):
         path += "index.html"
     if path == MANIFEST:
@@ -467,9 +479,11 @@ def _serve(folder, path, indexable, private, protected=False):
     ext = path.rsplit(".", 1)[-1].lower() if "." in path else ""
     content_type = TYPES.get(ext) or mimetypes.guess_type(path)[0] or "application/octet-stream"
     response = FileResponse(default_storage.open(name, "rb"), content_type=content_type)
-    if ext not in TYPES:  # files of records download, they never open in the site's origin
-        response["Content-Disposition"] = "attachment"
-    response["Content-Security-Policy"] = SITE_CSP
+    if ext not in TYPES or (path.startswith("_media/") and ext not in INLINE_MEDIA):
+        response["Content-Disposition"] = "attachment"  # files of records download, they never open as a page
+    response["Content-Security-Policy"] = csp
+    if ext == "woff2":  # the sandboxed page has no origin, and fonts load with CORS: the site's own fonts are public
+        response["Access-Control-Allow-Origin"] = "*"
     response["X-Content-Type-Options"] = "nosniff"
     response["Referrer-Policy"] = "no-referrer"
     if not indexable:

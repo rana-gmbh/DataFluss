@@ -53,12 +53,16 @@ def is_formatted(field):
 # ---------------------------------------------------------------- inline
 
 def _link(href, inner, external=True, kind=""):
+    # A placeholder of code or an escape (inline() keep) must never reach an attribute: _restore would put its
+    # markup there unescaped, and a `"` in it would end the attribute.
+    href = PLACE.sub("", href).replace("\x00", "")
     attrs = ' rel="noopener nofollow" target="_blank"' if external else ""
     css = f' class="md-{kind}"' if kind else ""
     return f'<a href="{html.escape(href, quote=True)}"{css}{attrs}>{inner}</a>'
 
 
 def _wiki_link(target, label, wiki):
+    target = PLACE.sub("", target).replace("\x00", "")  # as in _link: the title goes into an attribute
     title = re.sub(r"\s+", " ", target.replace("_", " ")).strip()
     text = html.escape((label or title).strip(), quote=False)
     if not title:

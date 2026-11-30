@@ -7,4 +7,4 @@ def site(request):
                    + Report.objects.filter(handled=False).count())
     from django.conf import settings
 
-    return {"review_waiting": waiting, "site_url": settings.SITE_URL}
+    return {"review_waiting": waiting, "site_url": settings.SITE_URL, "home_url": settings.HOME_URL}

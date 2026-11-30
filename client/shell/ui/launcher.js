@@ -632,13 +632,13 @@ const WELCOME = [
     title: "Willkommen bei DataFluss",
     text: [WINDOWS ? "DataFluss hält Daten in eigenen Datenbanken: auf diesem PC, verschlüsselt, und auf Wunsch im Abgleich mit einem Server, auch nach einer Zeit ohne Verbindung."
       : "DataFluss hält Daten in eigenen Datenbanken: auf diesem Mac, verschlüsselt, und auf Wunsch im Abgleich mit einem Server, auch nach einer Zeit ohne Verbindung.",
-      "Eine Datenbank beginnt mit einem Ausgangspunkt wie der Schulverwaltung und lässt sich dann mit eigenen Feldern, Masken und Druckvorlagen anpassen."],
+      "Eine Datenbank beginnt leer, mit einer Vorlage wie Filme & Serien oder Persönliches Wiki, oder als Schulverwaltung. Tabellen, Felder, Datensatzseiten und Druckvorlagen passen Sie danach selbst an."],
   },
   {
     title: "Vier Wege zum Anfang",
     list: [
-      ["Mit erfundenen Daten ausprobieren", "der schnellste Weg, alles kennenzulernen"],
-      ["Neue Datenbank", "für die eigenen Daten, mit einem Ausgangspunkt"],
+      ["Mit erfundenen Daten ausprobieren", "eine Schulverwaltung mit erfundenen Personen, der schnellste Weg, alles kennenzulernen"],
+      ["Neue Datenbank", "für die eigenen Daten: leer, aus einer Vorlage oder als Schulverwaltung"],
       ["Mit Server verbinden", "eine Kopie, die sich mit dem Server Ihrer Organisation abgleicht"],
       ["Sicherung importieren", WINDOWS ? "von einem Server oder einem anderen PC" : "von einem Server oder einem anderen Mac"],
     ],

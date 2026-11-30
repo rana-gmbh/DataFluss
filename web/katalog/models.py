@@ -24,6 +24,7 @@ class Template(models.Model):
     category = models.CharField("Kategorie", max_length=20, choices=CATEGORIES, default="sonstiges")
     official = models.BooleanField("von DataFluss", default=False)
     withdrawn = models.BooleanField("zurückgezogen", default=False)  # by its owner or a reviewer: not shown, not offered
+    blocked = models.BooleanField("vom Prüfer gesperrt", default=False, db_default=False)  # after a report; only a reviewer lifts it
     published = models.ForeignKey("Version", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     search = models.TextField(blank=True, default="")  # lower-case title, description and table names of the published version
     downloads = models.PositiveIntegerField(default=0)

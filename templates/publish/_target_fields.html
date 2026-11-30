@@ -39,7 +39,7 @@
 </div>
 <div x-show="target === 'hosting'" x-cloak>
   <label class="label" for="pub-host-url">{% translate "Adresse" %}</label><input id="pub-host-url" class="input mono" name="url" value="{% if p.target == 'hosting' %}{{ config.url }}{% endif %}" placeholder="https://databases.datafluss.de" :disabled="target !== 'hosting'">
-  <p class="muted text-[12px] mt-1">{% translate "Die Website legen Sie dort an: auf datafluss.de unter „Websites“, auf einem DataFluss-Server unter Veröffentlichen → Websites von anderen Geräten. Dort steht auch der Token." %}</p>
+  <p class="muted text-[12px] mt-1">{% translate "Die Website legen Sie dort an: kostenlos auf templates.datafluss.de unter „Websites“ (anmelden, einmal freischalten lassen), oder auf einem DataFluss-Server unter Einstellungen → Veröffentlichen → Websites von anderen Geräten. Dort steht auch der Token." %} <a class="text-[var(--accent)] hover:underline" href="https://templates.datafluss.de/websites/" target="_blank" rel="noopener noreferrer">templates.datafluss.de/websites</a></p>
 </div>
 <div x-show="['webdav', 'ftp', 'sftp', 's3', 'netlify', 'vercel', 'github', 'hosting'].includes(target)" x-cloak>
   <label class="label" for="pub-password" x-text="{ s3: '{{ _('Geheimer Schlüssel (Secret Access Key)')|escapejs }}', netlify: '{{ _('Token')|escapejs }}', vercel: '{{ _('Token')|escapejs }}', github: '{{ _('Token')|escapejs }}', hosting: '{{ _('Token')|escapejs }}' }[target] || (target === 'sftp' && auth === 'key' ? '{{ _('Privater SSH-Schlüssel')|escapejs }}' : '{{ _('Passwort')|escapejs }}')">{% translate "Passwort" %}</label>

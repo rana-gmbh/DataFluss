@@ -106,7 +106,8 @@ remove the entry too. A connected database keeps its device token apart in `<id>
 
 Each database writes its sidecar's output to `sidecar.log` in its folder. Started from a terminal,
 the app prints start times and the start screen's script errors; `SIDECAR_LOG=1` also logs every
-request. `SCHULE_SIDECAR=/path/to/program` runs another sidecar, for example the unfrozen one:
+request. `SCHULE_SIDECAR=/path/to/program` runs another sidecar in a debug build (`tauri dev`; release builds ignore it,
+so no other program gets the keys from the Keychain), for example the unfrozen one:
 
 ```bash
 printf '#!/bin/sh\ncd %s\nPYTHONPATH=$PWD exec client/.venv/bin/python client/sidecar/sidecar.py\n' "$PWD" > /tmp/dev-sidecar.sh && chmod +x /tmp/dev-sidecar.sh

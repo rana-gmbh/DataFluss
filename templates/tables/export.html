@@ -22,6 +22,7 @@
     <span class="block muted text-[12px]">{% translate "Ohne Dateien, Bilder und Geheimfelder. Vorsicht: Beim Teilen sieht jeder diese Daten – nur erfundene Beispiele, keine echten Namen, Adressen oder Telefonnummern." %}</span></span></label>
   <button class="btn btn-primary w-full">{% icon 'download' %}{% translate "Vorlage herunterladen" %}</button>
   {% if skipped %}<p class="muted text-[12px]">{% translate "Nicht dabei" %}: {{ skipped|join:", " }}</p>{% endif %}
+  <p class="muted text-[12px]">{% translate "Danach können Sie die Datei im Vorlagenkatalog mit anderen teilen:" %} <a class="text-[var(--accent)] hover:underline" href="{{ catalog_upload_url }}" target="_blank" rel="noopener noreferrer">{{ catalog_upload_url }}</a></p>
 </div>
 </form>
 {% endblock %}

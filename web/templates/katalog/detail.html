@@ -45,7 +45,8 @@
     </article>{% empty %}<p class="muted">{% translate "Noch keine Texte." %}</p>{% endfor %}
   </div>
   <aside class="detail-side">
-    {% if template.listed %}<a class="btn btn-primary btn-block" href="{% url 'template_download' template.key %}">{% translate "Vorlage herunterladen" %}</a>
+    {% if template.listed %}<p class="small">{% translate "In DataFluss unter „Neue Datenbank“ auswählen: Die App lädt und prüft die Vorlage selbst." %} <a href="{{ home_url }}/#download">{% translate "Noch kein DataFluss? Kostenlos für Mac und Windows laden" %}</a></p>
+    <a class="btn btn-block" href="{% url 'template_download' template.key %}">{% translate "Vorlagendatei herunterladen" %}</a>
     <p class="muted small">{% blocktranslate count n=template.downloads %}{{ n }}-mal heruntergeladen{% plural %}{{ n }}-mal heruntergeladen{% endblocktranslate %}{% if version.data.datafluss %} · {% blocktranslate with v=version.data.datafluss %}aus DataFluss {{ v }}{% endblocktranslate %}{% endif %}</p>{% endif %}
     <div class="panel small">
       <p><b>{% translate "Lizenz" %}:</b> <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> – {% translate "frei nutzbar und veränderbar mit Nennung von" %} {{ template.author }}.</p>

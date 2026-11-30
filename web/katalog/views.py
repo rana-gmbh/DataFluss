@@ -126,6 +126,9 @@ def my_templates(request):
 @login_required
 def withdraw(request, key):
     template = get_object_or_404(Template, key=key, owner=request.user)
+    if template.blocked and request.POST.get("action") == "restore":
+        messages.error(request, _("Ein Prüfer hat diese Vorlage nach einer Meldung gesperrt. Schreiben Sie uns, wenn Sie das klären möchten."))
+        return redirect("my_templates")
     template.withdrawn = request.POST.get("action") != "restore"
     template.save(update_fields=["withdrawn"])
     if template.withdrawn:

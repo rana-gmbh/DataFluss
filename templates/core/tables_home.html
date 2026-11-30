@@ -12,9 +12,11 @@
 {% for w in warnings %}<a href="{{ w.url }}" class="rounded-lg badge-{{ w.level }} flex items-center gap-2 px-4 py-2.5 mb-4 text-[13px]" {% if w.level == 'bad' %}role="alert"{% endif %}>{% icon 'alert' %}{{ w.text }}</a>{% endfor %}
 {% if checklist %}<section class="surface p-4 mb-4" data-tour="checklist" x-data="{ open: true }" x-show="open">
   <div class="flex items-center gap-3 mb-2"><h2 class="font-semibold flex-1">{% translate "Erste Schritte" %}</h2>
-    <span class="muted text-[12px]">{% blocktranslate trimmed with done=checklist_done total=checklist|length %}{{ done }} von {{ total }} erledigt{% endblocktranslate %}</span></div>
+    <span class="muted text-[12px]">{% blocktranslate trimmed with done=checklist_done total=checklist|length %}{{ done }} von {{ total }} erledigt{% endblocktranslate %}</span>
+    <form method="post" action="{% url 'tour_seen' %}" hx-post="{% url 'tour_seen' %}" hx-swap="none" @htmx:after-request="open = false">{% csrf_token %}<input type="hidden" name="tour" value="checklist"><button class="btn btn-ghost btn-sm">{% translate "Ausblenden" %}</button></form></div>
+  <div class="h-1.5 rounded-full mb-3 overflow-hidden" style="background: var(--surface-2)"><div class="h-full rounded-full" style="background: var(--accent); width: {% widthratio checklist_done checklist|length 100 %}%"></div></div>
   <ul class="space-y-1.5 text-[13px]">{% for label, url, done in checklist %}
-    <li class="flex items-center gap-2">{% if done %}{% icon 'check' 'text-[var(--ok)]' %}<span class="muted line-through">{{ label }}</span>{% else %}<span class="inline-block w-[14px]"></span><a class="hover:underline" href="{{ url }}">{{ label }}</a>{% endif %}</li>
+    <li class="flex items-center gap-2">{% if done %}{% icon 'check' 'text-[var(--ok)]' %}<span class="muted line-through">{{ label }}</span>{% else %}<span class="inline-block w-[1em] h-[1em] rounded-full border" style="border-color: var(--line-strong)" aria-hidden="true"></span><a class="underline" href="{{ url }}">{{ label }}</a>{% endif %}</li>
   {% endfor %}</ul>
 </section>{% endif %}
 {% if areas %}<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">

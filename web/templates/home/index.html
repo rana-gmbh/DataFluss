@@ -32,7 +32,7 @@
 <main id="main" tabindex="-1">
   <section class="intro wrap">
     <img class="intro-logo" src="{% static 'web/logo.svg' %}" alt="" width="72" height="72">
-    <h1>{% translate "Die eigene Datenbank." %}<br><span>{% translate "Auf Ihrem Computer, auf Ihrem Server oder beidem – immer im Gleichstand." %}</span></h1>
+    <h1>{% translate "Die eigene Datenbank." %}<br><span>{% translate "Auf Ihrem Computer, auf Ihrem Server oder beidem – immer auf demselben Stand." %}</span></h1>
     <p class="lead">{% translate "DataFluss hält strukturierte Daten in Datenbanken, die Ihnen gehören: verschlüsselt auf dem Mac oder PC, offline nutzbar und auf Wunsch mit einem eigenen Server abgeglichen. Beginnen Sie mit einer fertigen Vorlage oder gestalten Sie Tabellen, Seiten und Drucke selbst – ganz ohne Programmieren." %}</p>
     <div class="cta">
       {% if release.mac %}<a class="btn btn-primary btn-lg" href="{{ release.mac }}">{% translate "Für macOS laden" %}</a>{% endif %}
@@ -68,7 +68,7 @@
         <h3>{% translate "Datenbanken als statische Website" %}</h3>
         <ul class="checks">
           <li>{% translate "Ausgewählte Tabellen werden zu einer schnellen Website mit Galerie, Datensatzseiten und Suche – nur zum Lesen." %}</li>
-          <li>{% translate "Online stellen, wo Sie möchten: Vercel, GitHub Pages, Netlify, S3, SFTP, WebDAV, FTP oder Ihr DataFluss-Server." %}</li>
+          <li>{% translate "Online stellen, wo Sie möchten: kostenlos auf databases.datafluss.de, auf Vercel, GitHub Pages, Netlify, S3, SFTP, WebDAV, FTP oder Ihrem DataFluss-Server." %}</li>
           <li>{% translate "Beim nächsten Veröffentlichen gehen nur geänderte Dateien hoch." %}</li>
         </ul>
       </div>
@@ -142,7 +142,7 @@
     <h2>{% translate "Herunterladen" %}</h2>
     <p class="muted">{% if release.version %}{% blocktranslate with v=release.version %}Aktuelle Version: {{ v }}.{% endblocktranslate %} <a href="{{ release.notes }}">{% translate "Was ist neu" %}</a> · {% endif %}{% translate "Die Apps aktualisieren sich selbst. Server und Apps tragen immer dieselbe Versionsnummer." %}</p>
     <div class="grid3">
-      <div class="feature"><h3>macOS</h3><p class="muted small">{% translate "Apple silicon, signiert und notarisiert" %}</p>
+      <div class="feature"><h3>macOS</h3><p class="muted small">{% translate "macOS 13 oder neuer, Apple silicon (kein Intel-Mac), signiert und notarisiert" %}</p>
         <a class="btn btn-primary" href="{{ release.mac|default:releases }}">{% translate "DMG laden" %}</a></div>
       <div class="feature"><h3>Windows</h3><p class="muted small">{% translate "Windows 10 und 11, x64" %}</p>
         <a class="btn btn-primary" href="{{ release.windows|default:releases }}">{% translate "Installer laden" %}</a></div>

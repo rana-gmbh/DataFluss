@@ -2,7 +2,13 @@
 # Freezes the Django app into client/dist/schule-sidecar. Run from anywhere.
 set -e
 cd "$(dirname "$0")/.."
-[ -d client/.venv ] || { /opt/homebrew/bin/python3.14 -m venv client/.venv; client/.venv/bin/pip -q install -r requirements.txt -r client/requirements.txt; }
+# The versions of requirements.lock (the server image's, checked by pip-audit and Dependabot), without its hashes,
+# which are for Linux; the client's extra packages are pinned in client/requirements.txt.
+if [ ! -d client/.venv ]; then
+  /opt/homebrew/bin/python3.14 -m venv client/.venv
+  sed -e '/--hash=/d' -e 's/ \\$//' requirements.lock > client/.venv/constraints.txt
+  client/.venv/bin/pip -q install -c client/.venv/constraints.txt -r requirements.txt -r client/requirements.txt
+fi
 # Production mode, so the hashed file names match what the frozen app asks for (a local .env may say DEBUG=1).
 rm -rf staticfiles
 DEBUG=0 SECRET_KEY=build client/.venv/bin/python manage.py collectstatic --noinput -v0

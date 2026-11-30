@@ -141,6 +141,10 @@ python manage.py create_admin yourname
 Choose a password of at least 12 characters, then sign in. Then upload your logo under
 **Einstellungen → Schule**.
 
+Not a school? Create the first account with `--without-schulverwaltung --name "Our club"` instead. The server
+then has only own tables, starts from the templates (films, library, inventory, wiki, …) and the catalog on
+templates.datafluss.de, and has the roles Team and Gast. This works only for a new database, before its first account.
+
 Two-factor sign-in starts off, so the first steps need only a password. Before real personal data goes
 in, switch it on under **Einstellungen → Benutzer**: everyone then sets up an authenticator app at their
 next sign-in. (`REQUIRE_2FA=1` makes a new database start with it on.)

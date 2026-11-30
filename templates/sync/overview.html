@@ -2,7 +2,7 @@
 {% block title %}{% translate "Synchronisation" %}{% endblock %}
 {% block content %}
 <h1 class="page-title mb-1">{% translate "Synchronisation" %}</h1>
-<p class="muted text-[13px] mb-5">{% translate "Macs mit einer Kopie der Daten, und Änderungen, bei denen eine Person entscheiden sollte." %}</p>
+<p class="muted text-[13px] mb-5">{% translate "Computer mit einer Kopie der Daten, und Änderungen, bei denen eine Person entscheiden sollte." %}</p>
 
 <section class="mb-6">
   <h2 class="section-title mb-2">{% translate "Abgleich prüfen" %}{% if conflicts %} <span class="badge badge-warn">{{ conflicts|length }}</span>{% endif %}</h2>
@@ -25,7 +25,7 @@
 </section>
 
 <section>
-  <h2 class="section-title mb-2">{% translate "Verbundene Macs" %}</h2>
+  <h2 class="section-title mb-2">{% translate "Verbundene Computer" %}</h2>
   {% if devices %}
   <div class="surface overflow-x-auto"><table class="data-table"><thead><tr><th>{% translate "Mac" %}</th><th>{% translate "Benutzer" %}</th><th>{% translate "Zuletzt gesehen" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead><tbody>
   {% for d in devices %}<tr>

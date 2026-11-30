@@ -318,7 +318,7 @@ def _record_out(record, fields, user):
             if shown:
                 values[field.key] = shown
         elif field.type == "formula":
-            text, problem = formula.display(record, field)
+            text, problem = formula.display(record, field, formula.Context(user))  # the user's rights limit what it reads
             if text and not problem:
                 values[field.key] = text
         elif field.type in ("file", "image"):
@@ -780,6 +780,7 @@ def save_view(ctx, table, name, config):
 
 def _values_by_key(table, values, user):
     """{field key: raw} from what the model wrote, by key or label; refuses fields it may not set."""
+    from core import fieldrules
     from tables import services
 
     out = {}
@@ -789,6 +790,8 @@ def _values_by_key(table, values, user):
             raise ToolError(f"{field.key} ({field.type}) cannot be set here.")
         if not services.holds_value(field) and field.type != "link":
             raise ToolError(f"{field.key} cannot be set here.")
+        if user is not None and not fieldrules.may_change(user, fieldrules.table_entity(table), field.key):
+            raise ToolError(f"{field.key} may only be read by this role.")
         out[field] = raw
     return out
 

@@ -109,13 +109,13 @@
     {% if p.auto_note %}<p class="text-[12.5px]"><span class="badge badge-warn">{% icon 'alert' %}{% translate "Wartet" %}</span> {{ p.auto_note }}</p>{% endif %}
     {% if p.auto_retry_at and p.status == 'failed' %}<p class="muted text-[12px]">{% blocktranslate trimmed with when=p.auto_retry_at|date:"H:i" %}Nächster Versuch nicht vor {{ when }}.{% endblocktranslate %}</p>{% endif %}
     <button class="btn btn-sm btn-primary">{% icon 'save' %}{% translate "Speichern" %}</button>
-    {% else %}<p class="muted text-[12.5px]">{% translate "Eine ZIP-Datei lädt man selbst herunter; automatisch geht es mit einem Ordner, diesem Server, WebDAV oder FTP." %}</p>{% endif %}
+    {% else %}<p class="muted text-[12.5px]">{% translate "Eine ZIP-Datei lädt man selbst herunter; automatisch veröffentlichen geht mit jedem anderen Ziel." %}</p>{% endif %}
   </form>
   <div class="surface p-4 space-y-2">
     <h2 class="font-semibold">{% translate "Zurückziehen und löschen" %}</h2>
     {% if p.target == 'server' and p.published_at %}<form method="post" action="{% url 'publication_withdraw' p.pk %}">{% csrf_token %}
       <button class="btn btn-sm" data-confirm="{% translate 'Die Website von diesem Server nehmen? Die Einstellungen bleiben.' %}">{% icon 'archive' %}{% translate "Vom Server nehmen" %}</button></form>{% endif %}
-    <p class="muted text-[12px]">{% translate "Auf einem fremden Webspace (WebDAV, FTP) oder in einem Ordner bleibt die Website liegen, bis Sie sie dort löschen." %}</p>
+    <p class="muted text-[12px]">{% translate "Bei den anderen Zielen (Ordner, Hosting, WebDAV, FTP, SFTP, S3, Netlify, Vercel, GitHub Pages) bleibt die Website liegen, bis Sie sie dort löschen." %}</p>
     <form method="post" action="{% url 'publication_delete' p.pk %}">{% csrf_token %}
       <button class="btn btn-sm btn-danger" data-confirm="{% translate 'Diese Veröffentlichung löschen? Auf diesem Server wird die Website entfernt.' %}">{% icon 'trash' %}{% translate "Veröffentlichung löschen" %}</button></form>
   </div>

@@ -24,7 +24,10 @@ if (-not (Test-Path $python)) {
     # $env:PYTHON names another interpreter, for example the one actions/setup-python installed.
     if ($env:PYTHON) { Run $env:PYTHON -m venv $venv } else { Run py -3.14 -m venv $venv }
     Run $python -m pip -q install --upgrade pip
-    Run $python -m pip -q install -r requirements.txt -r client\requirements.txt
+    # The versions of requirements.lock (as the server image), without its hashes, which are for Linux.
+    $constraints = Join-Path $venv "constraints.txt"
+    (Get-Content requirements.lock) | Where-Object { $_ -notmatch '--hash=' } | ForEach-Object { $_ -replace ' \\$', '' } | Set-Content $constraints
+    Run $python -m pip -q install -c $constraints -r requirements.txt -r client\requirements.txt
 }
 
 # Production mode, so the hashed file names match what the frozen app asks for (a local .env may say DEBUG=1).

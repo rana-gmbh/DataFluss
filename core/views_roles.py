@@ -238,6 +238,12 @@ def role_new(request):
         levels, extras = PRESETS[start][1]()
     try:
         _check_grants(request, set(), rights.capabilities(levels, extras))
+        if request.user.role != Role.IT:  # a copy brings the source's table rights, as role_edit checks them
+            from tables import services as table_services
+
+            for table in _tables():
+                if tables.get(table.key, "none") != "none" and not table_services.may_edit(request.user, table):
+                    raise ValidationError(_("Sie können nur Rechte vergeben, die Sie selbst haben."))
     except ValidationError as exc:
         messages.error(request, " ".join(exc.messages))
         return redirect("roles")
@@ -345,12 +351,14 @@ def role_delete(request, key):
     role = get_object_or_404(UserRole, key=key)
     holders = User.objects.filter(role=role.key)
     target = request.POST.get("move_to", "")
+    if not may_assign(request.user, role.key):
+        raise PermissionDenied  # a role that may do more than oneself is not one's to remove
     if holders.exists():
         if target == role.key or (target != Role.IT and not UserRole.objects.filter(key=target).exists()):
             messages.error(request, _("Bitte wählen, welche Rolle die Konten stattdessen bekommen."))
             return redirect("role_edit", key=role.key)
-        if target == Role.IT and request.user.role != Role.IT:
-            raise PermissionDenied
+        if not may_assign(request.user, target):
+            raise PermissionDenied  # moving accounts is giving them that role
     from masks.models import Mask
     from tables.models import Table
 
@@ -384,7 +392,15 @@ def may_assign(manager, role_key):
         return False
     row = UserRole.objects.filter(key=role_key).values("areas", "extras").first()
     granted = rights.capabilities(row["areas"], row["extras"]) if row else set()
-    return granted <= role_capabilities(manager)
+    if not granted <= role_capabilities(manager):
+        return False
+    # Own tables have rights of their own (Table.rights): the role may not read or change more of them either.
+    order = {"none": 0, "read": 1, "edit": 2}
+    for table in _tables():
+        given = (table.rights or {}).get(role_key, "none")
+        if order.get(given, 0) > order.get((table.rights or {}).get(manager.role, "none"), 0):
+            return False
+    return True
 
 
 def field_rights(request, entity, key):

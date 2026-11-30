@@ -97,7 +97,13 @@ def site_action(request):
             site.save()
         elif action == "delete":
             protocol.remove_all(hosting.root(site))
-            site.delete()
+            if site.disabled:
+                # Switched off by a reviewer: the files go, the entry stays, so the same address cannot come back
+                # under a new site of this account.
+                site.token_hash = protocol.token_hash(protocol.new_token())
+                site.save(update_fields=["token_hash"])
+            else:
+                site.delete()
             messages.success(request, _("Die Website ist gelöscht."))
     if not token:
         return redirect("websites")

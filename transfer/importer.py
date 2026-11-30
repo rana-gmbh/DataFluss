@@ -37,11 +37,26 @@ def targets(entity, user=None):
 
     options = [("", _("Nicht importieren"))]
     options += [(f.key, f.display_label) for f in ms.fields_for(entity) if f.type != "secret" and fieldrules.may_change(user, entity, f.key)]
-    options += [("legacy_ninox_id", _("Ninox-ID")), ("_device_number", _("Gerätenummer")), ("_device_serial", _("Seriennummer")), ("_photo_path", _("Bildpfad (Ninox)"))]
-    for platform in Platform.active_for(entity):
-        for field in platform.fields:
-            options.append((f"login:{platform.key}:{field['key']}", f"{platform.name}: {field['label']}"))
+    options += [("legacy_ninox_id", _("Ninox-ID"))]
+    if _may_target(user, "_device_number"):
+        options += [("_device_number", _("Gerätenummer")), ("_device_serial", _("Seriennummer"))]
+    options += [("_photo_path", _("Bildpfad (Ninox)"))]
+    if _may_target(user, "login:"):
+        for platform in Platform.active_for(entity):
+            for field in platform.fields:
+                options.append((f"login:{platform.key}:{field['key']}", f"{platform.name}: {field['label']}"))
     return options
+
+
+def _may_target(user, target):
+    """Logins are the vault's, devices the IT section's: an import writes them only for roles that may change them."""
+    if user is None:
+        return True
+    if target.startswith("login:"):
+        return user.can("vault.edit")
+    if target.startswith("_device_"):
+        return user.can("device.edit")
+    return True
 
 
 def auto_mapping(headers, entity):
@@ -61,7 +76,7 @@ def _row_values(session, row):
     values = {}
     for index, header in enumerate(session.headers):
         target = session.mapping.get(header)
-        if target and not fieldrules.may_change(session.user, session.entity, target):
+        if target and (not fieldrules.may_change(session.user, session.entity, target) or not _may_target(session.user, target)):
             continue
         if target and index < len(row) and row[index].strip():
             values[target] = row[index]

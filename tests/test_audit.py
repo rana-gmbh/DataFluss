@@ -1,0 +1,224 @@
+"""Fixes from the audit of 2026-11-30: each test is one way in that is now closed."""
+import shutil
+import tempfile
+from io import StringIO
+from pathlib import Path
+from unittest import mock
+
+from django.conf import settings
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
+from django.core.management import call_command
+from django.test import override_settings
+from django.urls import reverse
+
+from core import hlc, sealed
+from core.models import Role, SchoolSettings, User, UserRole
+from people.models import Person
+from sync import server
+from sync.models import FieldVersion
+from tables import formula as F, markdown
+
+
+from .base import AppTestCase
+from .test_formula import FormulaCase
+from .test_sync_server import device_for, first_copy
+
+
+class MarkdownTests(AppTestCase):
+    def test_code_in_a_link_never_reaches_an_attribute(self):
+        from html.parser import HTMLParser
+
+        class Attributes(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.found = set()
+
+            def handle_starttag(self, tag, attrs):
+                self.found |= {(tag, name) for name, _value in attrs}
+
+        for text in ('[x](https://a.com/`" onmouseover="alert(1)" x="`)',
+                     '[[Foo `" autofocus onfocus="alert(1)`]]',
+                     'https://a.com/`" onmouseover="alert(1)`'):
+            with self.subTest(text=text):
+                parser = Attributes()
+                parser.feed(markdown.inline(text))
+                self.assertLessEqual({name for _tag, name in parser.found}, {"href", "rel", "target", "class", "title"})
+
+    def test_ordinary_links_and_code_still_work(self):
+        self.assertEqual(markdown.inline("[a `b`](https://x.org) und `c`"),
+                         '<a href="https://x.org" rel="noopener nofollow" target="_blank">a <code>b</code></a> und <code>c</code>')
+
+
+class RoleTests(AppTestCase):
+    def setUp(self):
+        UserRole.objects.create(key="verwaltung", name="Verwaltung", areas={"home": "read"}, extras=["admin.users"])
+        self.manager = User.objects.create_user("verwalter", password="x" * 14, role="verwaltung")
+        UserRole.objects.create(key="leer", name="Leer", areas={"home": "read"})
+        self.puppet = User.objects.create_user("puppe", password="x" * 14, role="leer")
+        self.login(self.manager)
+
+    def test_deleting_a_role_cannot_move_its_accounts_into_a_stronger_one(self):
+        answer = self.client.post(reverse("role_delete", args=["leer"]), {"move_to": Role.SEKRETARIAT})
+        self.assertEqual(answer.status_code, 403)
+        self.assertEqual(User.objects.get(pk=self.puppet.pk).role, "leer")
+        self.client.post(reverse("role_delete", args=["leer"]), {"move_to": "verwaltung"})  # one's own rights: fine
+        self.assertEqual(User.objects.get(pk=self.puppet.pk).role, "verwaltung")
+
+    def test_a_role_that_may_do_more_is_not_one_to_delete(self):
+        self.assertEqual(self.client.post(reverse("role_delete", args=[Role.SEKRETARIAT]), {"move_to": "leer"}).status_code, 403)
+        self.assertTrue(UserRole.objects.filter(key=Role.SEKRETARIAT).exists())
+
+    def test_table_rights_count_when_giving_a_role(self):
+        from core.views_roles import may_assign
+        from tables import services
+
+        table = services.create_table("Akten")
+        table.rights = {"leer": "read"}
+        table.save()
+        self.assertFalse(may_assign(self.manager, "leer"))  # the manager cannot read that table
+        table.rights = {"leer": "read", "verwaltung": "edit"}
+        table.save()
+        self.assertTrue(may_assign(self.manager, "leer"))
+
+    def test_only_it_switches_two_factor_sign_in_off(self):
+        SchoolSettings.objects.filter(pk=1).update(require_2fa=True)
+        self.manager.totp_confirmed = True  # signed in with a code, as required while it is on
+        self.manager.save()
+        self.assertEqual(self.client.post(reverse("two_factor_switch"), {"action": "off"}).status_code, 403)
+        self.assertTrue(SchoolSettings.load().require_2fa)
+
+
+class MediaTests(AppTestCase):
+    def setUp(self):
+        self.root = Path(settings.MEDIA_ROOT)
+        (self.root / "photos").mkdir(parents=True, exist_ok=True)
+        (self.root / "photos" / "audit-lena.png").write_bytes(sealed.seal(b"png"))
+        Person.objects.filter(pk=self.pupil.pk).update(photo="photos/audit-lena.png")
+        UserRole.objects.create(key="personalbuero", name="Personalbüro", areas={"home": "read", "staff": "read"})
+        self.office = User.objects.create_user("pb", password="x" * 14, role="personalbuero")
+
+    def tearDown(self):
+        (self.root / "photos" / "audit-lena.png").unlink(missing_ok=True)
+        super().tearDown()
+
+    def test_a_role_that_sees_only_staff_gets_no_pupil_photo(self):
+        self.login(self.office)
+        self.assertTrue(self.office.can("person.view"))
+        self.assertEqual(self.client.get("/media/photos/audit-lena.png").status_code, 403)
+        self.assertEqual(self.client.get(reverse("person_thumb", args=[self.pupil.pk])).status_code, 403)
+        self.assertEqual(self.client.get("/media/.thumbs/anything.webp").status_code, 404)
+
+    def test_who_sees_pupils_still_gets_it(self):
+        self.login(self.sek)
+        response = self.client.get("/media/photos/audit-lena.png")
+        self.assertEqual(response.status_code, 200)
+        response.close()
+
+
+class SyncPushTests(AppTestCase):
+    def setUp(self):
+        self.device = device_for(self.sek)
+        first_copy(self.device)
+        self.base = FieldVersion.objects.get(record_id=self.pupil.pk, key="+").hlc
+
+    def push(self, key, value, stamp=None, batch="b1"):
+        return server.push(self.device, batch, [{"e": "people.person", "id": str(self.pupil.pk), "op": "set", "k": key, "val": value,
+                                                 "v": stamp or hlc.tick(), "base": self.base}])
+
+    def test_the_whole_custom_dictionary_cannot_pass_a_read_only_field(self):
+        role = UserRole.objects.get(key=Role.SEKRETARIAT)
+        role.fields = {"pupil": {"telefon": "read"}}
+        role.save()
+        Person.objects.filter(pk=self.pupil.pk).update(custom={"telefon": "030 1234"})
+        self.push("custom", {"telefon": "0000"})
+        self.assertEqual(Person.objects.get(pk=self.pupil.pk).custom.get("telefon"), "030 1234")
+
+    def test_stamps_from_the_far_future_are_refused(self):
+        answer = self.push("last_name", "Zukunft", stamp="999999999999999-00000-mac-test")
+        self.assertEqual(answer["rejected"][0]["reason"], "clock")
+        self.assertEqual(Person.objects.get(pk=self.pupil.pk).last_name, "Muster")
+        self.assertFalse(hlc.acceptable("nonsense"))
+        self.assertTrue(hlc.acceptable(hlc.tick()))
+
+    def test_a_file_field_cannot_point_at_another_record_or_folder(self):
+        other = Person.objects.create(kind="staff", first_name="Ute", last_name="Geheim", photo="photos/audit-ute.png")
+        self.push("photo", "photos/audit-ute.png")
+        self.assertEqual(Person.objects.get(pk=self.pupil.pk).photo.name, "")
+        self.push("photo", "published/seite/index.html", batch="b2")
+        self.assertEqual(Person.objects.get(pk=self.pupil.pk).photo.name, "")
+        self.push("photo", "photos/audit-lena-neu.png", batch="b3")
+        self.assertEqual(Person.objects.get(pk=self.pupil.pk).photo.name, "photos/audit-lena-neu.png")
+        other.delete()
+
+    def test_uploads_go_only_into_the_folders_of_file_fields(self):
+        token = "mac-upload"
+        device_for(self.it, node=token)
+        from sync.views import schema
+
+        bad = self.client.post("/sync/v1/media?name=published/seite/x.html", b"<script>", content_type="application/octet-stream",
+                               HTTP_AUTHORIZATION=f"Bearer {token}", HTTP_X_SCHULE_SCHEMA=schema(),
+                               HTTP_X_DATAFLUSS_VERSION=settings.DATAFLUSS_VERSION)
+        self.assertEqual(bad.status_code, 400)
+        self.assertFalse(default_storage.exists("published/seite/x.html"))
+
+
+class PublishedFilesTests(AppTestCase):
+    def setUp(self):
+        self.media = tempfile.mkdtemp(prefix="audit-media-")
+        self.override = override_settings(MEDIA_ROOT=self.media)
+        self.override.enable()
+
+    def tearDown(self):
+        self.override.disable()
+        shutil.rmtree(self.media, ignore_errors=True)
+        super().tearDown()
+
+    def test_published_pages_run_in_a_sandbox_and_record_files_only_download(self):
+        from publish.views import _serve
+
+        default_storage.save("site/index.html", ContentFile(b"<p>ok</p>"))
+        default_storage.save("site/_media/abc.html", ContentFile(b"<script>"))
+        default_storage.save("site/_media/abc.webp", ContentFile(b"RIFF"))
+        def downloads(path):
+            return _serve("site", path, indexable=False, private=True).get("Content-Disposition", "").startswith("attachment")
+
+        page = _serve("site", "", indexable=False, private=True)
+        self.assertIn("sandbox", page["Content-Security-Policy"])
+        self.assertFalse(downloads(""))
+        self.assertTrue(downloads("_media/abc.html"))
+        self.assertFalse(downloads("_media/abc.webp"))
+
+    def test_a_publication_shows_at_most_what_its_maker_may_give(self):
+        from publish.models import Publication
+
+        UserRole.objects.create(key="web", name="Web", areas={"home": "read"}, extras=["publish.manage"])
+        maker = User.objects.create_user("web", password="x" * 14, role="web")
+        publication = Publication.objects.create(name="Seite", slug="seite", role="web")
+        self.login(maker)
+        self.client.post(reverse("publication_detail", args=[publication.pk]), {"section": "settings", "name": "Seite", "role": Role.IT})
+        self.assertEqual(Publication.objects.get(pk=publication.pk).role, "web")
+
+
+class FormulaTests(FormulaCase):
+    def test_huge_numbers_give_an_error_not_a_crash(self):
+        for typed in ("round({Preis}, 100)", "{Erschienen} + 99999999"):
+            with self.subTest(typed=typed):
+                with self.assertRaises(F.FormulaError):
+                    self.value(typed)
+
+
+class ServerWithoutSchoolTests(AppTestCase):
+    def test_the_first_account_of_a_server_without_schulverwaltung(self):
+        User.objects.all().delete()
+        with mock.patch("getpass.getpass", return_value="ein-langes-Passwort-2026"):
+            call_command("create_admin", "chef", "--without-schulverwaltung", "--name", "Filmclub", stdout=StringIO())
+        school = SchoolSettings.objects.get(pk=1)
+        self.assertEqual((school.modules_off, school.name), (["schulverwaltung"], "Filmclub"))
+        self.assertEqual(User.objects.get(username="chef").role, Role.IT)
+
+    def test_not_on_a_database_that_has_accounts(self):
+        from django.core.management.base import CommandError
+
+        with mock.patch("getpass.getpass", return_value="ein-langes-Passwort-2026"), self.assertRaises(CommandError):
+            call_command("create_admin", "noch", "--without-schulverwaltung", stdout=StringIO())

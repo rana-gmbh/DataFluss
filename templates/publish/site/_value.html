@@ -12,5 +12,5 @@
   {% elif item.type == 'url' and item.text|web_url %}<div class="site-value"><a class="site-link" href="{{ item.text|web_url }}" rel="noopener nofollow">{{ item.text }}</a></div>
   {% elif item.type == 'email' and item.text %}<div class="site-value"><a class="site-link" href="mailto:{{ item.text }}">{{ item.text }}</a></div>
   {% else %}<div class="site-value{% if item.type == 'textarea' %} is-long{% endif %}">{{ item.text|default:"–" }}</div>{% endif %}
-  {% if item.help %}<p class="muted site-help">{{ item.help }}</p>{% endif %}
+  {# No item.help here: hints on the record page are for people who edit, not for readers of the website. #}
 </div>

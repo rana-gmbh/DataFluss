@@ -1,4 +1,6 @@
 """Signing in by link, the account page and the reviewers' second factor."""
+from urllib.parse import quote
+
 import pyotp
 from django.conf import settings
 from django.contrib import messages
@@ -21,7 +23,9 @@ from .models import User
 
 def _next(request, fallback="home"):
     target = request.POST.get("next") or request.GET.get("next") or ""
-    if url_has_allowed_host_and_scheme(target, {request.get_host()}, require_https=request.is_secure()):
+    # Only a path of this site, and no spaces or line breaks: the value goes into the sign-in mail's link.
+    if not any(c.isspace() or ord(c) < 32 for c in target) and url_has_allowed_host_and_scheme(
+            target, {request.get_host()}, require_https=request.is_secure()):
         return target
     return reverse(fallback)
 
@@ -44,7 +48,7 @@ def login_view(request):
             user = User.objects.filter(email=email).first()
             link = settings.SITE_URL + reverse("login_link", args=[tokens.make(email, user)])
             if request.POST.get("next"):
-                link += "?next=" + _next(request)
+                link += "?next=" + quote(_next(request), safe="/")
             text = render_to_string("mail/login.txt", {"link": link, "new": user is None})
             send_mail(_("Anmelden bei DataFluss Templates"), text, None, [email])
             # The same answer whether or not the address has an account, so nobody can find out who has one.
@@ -67,7 +71,7 @@ def login_link(request, token):
             user.language = request.LANGUAGE_CODE
             user.save(update_fields=["language"])
         if not user.name:
-            return redirect(f"{reverse('account')}?next={_next(request)}")
+            return redirect(f"{reverse('account')}?next={quote(_next(request), safe='/')}")
         return redirect(_next(request))
     return render(request, "konten/link.html", {"email": email, "next": request.GET.get("next", "")})
 

@@ -7020,3 +7020,59 @@ msgstr "可選：用於 Claude、Codex 和本機模型的助理與 MCP"
 msgid "%(n)s vorbereiteter Schritt"
 msgid_plural "%(n)s vorbereitete Schritte"
 msgstr[0] "%(n)s 個準備好的步驟"
+
+msgid "DataFluss-Hosting (databases.datafluss.de oder ein DataFluss-Server)"
+msgstr "DataFluss 託管（databases.datafluss.de 或 DataFluss 伺服器）"
+
+msgid "%(template)s ist angewendet."
+msgstr "%(template)s 已套用。"
+
+msgid "%(template)s: Es fehlte nichts."
+msgstr "%(template)s：沒有缺少任何內容。"
+
+msgid "Verbundene Computer übernehmen diese Auswahl beim nächsten Abgleich."
+msgstr "已連線的電腦會在下次同步時採用此選擇。"
+
+msgid "Verbundene Computer und Abgleich"
+msgstr "已連線的電腦和同步"
+
+msgid ""
+"Die Website legen Sie dort an: kostenlos auf templates.datafluss.de unter "
+"„Websites“ (anmelden, einmal freischalten lassen), oder auf einem DataFluss-"
+"Server unter Einstellungen → Veröffentlichen → Websites von anderen Geräten."
+" Dort steht auch der Token."
+msgstr ""
+"請在那裡建立網站：在 templates.datafluss.de 的「網站」下免費建立（登入並申請一次開通），或在 DataFluss 伺服器的「設定"
+" → 發佈 → 來自其他裝置的網站」下建立。權杖也顯示在那裡。"
+
+msgid ""
+"Eine ZIP-Datei lädt man selbst herunter; automatisch veröffentlichen geht "
+"mit jedem anderen Ziel."
+msgstr "ZIP 檔案需手動下載；其他所有目標都可以自動發佈。"
+
+msgid ""
+"Bei den anderen Zielen (Ordner, Hosting, WebDAV, FTP, SFTP, S3, Netlify, "
+"Vercel, GitHub Pages) bleibt die Website liegen, bis Sie sie dort löschen."
+msgstr ""
+"對於其他目標（資料夾、託管、WebDAV、FTP、SFTP、S3、Netlify、Vercel、GitHub "
+"Pages），網站會一直保留，直到您在那裡刪除它。"
+
+msgid ""
+"Computer mit einer Kopie der Daten, und Änderungen, bei denen eine Person "
+"entscheiden sollte."
+msgstr "擁有資料副本的電腦，以及需要由人來決定的變更。"
+
+msgid "Verbundene Computer"
+msgstr "已連線的電腦"
+
+msgid ""
+"Noch keine Vorlagen von anderen: Im Katalog stehen bisher die "
+"mitgelieferten. Eigene Tabellen teilen Sie mit „Als Vorlage exportieren“ und"
+" dem Hochladen dort."
+msgstr "暫無他人分享的範本：目前目錄中只有內建範本。您可以透過「匯出為範本」並在那裡上傳來分享自己的表格。"
+
+msgid "Aus dem Vorlagenkatalog"
+msgstr "來自範本目錄"
+
+msgid "Danach können Sie die Datei im Vorlagenkatalog mit anderen teilen:"
+msgstr "之後，您可以在範本目錄中與他人分享該檔案："

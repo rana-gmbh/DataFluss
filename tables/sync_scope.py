@@ -117,7 +117,21 @@ class TablesScope(ModuleScope):
             unseen = hidden.get(record.table_id, set())
             return {k: v for k, v in (value or {}).items() if k not in unseen and (vault or not _secret(v))}
 
-        return {"values": values}
+        seen_fields = {}
+
+        @codec.per_record
+        def search_text(value, record):
+            """The search words hold every field: for a role with hidden fields, only those of the fields it sees."""
+            unseen = hidden.get(record.table_id)
+            if not unseen:
+                return value
+            from . import services
+
+            if record.table_id not in seen_fields:
+                seen_fields[record.table_id] = [f for f in services.fields_of(record.table) if f.key not in unseen]
+            return services.search_text(record, seen_fields[record.table_id])
+
+        return {"values": values, "search_text": search_text}
 
     def ignored(self, scope, model):
         if scope.vault or model._meta.label_lower != "tables.record":

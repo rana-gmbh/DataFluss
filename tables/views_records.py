@@ -316,7 +316,7 @@ def record_secret_reveal(request, key, pk, field_key):
         raise PermissionDenied
     record = _record(table, pk)
     field = _field(table, field_key)
-    if field.type != "secret":
+    if field.type != "secret" or not fieldrules.visible(request.user, fieldrules.table_entity(table), field.key):
         raise Http404
     if rate_limited(request):
         return HttpResponse(_("Zu viele Abrufe. Bitte kurz warten."), status=429)
@@ -441,11 +441,19 @@ def _typed_field(table, key, types):
     return field
 
 
+def _may_change(request, table, field):
+    """A field the role may only read or not see is not changed here either (core/fieldrules.py)."""
+    if not fieldrules.may_change(request.user, fieldrules.table_entity(table), field.key):
+        raise PermissionDenied
+
+
 def record_link_options(request, key, pk, field_key):
     """What the picker offers: targets the user may see, without those already linked."""
     table = _table(request, key, edit=True)
     record = _record(table, pk)
     field = _typed_field(table, field_key, ("link", "backlink"))
+    if field.type == "link":
+        _may_change(request, table, field)
     query = request.GET.get("q", "").strip()
     if field.type == "backlink":  # the other side: records of the linking table
         return render(request, "tables/_link_options.html", {
@@ -480,6 +488,7 @@ def record_link(request, key, pk, field_key):
         except ValidationError as exc:
             problem = " ".join(exc.messages)
         return _widget(request, table, record, field, "tables/_link_widget.html", problem, refocus=request.POST.get("action") != "remove")
+    _may_change(request, table, field)
     try:
         if request.POST.get("action") == "create":
             made = links.creatable(request.user, field)
@@ -510,6 +519,7 @@ def record_files(request, key, pk, field_key):
     table = _table(request, key, edit=True)
     record = _record(table, pk)
     field = _typed_field(table, field_key, ("file", "image"))
+    _may_change(request, table, field)
     problem = ""
     if request.POST.get("delete"):
         attachment = Attachment.objects.filter(record=record, field=field.key, pk=request.POST["delete"]).first()

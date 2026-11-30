@@ -223,6 +223,16 @@ def _bad_name(name):
     return not name or name.startswith(("/", ".")) or ".." in name
 
 
+def _upload_folders():
+    """Where synced records keep their files; a device uploads into these folders only (not into published/ etc.)."""
+    from django.db import models as db_models
+
+    from .scope import _upload_folder
+
+    return tuple({_upload_folder(f) for model in codec.synced_models() for f in model._meta.concrete_fields
+                  if isinstance(f, db_models.FileField)})
+
+
 @device_api
 @require_http_methods(["POST"])
 def media_batch(request, device):
@@ -248,6 +258,8 @@ def media(request, device):
         with default_storage.open(name) as handle:
             return HttpResponse(handle.read(), content_type="application/octet-stream")
     # A Mac uploads a file before the change that points to it.
+    if not name.startswith(_upload_folders()):
+        return _refuse(400, _("Ungültiger Name."))
     body = request.body
     if default_storage.exists(name):
         with default_storage.open(name) as handle:

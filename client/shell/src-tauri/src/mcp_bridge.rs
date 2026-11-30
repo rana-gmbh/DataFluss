@@ -31,8 +31,10 @@ fn data_dir(identifier: &str) -> Option<PathBuf> {
 
 /// The sidecar inside the app (Tauri's `resource_dir`): Contents/Resources on macOS, next to the program elsewhere.
 fn sidecar_program() -> Option<PathBuf> {
+    // For development only (debug builds), as in main.rs: never hand the Keychain's keys to another program.
+    #[cfg(debug_assertions)]
     if let Ok(path) = std::env::var("SCHULE_SIDECAR") {
-        return Some(PathBuf::from(path)); // For development: a sidecar outside the bundle.
+        return Some(PathBuf::from(path));
     }
     let exe = std::env::current_exe().ok()?;
     let here = exe.parent()?;
