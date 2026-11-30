@@ -187,7 +187,7 @@ class TemplateTests(FilmTemplateMixin, AppTestCase):
         films.refresh_from_db()
         self.assertEqual(films.look["tmdb"]["people"]["cast"], {"table": "fs_darsteller", "link": "f_darsteller"})
         self.assertEqual((films.look["cover"], films.look["tmdb"]["language"]), ("", "en-US"))  # what was set here stays
-        self.assertEqual(blueprints.installed_version("filme"), 2)
+        self.assertEqual(blueprints.installed_version("filme"), TEMPLATE["version"])
 
     def test_a_newer_version_is_announced_and_added_with_one_button(self):
         set_current_user(self.it)
@@ -195,11 +195,11 @@ class TemplateTests(FilmTemplateMixin, AppTestCase):
         self.login(self.it)
         for page in (reverse("dashboard"), reverse("table_list")):
             response = self.client.get(page)
-            self.assertContains(response, "Für die Vorlage „Filme &amp; Serien“ gibt es Version 2.")
+            self.assertContains(response, f"Für die Vorlage „Filme &amp; Serien“ gibt es Version {TEMPLATE['version']}.")
             self.assertContains(response, "Darsteller und Regie")
         self.client.post(reverse("table_blueprints"), {"template": "filme"})
         self.assertTrue(Table.objects.filter(key="fs_darsteller").exists())
-        self.assertNotContains(self.client.get(reverse("dashboard")), "gibt es Version 2")
+        self.assertNotContains(self.client.get(reverse("dashboard")), f"gibt es Version {TEMPLATE['version']}")
         self.assertEqual(blueprints.newer_versions(self.sek), [])  # only for who may design tables
 
     def test_it_works_without_schulverwaltung(self):

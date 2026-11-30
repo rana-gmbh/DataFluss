@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "termine",
- "version": 1,
+ "version": 2,
  "title": "Termine",
  "titles": {
   "en": "Events",
@@ -227,6 +227,11 @@
   {
    "table": "ter_termine",
    "name": "Nach Datum",
+   "names": {
+    "en": "By date",
+    "zh-hans": "按日期",
+    "zh-hant": "按日期"
+   },
    "config": {
     "sort": [
      {
@@ -267,5 +272,13 @@
     "f_teilnehmende": "56"
    }
   ]
+ },
+ "changes": {
+  "2": {
+   "de": "Englische und chinesische Namen der Ansichten, für den Vorlagenkatalog; in der Datenbank ändert sich nichts.",
+   "en": "English and Chinese names of the views, for the template catalog; nothing changes in the database.",
+   "zh-hans": "为模板目录添加视图的英文和中文名称；数据库中没有任何变化。",
+   "zh-hant": "為範本目錄新增檢視的英文和中文名稱；資料庫中沒有任何變化。"
+  }
  }
 }

@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "buecherei",
- "version": 1,
+ "version": 2,
  "title": "Bibliothek",
  "titles": {
   "en": "Library",
@@ -522,6 +522,11 @@
   {
    "table": "bib_ausleihen",
    "name": "Offene Ausleihen",
+   "names": {
+    "en": "Open loans",
+    "zh-hans": "未归还借阅",
+    "zh-hant": "未歸還借閱"
+   },
    "config": {
     "filters": {
      "f_rueckgabe": [
@@ -539,6 +544,11 @@
   {
    "table": "bib_ausleihen",
    "name": "Überfällig",
+   "names": {
+    "en": "Overdue",
+    "zh-hans": "逾期",
+    "zh-hant": "逾期"
+   },
    "config": {
     "filters": {
      "f_ueberfaellig": [
@@ -618,5 +628,13 @@
     "f_faellig": "2026-12-08"
    }
   ]
+ },
+ "changes": {
+  "2": {
+   "de": "Englische und chinesische Namen der Ansichten, für den Vorlagenkatalog; in der Datenbank ändert sich nichts.",
+   "en": "English and Chinese names of the views, for the template catalog; nothing changes in the database.",
+   "zh-hans": "为模板目录添加视图的英文和中文名称；数据库中没有任何变化。",
+   "zh-hant": "為範本目錄新增檢視的英文和中文名稱；資料庫中沒有任何變化。"
+  }
  }
 }

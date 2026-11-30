@@ -22,7 +22,9 @@ from konten.decorators import TOTP_OK
 from konten.models import User
 from tables import template_check as tc
 
-INVENTORY = json.loads((tc.LIBRARY / "inventar.json").read_text(encoding="utf-8"))
+# Someone's own template made from the library's Inventar, starting at version 1 whatever version the library is at.
+INVENTORY = {**{k: v for k, v in json.loads((tc.LIBRARY / "inventar.json").read_text(encoding="utf-8")).items() if k != "changes"},
+             "version": 1}
 MEDIA = tempfile.mkdtemp(prefix="web-media-")
 
 

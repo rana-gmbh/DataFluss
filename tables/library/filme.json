@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "filme",
- "version": 2,
+ "version": 3,
  "title": "Filme & Serien",
  "titles": {
   "en": "Films & series",
@@ -23,6 +23,12 @@
    "en": "New: tables of their own for actors and directors, filled when taking titles over from TMDB.",
    "zh-hans": "新增：演员和导演的独立表格，从 TMDB 导入时自动填充。",
    "zh-hant": "新增：演員和導演的獨立表格，從 TMDB 匯入時自動填入。"
+  },
+  "3": {
+   "de": "Englische und chinesische Namen der Ansichten, für den Vorlagenkatalog; in der Datenbank ändert sich nichts.",
+   "en": "English and Chinese names of the views, for the template catalog; nothing changes in the database.",
+   "zh-hans": "为模板目录添加视图的英文和中文名称；数据库中没有任何变化。",
+   "zh-hant": "為範本目錄新增檢視的英文和中文名稱；資料庫中沒有任何變化。"
   }
  },
  "tables": [
@@ -1864,6 +1870,11 @@
   {
    "table": "fs_titel",
    "name": "Merkliste",
+   "names": {
+    "en": "Watchlist",
+    "zh-hans": "待看清单",
+    "zh-hant": "待看清單"
+   },
    "config": {
     "filters": {
      "f_status": [
@@ -1882,6 +1893,11 @@
   {
    "table": "fs_titel",
    "name": "Gesehen",
+   "names": {
+    "en": "Watched",
+    "zh-hans": "已看",
+    "zh-hant": "已看"
+   },
    "config": {
     "filters": {
      "f_status": [
@@ -1900,6 +1916,11 @@
   {
    "table": "fs_titel",
    "name": "Beste zuerst",
+   "names": {
+    "en": "Best first",
+    "zh-hans": "评分最高",
+    "zh-hant": "評分最高"
+   },
    "config": {
     "sort": [
      {
@@ -1913,6 +1934,11 @@
   {
    "table": "fs_sichtungen",
    "name": "Neueste zuerst",
+   "names": {
+    "en": "Newest first",
+    "zh-hans": "最新优先",
+    "zh-hant": "最新優先"
+   },
    "config": {
     "sort": [
      {
@@ -1925,6 +1951,11 @@
   {
    "table": "fs_darsteller",
    "name": "Am häufigsten gesehen",
+   "names": {
+    "en": "Most watched",
+    "zh-hans": "观看最多",
+    "zh-hant": "觀看最多"
+   },
    "config": {
     "sort": [
      {
@@ -1941,6 +1972,11 @@
   {
    "table": "fs_regie",
    "name": "Am häufigsten gesehen",
+   "names": {
+    "en": "Most watched",
+    "zh-hans": "观看最多",
+    "zh-hant": "觀看最多"
+   },
    "config": {
     "sort": [
      {

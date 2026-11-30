@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "inventar",
- "version": 1,
+ "version": 2,
  "title": "Inventar",
  "titles": {
   "en": "Inventory",
@@ -540,6 +540,11 @@
   {
    "table": "inv_objekte",
    "name": "Defekt",
+   "names": {
+    "en": "Broken",
+    "zh-hans": "损坏",
+    "zh-hant": "損壞"
+   },
    "config": {
     "filters": {
      "f_zustand": [
@@ -551,6 +556,11 @@
   {
    "table": "inv_objekte",
    "name": "Nach Wert",
+   "names": {
+    "en": "By value",
+    "zh-hans": "按价值",
+    "zh-hant": "按價值"
+   },
    "config": {
     "sort": [
      {
@@ -613,5 +623,13 @@
     "f_zustand": "Defekt"
    }
   ]
+ },
+ "changes": {
+  "2": {
+   "de": "Englische und chinesische Namen der Ansichten, für den Vorlagenkatalog; in der Datenbank ändert sich nichts.",
+   "en": "English and Chinese names of the views, for the template catalog; nothing changes in the database.",
+   "zh-hans": "为模板目录添加视图的英文和中文名称；数据库中没有任何变化。",
+   "zh-hant": "為範本目錄新增檢視的英文和中文名稱；資料庫中沒有任何變化。"
+  }
  }
 }
