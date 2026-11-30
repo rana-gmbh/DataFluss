@@ -77,3 +77,27 @@ class LargeFileTests(SitesCase):
             answer = self.api("put", "files/_media/gross.pdf", token, b"x" * (3 * 1024 * 1024))
         self.assertEqual(answer.status_code, 201)
         self.assertEqual((Path(hosting.root(site)) / "_media" / "gross.pdf").stat().st_size, 3 * 1024 * 1024)
+
+
+class LibraryPictureTests(SiteCase):
+    def test_official_templates_get_their_screenshots_once(self):
+        import tempfile
+        from io import StringIO
+
+        from django.core.management import call_command
+        from PIL import Image
+
+        folder = Path(tempfile.mkdtemp())
+        for name in ("wiki-2", "wiki-1", "wiki-x", "termine-1"):
+            Image.new("RGB", (2000, 1250), "teal").save(folder / f"{name}.webp", "WEBP")
+        call_command("import_library", pictures=str(folder), stdout=StringIO())
+        wiki = Template.objects.get(key="wiki").published
+        self.assertEqual([(p.order, p.width) for p in wiki.pictures.all()], [(0, 1600), (1, 1600)])  # wiki-x is no screenshot
+        first = wiki.pictures.first().uid
+        out = StringIO()
+        call_command("import_library", pictures=str(folder), stdout=out)
+        self.assertIn("wiki 1: schon da\n", out.getvalue())
+        self.assertEqual(Template.objects.get(key="wiki").published.pictures.first().uid, first)  # kept
+        call_command("import_library", pictures=str(folder), replace_pictures=True, stdout=StringIO())
+        self.assertNotEqual(Template.objects.get(key="wiki").published.pictures.first().uid, first)
+        self.assertEqual(Template.objects.get(key="buecherei").published.pictures.count(), 0)

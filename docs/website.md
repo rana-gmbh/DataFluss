@@ -153,7 +153,10 @@ DEBUG=1 .venv/bin/python web/manage.py import_library
 DEBUG=1 .venv/bin/python web/manage.py runserver 127.0.0.1:8140
 ```
 
-`import_library` publishes DataFluss's own database templates as official ones. Tests:
+`import_library` publishes DataFluss's own database templates as official ones, with the screenshots in
+`web/katalog/library_pictures/` (`<id>-1.webp`, `<id>-2.webp`, …). Versions already published get the pictures if
+they have none; `--replace-pictures` swaps them. New screenshots, always from invented data:
+`.venv/bin/python scripts/template_screenshots.py [id …]` (needs Playwright and Google Chrome). Tests:
 `.venv/bin/python web/manage.py test webtests` (CI job `web`).
 
 ### Start on templates.datafluss.de (Coolify)
