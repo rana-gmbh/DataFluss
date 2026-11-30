@@ -74,3 +74,13 @@ class HomeTests(TestCase):
             self.assertEqual(home_ready(None), [])
         with override_settings(HOME_URL="https://templates.datafluss.de", SITE_URL="https://templates.datafluss.de"):
             self.assertIn("web.E202", {c.id for c in home_ready(None)})
+
+
+class HomeSitemapTests(TestCase):
+    def test_robots_points_to_the_sitemap(self):
+        from django.conf import settings
+        from urllib.parse import urlsplit
+
+        host = urlsplit(settings.HOME_URL).netloc
+        self.assertIn("Sitemap:", self.client.get("/robots.txt", HTTP_HOST=host).content.decode())
+        self.assertContains(self.client.get("/sitemap.xml", HTTP_HOST=host), "<loc>")

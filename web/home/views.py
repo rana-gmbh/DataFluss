@@ -14,12 +14,18 @@ def index(request):
         t.page_url = settings.SITE_URL + reverse("template_detail", args=[t.key], urlconf="datafluss_web.urls")
     return render(request, "home/index.html", {
         "release": github.latest(), "releases": github.RELEASES, "repository": f"https://github.com/{github.REPOSITORY}",
-        "templates": templates, "catalog_url": settings.SITE_URL, "sites_url": settings.SITES_URL,
+        "templates": templates, "catalog_url": settings.SITE_URL, "sites_url": settings.SITES_URL, "home_url": settings.HOME_URL,
     })
 
 
 def robots(request):
-    return HttpResponse("User-agent: *\nDisallow: /sprache/\n", content_type="text/plain; charset=utf-8")
+    return HttpResponse(f"User-agent: *\nDisallow: /sprache/\nSitemap: {settings.HOME_URL}/sitemap.xml\n", content_type="text/plain; charset=utf-8")
+
+
+def sitemap(request):
+    """The product page is one page; the catalog and the websites have sitemaps of their own."""
+    return HttpResponse(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                        f"<url><loc>{settings.HOME_URL}/</loc></url></urlset>\n", content_type="application/xml")
 
 
 def not_found(request, exception=None):

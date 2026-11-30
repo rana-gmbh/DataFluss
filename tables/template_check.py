@@ -716,19 +716,28 @@ def notes(data):
     return found
 
 
-def summary(data):
-    """What a template holds, for a page about it: tables with their fields, record pages, printouts, views."""
+def _pick(item, key, language):
+    """A name in the reader's language when the template brings one ({"names": {"en": …}}), else the German one."""
+    own = (item.get(key + "s") or {}).get(language) if language and isinstance(item.get(key + "s"), dict) else None
+    return str(own or item.get(key, ""))
+
+
+def summary(data, language=None):
+    """What a template holds, for a page about it: tables with their fields, record pages, printouts, views.
+    With a language (en, zh-hans, zh-hant), names in that language where the template has them."""
     demo = data.get("demo") or {}
     tables = []
     for table in data.get("tables", []):
-        fields = [{"key": f["key"], "label": f.get("label", ""), "type": f.get("type", ""),
+        fields = [{"key": f["key"], "label": _pick(f, "label", language), "type": f.get("type", ""),
                    "type_label": str(ft.TYPES[f["type"]].label) if f.get("type") in ft.TYPES else f.get("type", ""),
-                   "options": [o.get("value", "") for o in f.get("options") or []][:12]}
+                   "options": [_pick(o, "label", language) or o.get("value", "") if isinstance(o, dict) and o.get("labels")
+                               else (o.get("value", "") if isinstance(o, dict) else str(o)) for o in f.get("options") or []][:12]}
                   for f in table.get("fields") or []]
-        tables.append({"key": table["key"], "name": table.get("name", ""), "description": table.get("description", ""),
+        tables.append({"key": table["key"], "name": _pick(table, "name", language), "description": _pick(table, "description", language),
                        "icon": table.get("icon") or "table", "fields": fields, "records": len(demo.get(table["key"]) or [])})
-    return {"tables": tables, "masks": [m.get("name", "") for m in data.get("masks") or []],
-            "prints": [p.get("name", "") for p in data.get("prints") or []], "views": [v.get("name", "") for v in data.get("views") or []],
+    return {"tables": tables, "masks": [_pick(m, "name", language) for m in data.get("masks") or []],
+            "prints": [_pick(p, "name", language) for p in data.get("prints") or []],
+            "views": [_pick(v, "name", language) for v in data.get("views") or []],
             "fields": sum(len(t["fields"]) for t in tables), "records": sum(t["records"] for t in tables)}
 
 

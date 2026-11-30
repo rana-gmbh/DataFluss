@@ -1,5 +1,9 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{% translate "Websites" %}{% endblock %}
+{% block description %}{% translate "Websites aus DataFluss kostenlos unter databases.datafluss.de veröffentlichen: ausgewählte Tabellen mit Galerie, Datensatzseiten und Suche." %}{% endblock %}
+{% block og_title %}{% translate "Websites aus DataFluss" %}{% endblock %}
+{% block og_description %}{% translate "Websites aus DataFluss kostenlos unter databases.datafluss.de veröffentlichen: ausgewählte Tabellen mit Galerie, Datensatzseiten und Suche." %}{% endblock %}
+{% block foot_note %}<a href="{{ home_url }}/">DataFluss</a>{% endblock %}
 {% block content %}
 <h1 class="title">{% translate "Websites aus DataFluss" %}</h1>
 <p>{% blocktranslate trimmed with host=sites_url %}In DataFluss lassen sich ausgewählte Tabellen als Website veröffentlichen, die jeder lesen kann: mit Galerie, Datensatzseiten und Suche. Hier können Sie solche Websites unter {{ host }}/… veröffentlichen, kostenlos und ohne eigenen Webspace.{% endblocktranslate %}</p>
@@ -36,8 +40,8 @@
 <form method="post" action="{% url 'sites_report' %}" class="panel form small">{% csrf_token %}
   <h2 class="h2">{% translate "Eine Website melden" %}</h2>
   <p class="muted small">{% translate "Steht auf einer Website hier etwas, das nicht dorthin gehört? Wir sehen es uns an." %}</p>
-  <input class="input" name="address" placeholder="{{ sites_url }}/…" required>
-  <textarea class="input" name="reason" rows="2" maxlength="1000" required placeholder="{% translate 'Was stimmt nicht?' %}"></textarea>
+  <input class="input" name="address" placeholder="{{ sites_url }}/…" required aria-label="{% translate 'Adresse der Website' %}">
+  <textarea class="input" name="reason" rows="2" maxlength="1000" required placeholder="{% translate 'Was stimmt nicht?' %}" aria-label="{% translate 'Was stimmt nicht?' %}"></textarea>
   <input type="hidden" name="stamp" value="{{ stamp }}"><input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn btn-sm">{% translate "Melden" %}</button>
 </form>

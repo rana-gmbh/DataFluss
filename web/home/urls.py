@@ -11,6 +11,7 @@ urlpatterns = [
     path("sprache/<str:code>/", konten_views.language, name="language"),
     path("healthz/", katalog_views.healthz, name="healthz"),
     path("robots.txt", views.robots, name="robots"),
+    path("sitemap.xml", views.sitemap, name="home_sitemap"),
 ]
 
 handler404 = "home.views.not_found"  # the catalog's 404 page needs the catalog's URLs

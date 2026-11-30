@@ -117,3 +117,20 @@ class ReviewerCodeTests(SiteCase):
         self.client.logout()
         self.client.force_login(self.prue)
         self.assertContains(self.client.post(reverse("totp"), {"code": code}), "stimmt nicht")
+
+
+class EnglishPagesTests(SiteCase):
+    def test_a_template_page_in_english_shows_the_templates_english_names(self):
+        from django.core.management import call_command
+        from io import StringIO
+
+        call_command("import_library", pictures=str(Path("/nonexistent")), stdout=StringIO())
+        self.client.cookies["dfweb_language"] = "en"
+        page = self.client.get(reverse("template_detail", args=["wiki"]), HTTP_ACCEPT_LANGUAGE="en").content.decode()
+        self.assertIn("Articles", page)
+        self.assertIn("Title", page)
+
+    def test_the_websites_page_has_its_own_description(self):
+        page = self.client.get(reverse("websites")).content.decode()
+        self.assertIn("databases.datafluss.de veröffentlichen", page)
+        self.assertNotIn("CC BY 4.0", page)

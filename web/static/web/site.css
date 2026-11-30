@@ -2,7 +2,7 @@
 @font-face { font-family: "Inter"; src: url("../fonts/Inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --bg: #f6f7f9; --surface: #fff; --surface-2: #f3f4f6; --line: #e5e7eb; --line-strong: #d1d5db;
-  --ink: #111827; --ink-2: #4b5563; --ink-3: #6b7280; --accent: #2553eb; --accent-ink: #fff; --accent-soft: #eff5ff;
+  --ink: #111827; --ink-2: #4b5563; --ink-3: #5b6472; --accent: #2553eb; --accent-ink: #fff; --accent-soft: #eff5ff;
   --ok: #065f46; --ok-soft: #ecfdf5; --warn: #92400e; --warn-soft: #fffbeb; --bad: #b91c1c; --bad-soft: #fef2f2;
   --radius: 12px; color-scheme: light;
 }

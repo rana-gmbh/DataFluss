@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -53,7 +54,7 @@ def detail(request, key):
         own = Review.objects.filter(template=template, user=request.user).first()
     reviews = template.reviews.filter(text_status=Review.APPROVED).select_related("user")
     return render(request, "katalog/detail.html", {
-        "template": template, "version": version, "summary": tc.summary(version.data) if version else None,
+        "template": template, "version": version, "summary": tc.summary(version.data, translation.get_language()) if version else None,
         "history": template.versions.filter(status__in=[Version.APPROVED, Version.REPLACED]),
         "reviews": reviews, "own": own, "stamp": limits.form_stamp(), "star_choices": services.STARS,
         "may_review": request.user.is_authenticated and template.listed and template.owner_id != request.user.pk and not template.official,

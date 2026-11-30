@@ -7,6 +7,7 @@ database (sync/middleware.py SERVER_ONLY).
 """
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from django.utils import translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -85,7 +86,7 @@ def template_preview(request):
     roles = dict(role_choices())
     return render(request, "tables/template_preview.html", {
         "data": data, "source": source, "details": waiting["details"], "title": blueprints.title(data),
-        "description": blueprints.description(data), "summary": tc.summary(data), "notes": tc.notes(data),
+        "description": blueprints.description(data), "summary": tc.summary(data, translation.get_language()), "notes": tc.notes(data),
         "rights": sorted({(t.get("name", ""), roles.get(role, role), right) for t in data["tables"] for role, right in (t.get("rights") or {}).items()}),
         "installed": blueprints.installed_version(data["id"]), "may_add": _may_add(data), "active_nav": "settings_home",
     })

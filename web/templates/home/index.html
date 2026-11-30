@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DataFluss – {% translate "Die eigene Datenbank, offline und im Gleichstand" %}</title>
+  <title>DataFluss – {% translate "Die eigene Datenbank, offline und auf demselben Stand" %}</title>
+  <link rel="canonical" href="{{ home_url }}/">
   <meta name="description" content="{% translate 'DataFluss hält Ihre Daten in eigenen, verschlüsselten Datenbanken auf Mac, PC und Server – offline nutzbar, auf Wunsch abgeglichen. Open Source.' %}">
   <meta property="og:site_name" content="DataFluss">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DataFluss">
-  <meta property="og:description" content="{% translate 'Die eigene Datenbank. Auf Ihrem Computer, auf Ihrem Server oder beidem – immer im Gleichstand.' %}">
+  <meta property="og:title" content="DataFluss – {% translate 'Die eigene Datenbank, offline und auf demselben Stand' %}">
+  <meta property="og:description" content="{% translate 'Die eigene Datenbank. Auf Ihrem Computer, auf Ihrem Server oder beidem – immer auf demselben Stand.' %}">
+  <meta property="og:url" content="{{ home_url }}/">
+  <meta property="og:locale" content="{% if LANG == 'en' %}en_US{% else %}de_DE{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'home/hero.webp' %}">
   <link rel="stylesheet" href="{% static 'web/site.css' %}">
   <link rel="stylesheet" href="{% static 'web/home.css' %}">
@@ -79,7 +83,7 @@
       <p class="eyebrow">{% translate "KI, nur wenn Sie wollen" %}</p>
       <h3>{% translate "Tabellen gestalten und füllen mit KI" %}</h3>
       <div class="grid3">
-        <div class="feature"><h4>{% translate "Mit Claude, ChatGPT und Co." %}</h4><p>{% translate "Über den MCP-Server arbeiten Claude Desktop, Claude Code, Codex und andere mit Ihrer Datenbank – mit Ihrem bestehenden Abo, in der App des Anbieters." %}</p></div>
+        <div class="feature"><h4>{% translate "Mit Claude, Codex und Co." %}</h4><p>{% translate "Über den MCP-Server arbeiten Claude Desktop, Claude Code, Codex und andere mit Ihrer Datenbank – mit Ihrem bestehenden Abo, in der App des Anbieters." %}</p></div>
         <div class="feature"><h4>{% translate "Assistent in DataFluss" %}</h4><p>{% translate "Mit eigenem Schlüssel für Anthropic oder OpenAI oder einem lokalen Modell, bei dem nichts den Computer verlässt. Gespeichert wird erst, wenn Sie „Anwenden“ drücken." %}</p></div>
         <div class="feature"><h4>{% translate "Sie behalten die Kontrolle" %}</h4><p>{% translate "Aus, bis Sie sie pro Datenbank einschalten. Datensätze nur mit einem zweiten Schalter, nie Passwörter. Jede Änderung der KI lässt sich rückgängig machen." %}</p></div>
       </div>
@@ -98,7 +102,7 @@
       <div class="feature"><h3>{% translate "Rollen und Rechte" %}</h3><p>{% translate "Wer was sehen und ändern darf, bis hinunter zu einzelnen Feldern – mit Verlauf jeder Änderung." %}</p></div>
       <div class="feature"><h3>{% translate "Als Website veröffentlichen" %}</h3><p>{% translate "Ausgewählte Tabellen als statische Website auf Vercel, GitHub Pages, Netlify oder dem eigenen Server." %}</p></div>
       <div class="feature"><h3>{% translate "Wiki und formatierter Text" %}</h3><p>{% translate "Fett, kursiv, Links und Verweise zwischen Datensätzen – und Artikel direkt aus Wikipedia." %}</p></div>
-      <div class="feature"><h3>{% translate "KI auf Wunsch" %}</h3><p>{% translate "Claude, ChatGPT oder ein lokales Modell helfen beim Gestalten und Füllen – ausgeschaltet, bis Sie es wollen." %}</p></div>
+      <div class="feature"><h3>{% translate "KI auf Wunsch" %}</h3><p>{% translate "Modelle von Anthropic oder OpenAI oder ein lokales Modell helfen beim Gestalten und Füllen – ausgeschaltet, bis Sie es wollen." %}</p></div>
     </div>
   </section>
 

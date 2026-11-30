@@ -42,7 +42,7 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-row">
-    <span>{% translate "Vorlagen für" %} <a href="{{ home_url }}/">DataFluss</a> · {% translate "geteilt unter" %} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span>
+    <span>{% block foot_note %}{% translate "Vorlagen für" %} <a href="{{ home_url }}/">DataFluss</a> · {% translate "geteilt unter" %} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>{% endblock %}</span>
     <span><a href="{% url 'imprint' %}">{% translate "Impressum" %}</a> · <a href="{% url 'privacy' %}">{% translate "Datenschutz" %}</a> · <a href="{% url 'terms' %}">{% translate "Nutzungsbedingungen" %}</a></span>
     <nav class="lang" aria-label="{% translate 'Sprache' %}">{% get_available_languages as languages %}{% for code, name in languages %}{% get_language_info for code as info %}<a href="{% url 'language' code %}?next={{ request.get_full_path|urlencode }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == LANG %} class="current" aria-current="true"{% endif %}>{{ info.name_local }}</a>{% endfor %}</nav>
   </div>
