@@ -21,6 +21,8 @@ from datetime import datetime, timezone as dt_timezone
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
 
+from core import netguard
+
 from .targets import SAFE_PATH, TIMEOUT, Target, _tls, safe
 
 TYPES = {"html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8", "js": "text/javascript; charset=utf-8",
@@ -41,7 +43,7 @@ def _http(method, url, data=None, headers=None, ok=(200, 201, 204), name="HTTP")
     """(status, body); a status outside `ok` raises ValidationError with the service's answer."""
     request = urllib.request.Request(url, data=data, method=method, headers={"User-Agent": "DataFluss", **(headers or {})})
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT, context=_tls() if url.startswith("https") else None) as response:
+        with netguard.urlopen(request, TIMEOUT, context=_tls() if url.startswith("https") else None) as response:
             return response.status, response.read()
     except urllib.error.HTTPError as exc:
         body = exc.read()

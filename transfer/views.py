@@ -43,7 +43,7 @@ def home(request):
     from core.models import Role
 
     for session in sessions:
-        session.mine = session.user_id == request.user.pk or request.user.role == Role.IT  # _session
+        session.mine = session.user_id in (None, request.user.pk) or request.user.role == Role.IT  # _session
         target = targets.target_for(session.entity)
         if session.entity == NINOX:
             session.undo_blocker = _("Über die Sicherung zurückzunehmen.")
@@ -118,7 +118,7 @@ def _session(request, pk, **filters):
     from core.models import Role
 
     session = get_object_or_404(ImportSession, pk=pk, **filters)
-    if session.user_id != request.user.pk and request.user.role != Role.IT:
+    if session.user_id not in (None, request.user.pk) and request.user.role != Role.IT:  # None: the account is gone
         raise Http404
     return session
 

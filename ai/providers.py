@@ -18,6 +18,8 @@ from urllib.parse import urlparse
 
 from django.utils.translation import gettext as _
 
+from core import netguard
+
 from .models import Connection
 
 USER_AGENT = "DataFluss (+https://datafluss.de)"
@@ -105,7 +107,7 @@ def _post(url, headers, body, provider):
     request = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
         "Content-Type": "application/json", "Accept": "application/json", "User-Agent": USER_AGENT, **headers})
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT, context=_context() if url.startswith("https") else None) as response:
+        with netguard.urlopen(request, TIMEOUT, context=_context() if url.startswith("https") else None) as response:
             raw = response.read(MAX_RESPONSE + 1)
     except urllib.error.HTTPError as exc:
         detail = ""

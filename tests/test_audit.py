@@ -356,3 +356,32 @@ class HardeningTests(AppTestCase):
         attachment = SimpleNamespace(name="bombe.png", file=SimpleNamespace(open=lambda mode: BytesIO(huge.getvalue())))
         with self.assertRaises(ValueError):
             snapshot._make(attachment, 1600)
+
+
+class NetGuardTests(AppTestCase):
+    def test_a_server_never_connects_to_link_local_or_metadata_addresses(self):
+        from core import netguard
+
+        for address in ("169.254.169.254", "fe80::1", "fd00:ec2::254", "::ffff:169.254.169.254"):
+            with self.subTest(address=address), self.assertRaises(netguard.Blocked):
+                netguard.check_address(address)
+        for address in ("10.0.0.5", "192.168.1.20", "127.0.0.1", "93.184.216.34"):  # a local model, a NAS: fine
+            netguard.check_address(address)
+
+    def test_the_check_runs_on_the_connection_itself(self):
+        import socket
+        import threading
+        import urllib.request
+
+        from core import netguard
+
+        server = socket.socket()
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        threading.Thread(target=lambda: server.accept()[0].sendall(b"HTTP/1.1 204 No Content\r\n\r\n"), daemon=True).start()
+        url = f"http://127.0.0.1:{server.getsockname()[1]}/"
+        with mock.patch.object(netguard, "check_address", side_effect=netguard.Blocked("blocked")) as checked:
+            with self.assertRaises(OSError):
+                netguard.urlopen(urllib.request.Request(url), 5)
+        checked.assert_called_once_with("127.0.0.1")
+        server.close()

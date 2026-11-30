@@ -15,6 +15,8 @@ import paramiko
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
 
+from core import netguard
+
 from .targets import TIMEOUT, Target, safe
 
 KEY_TYPES = (paramiko.Ed25519Key, paramiko.ECDSAKey, paramiko.RSAKey)
@@ -49,6 +51,7 @@ class SftpTarget(Target):
     def start(self):
         try:
             sock = socket.create_connection((self.host, self.port), timeout=TIMEOUT)
+            netguard.check_socket(sock)
             self.transport = paramiko.Transport(sock)
             self.transport.start_client(timeout=TIMEOUT)
             self.seen_key = fingerprint(self.transport.get_remote_server_key())

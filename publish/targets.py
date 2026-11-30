@@ -24,6 +24,8 @@ from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.utils.translation import gettext as _
 
+from core import netguard
+
 from vault import crypto
 
 from .models import Publication
@@ -185,7 +187,7 @@ class WebDavTarget(Target):
     def _call(self, method, url, data=None, headers=None, ok=(200, 201, 204, 207)):
         request = urllib.request.Request(url, data=data, method=method, headers={**self.headers, **(headers or {})})
         try:
-            with urllib.request.urlopen(request, timeout=TIMEOUT, context=_tls()) as response:
+            with netguard.urlopen(request, TIMEOUT, context=_tls()) as response:
                 return response.status, response.read()
         except urllib.error.HTTPError as exc:
             if exc.code in ok:
@@ -243,6 +245,7 @@ class FtpTarget(Target):
         try:
             self.ftp = ftplib.FTP_TLS(context=_tls(), timeout=TIMEOUT) if self.tls else ftplib.FTP(timeout=TIMEOUT)
             self.ftp.connect(self.host, self.port)
+            netguard.check_socket(getattr(self.ftp, "sock", None))
             self.ftp.login(self.user, self.secret)
             if self.tls:
                 self.ftp.prot_p()
