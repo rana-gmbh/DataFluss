@@ -158,7 +158,7 @@
       <div class="feature"><h3>Windows</h3><p class="muted small">{% translate "Windows 10 und 11, x64, signiert" %}</p>
         <a class="btn btn-primary" href="{{ release.windows|default:releases }}">{% translate "Installer laden" %}</a>{% if release.windows_size %} <span class="muted small">{{ release.windows_size|filesizeformat }}</span>{% endif %}</div>
       <div class="feature"><h3>{% translate "Server" %}</h3><p class="muted small">{% translate "Docker-Image für Coolify oder Docker Compose" %}</p>
-        <code class="small">ghcr.io/rana-gmbh/datafluss</code><p class="small"><a href="{{ repository }}/blob/main/docs/server.md">{% translate "Anleitung" %}</a></p></div>
+        <code class="small">ghcr.io/rana-gmbh/datafluss</code><p class="small" style="margin-top: auto; padding-top: 14px"><a href="{{ repository }}/blob/main/docs/server.md">{% translate "Anleitung" %}</a></p></div>
     </div>
   </section>
 

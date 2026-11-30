@@ -23,6 +23,9 @@ figcaption { margin-top: 8px; }
 .catalog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; }
 .catalog .cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .download code { display: inline-block; background: var(--surface-2); padding: 4px 8px; border-radius: 6px; }
+.download .feature { display: flex; flex-direction: column; align-items: flex-start; }
+.download .feature > .btn { margin-top: auto; }
+.download .feature > p.small { margin-top: 14px; }
 .opensource { text-align: center; max-width: 760px; } .opensource p { color: var(--ink-2); font-size: 16px; }
 /* What is new in the current version */
 .whatsnew-head { max-width: 760px; margin-bottom: 36px; } .whatsnew-head p:not(.eyebrow) { color: var(--ink-2); font-size: 16px; }

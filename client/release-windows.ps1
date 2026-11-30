@@ -85,7 +85,7 @@ function Write-Appcast {
 }
 
 if ($env:RELEASE_STEP -eq "appcast") {
-    if (-not (Test-Path "$out\$setup")) { throw "No $out\$setup: build first" }
+    if (-not (Test-Path "$out\$setup")) { throw "No $out\${setup}: build first" }
     Write-Appcast
     exit 0
 }
