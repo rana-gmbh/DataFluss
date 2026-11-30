@@ -12,6 +12,8 @@
 # Sparkle private key in SPARKLE_PRIVATE_KEY.
 #
 # SKIP_NOTARIZE=1 signs but does not notarize, for trying the build.
+# RELEASE_STEP=build makes everything but the feed, RELEASE_STEP=appcast only the feed from what a build left:
+# CI runs them as two steps, so only the second one sees the Sparkle key. Unset, the script does both.
 set -e
 cd "$(dirname "$0")/.."
 ROOT=$PWD
@@ -47,6 +49,28 @@ notarize() {
   fi
   rm -f "$1.notary.json"
 }
+
+appcast() {
+  step "Appcast"
+  FEED=$(mktemp -d)
+  cp "$OUT/DataFluss-$VERSION.zip" "$FEED/"
+  [ -f "client/release-notes/$VERSION.html" ] && cp "client/release-notes/$VERSION.html" "$FEED/DataFluss-$VERSION.html"
+  if [ -n "$SPARKLE_PRIVATE_KEY" ]; then
+    printf '%s' "$SPARKLE_PRIVATE_KEY" | client/build/sparkle/bin/generate_appcast --ed-key-file - \
+      --download-url-prefix "$RELEASES/releases/download/v$VERSION/" --link "$RELEASES" --embed-release-notes "$FEED"
+  else
+    client/build/sparkle/bin/generate_appcast --account DataFluss \
+      --download-url-prefix "$RELEASES/releases/download/v$VERSION/" --link "$RELEASES" --embed-release-notes "$FEED"
+  fi
+  cp "$FEED/appcast.xml" "$OUT/appcast.xml"
+  rm -rf "$FEED"
+}
+
+if [ "$RELEASE_STEP" = appcast ]; then
+  test -f "$OUT/DataFluss-$VERSION.zip" || { echo "No $OUT/DataFluss-$VERSION.zip: build first" >&2; exit 1; }
+  appcast
+  exit 0
+fi
 
 step "DataFluss $VERSION"
 rm -rf "$OUT" && mkdir -p "$OUT"
@@ -115,19 +139,9 @@ if [ -z "$SKIP_NOTARIZE" ]; then
   spctl --assess --type open --context context:primary-signature --verbose=1 "$OUT/DataFluss-$VERSION.dmg"
 fi
 
-step "Appcast"
-FEED=$(mktemp -d)
-cp "$OUT/DataFluss-$VERSION.zip" "$FEED/"
-[ -f "client/release-notes/$VERSION.html" ] && cp "client/release-notes/$VERSION.html" "$FEED/DataFluss-$VERSION.html"
-if [ -n "$SPARKLE_PRIVATE_KEY" ]; then
-  printf '%s' "$SPARKLE_PRIVATE_KEY" | client/build/sparkle/bin/generate_appcast --ed-key-file - \
-    --download-url-prefix "$RELEASES/releases/download/v$VERSION/" --link "$RELEASES" --embed-release-notes "$FEED"
-else
-  client/build/sparkle/bin/generate_appcast --account DataFluss \
-    --download-url-prefix "$RELEASES/releases/download/v$VERSION/" --link "$RELEASES" --embed-release-notes "$FEED"
+if [ "$RELEASE_STEP" != build ]; then
+  appcast
 fi
-cp "$FEED/appcast.xml" "$OUT/appcast.xml"
-rm -rf "$FEED"
 
 step "Done"
 ls -lh "$OUT"

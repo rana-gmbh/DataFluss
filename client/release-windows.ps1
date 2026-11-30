@@ -9,6 +9,8 @@
 # The update is signed with the Sparkle key, the same one that signs the macOS updates: its private
 # half in SPARKLE_PRIVATE_KEY (one line, as exported with generate_keys -x) or in a file named by
 # SPARKLE_PRIVATE_KEY_FILE. Without either the installer is built but no appcast.xml is written.
+# RELEASE_STEP=build makes only the installer, RELEASE_STEP=appcast only the feed for the installer a build left:
+# CI runs them as two steps, so only the second one sees the key. Unset, the script does both.
 #
 # Code signing (Authenticode) with Azure Artifact Signing happens only when AZURE_SIGNING_ACCOUNT is
 # set (ranagmbh), together with AZURE_SIGNING_ENDPOINT (https://neu.codesigning.azure.net),
@@ -36,6 +38,57 @@ $publicKey = if ($env:DATAFLUSS_UPDATE_KEY) { $env:DATAFLUSS_UPDATE_KEY } else {
     [regex]::Match((Get-Content client\shell\src-tauri\src\winsparkle.rs -Raw), 'None => "([A-Za-z0-9+/=]{44})"').Groups[1].Value
 }
 if (-not $publicKey) { throw "Public update key not found in src/winsparkle.rs" }
+
+function Write-Appcast {
+    $key = $env:SPARKLE_PRIVATE_KEY
+    if (-not $key -and $env:SPARKLE_PRIVATE_KEY_FILE) { $key = (Get-Content $env:SPARKLE_PRIVATE_KEY_FILE -Raw) }
+    if (-not $key) {
+        Write-Warning "No SPARKLE_PRIVATE_KEY: the installer is built, but there is no appcast.xml."
+    } else {
+        Step "Update signature and appcast"
+        $tool = "client\build\winsparkle\bin\winsparkle-tool.exe"
+        $keyFile = Join-Path $env:TEMP ("datafluss-" + [guid]::NewGuid() + ".key")
+        try {
+            Set-Content -NoNewline -Encoding ascii -Path $keyFile -Value $key.Trim()
+            $derived = [regex]::Match((& $tool public-key -f $keyFile | Out-String), 'Public key: (\S+)').Groups[1].Value
+            if ($derived -ne $publicKey) { throw "The private key does not belong to the app's public key $publicKey" }
+            $signed = & $tool sign -v -f $keyFile "$out\$setup" | Out-String
+            if ($LASTEXITCODE -ne 0) { throw "winsparkle-tool sign failed" }
+        } finally { Remove-Item -ErrorAction SilentlyContinue $keyFile }
+        $edSignature = [regex]::Match($signed, 'sparkle:edSignature="([^"]+)"').Groups[1].Value
+        $length = (Get-Item "$out\$setup").Length
+        Run $tool verify -p $publicKey -s $edSignature "$out\$setup"
+
+        $notesFile = "client\release-notes\$version.html"
+        $notes = if (Test-Path $notesFile) { (Get-Content -Raw -Encoding utf8 $notesFile).Trim() } else { "<h2>DataFluss $version</h2>" }
+        $date = [DateTime]::UtcNow.ToString("ddd, dd MMM yyyy HH:mm:ss +0000", [Globalization.CultureInfo]::InvariantCulture)
+        # /P /UPDATE /R: Tauri's installer runs passive (progress only), keeps the shortcuts and starts
+        # DataFluss again when done.
+        $appcast = @"
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>DataFluss</title>
+    <link>$releases</link>
+    <item>
+      <title>DataFluss $version</title>
+      <pubDate>$date</pubDate>
+      <sparkle:version>$version</sparkle:version>
+      <description><![CDATA[$notes]]></description>
+      <enclosure url="$downloads/$setup" sparkle:os="windows-x64" sparkle:installerArguments="/P /UPDATE /R" length="$length" type="application/octet-stream" sparkle:edSignature="$edSignature"/>
+    </item>
+  </channel>
+</rss>
+"@
+        [IO.File]::WriteAllText((Join-Path (Get-Location) "$out\appcast.xml"), $appcast, (New-Object Text.UTF8Encoding $false))
+    }
+}
+
+if ($env:RELEASE_STEP -eq "appcast") {
+    if (-not (Test-Path "$out\$setup")) { throw "No $out\$setup: build first" }
+    Write-Appcast
+    exit 0
+}
 
 Step "DataFluss $version"
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
@@ -83,48 +136,7 @@ if ($env:AZURE_SIGNING_ACCOUNT) {
     if ($signature.Status -ne "Valid") { throw "Installer signature: $($signature.Status)" }
 }
 
-$key = $env:SPARKLE_PRIVATE_KEY
-if (-not $key -and $env:SPARKLE_PRIVATE_KEY_FILE) { $key = (Get-Content $env:SPARKLE_PRIVATE_KEY_FILE -Raw) }
-if (-not $key) {
-    Write-Warning "No SPARKLE_PRIVATE_KEY: the installer is built, but there is no appcast.xml."
-} else {
-    Step "Update signature and appcast"
-    $tool = "client\build\winsparkle\bin\winsparkle-tool.exe"
-    $keyFile = Join-Path $env:TEMP ("datafluss-" + [guid]::NewGuid() + ".key")
-    try {
-        Set-Content -NoNewline -Encoding ascii -Path $keyFile -Value $key.Trim()
-        $derived = [regex]::Match((& $tool public-key -f $keyFile | Out-String), 'Public key: (\S+)').Groups[1].Value
-        if ($derived -ne $publicKey) { throw "The private key does not belong to the app's public key $publicKey" }
-        $signed = & $tool sign -v -f $keyFile "$out\$setup" | Out-String
-        if ($LASTEXITCODE -ne 0) { throw "winsparkle-tool sign failed" }
-    } finally { Remove-Item -ErrorAction SilentlyContinue $keyFile }
-    $edSignature = [regex]::Match($signed, 'sparkle:edSignature="([^"]+)"').Groups[1].Value
-    $length = (Get-Item "$out\$setup").Length
-    Run $tool verify -p $publicKey -s $edSignature "$out\$setup"
-
-    $notesFile = "client\release-notes\$version.html"
-    $notes = if (Test-Path $notesFile) { (Get-Content -Raw -Encoding utf8 $notesFile).Trim() } else { "<h2>DataFluss $version</h2>" }
-    $date = [DateTime]::UtcNow.ToString("ddd, dd MMM yyyy HH:mm:ss +0000", [Globalization.CultureInfo]::InvariantCulture)
-    # /P /UPDATE /R: Tauri's installer runs passive (progress only), keeps the shortcuts and starts
-    # DataFluss again when done.
-    $appcast = @"
-<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
-  <channel>
-    <title>DataFluss</title>
-    <link>$releases</link>
-    <item>
-      <title>DataFluss $version</title>
-      <pubDate>$date</pubDate>
-      <sparkle:version>$version</sparkle:version>
-      <description><![CDATA[$notes]]></description>
-      <enclosure url="$downloads/$setup" sparkle:os="windows-x64" sparkle:installerArguments="/P /UPDATE /R" length="$length" type="application/octet-stream" sparkle:edSignature="$edSignature"/>
-    </item>
-  </channel>
-</rss>
-"@
-    [IO.File]::WriteAllText((Join-Path (Get-Location) "$out\appcast.xml"), $appcast, (New-Object Text.UTF8Encoding $false))
-}
+if ($env:RELEASE_STEP -ne "build") { Write-Appcast }
 
 Step "Done"
 Get-ChildItem $out | Format-Table Name, @{ n = "MB"; e = { "{0:N1}" -f ($_.Length / 1MB) } }
