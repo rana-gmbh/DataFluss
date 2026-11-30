@@ -39,6 +39,7 @@ NAV = [
     (
         _("Verwaltung"),
         [
+            (_("KI-Assistent"), "ai_assistant", "sparkles", "ai.use"),  # only while AI is on (app_context)
             (_("Sicherung"), "backups", "archive", "admin.backup"),
             (_("Einstellungen"), "settings_home", "settings", "settings.open"),
         ],
@@ -91,10 +92,11 @@ def app_context(request):
     nav = []
     if user is not None and user.is_authenticated:
         using = modules.active()
+        ai_on = SchoolSettings.load().ai_enabled
         for title, items in NAV:
             if modules.NAV_MODULES.get(str(title), "platform") not in using | {"platform", None}:
                 continue  # a module this database does not use
-            visible = [i for i in items if user.can(i[3])]
+            visible = [i for i in items if user.can(i[3]) and (i[1] != "ai_assistant" or ai_on)]
             if visible:
                 nav.append((title, visible))
         _add_tables(nav, user)

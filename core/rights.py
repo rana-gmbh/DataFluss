@@ -88,6 +88,8 @@ PLATFORM_AREAS = [
         Extra("publish.manage", _("Veröffentlichen"), _("Ausgewählte Tabellen als Website veröffentlichen, die jeder lesen kann."),
               ("publish.manage",), needs=""),
         Extra("admin.audit", _("Protokoll"), _("Wer wann was getan hat."), ("admin.audit",), needs=""),
+        Extra("ai.use", _("KI nutzen"), _("Tabellen mit dem KI-Assistenten oder über MCP gestalten, sobald KI eingeschaltet ist."),
+              ("ai.use",), needs=""),
     ]),
 ]
 

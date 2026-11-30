@@ -1,0 +1,8 @@
+{% load i18n ui %}{% for entry in log %}
+{% if entry.role == 'user' %}<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--accent-soft)] px-4 py-2 text-[14px] whitespace-pre-wrap">{{ entry.text }}</div></div>
+{% elif entry.role == 'assistant' %}<div class="flex gap-2"><span class="shrink-0 mt-1 text-[var(--accent)]">{% icon 'sparkles' %}</span><div class="max-w-[85%] text-[14px] whitespace-pre-wrap leading-relaxed">{{ entry.text }}</div></div>
+{% elif entry.role == 'error' %}<div class="rounded-lg border border-[var(--bad)] px-3 py-2 text-[13px] text-[var(--bad)]" role="alert">{{ entry.text }}</div>
+{% else %}<p class="text-center muted text-[12px]">{{ entry.text }}</p>{% endif %}
+{% empty %}<div class="muted text-[14px] space-y-2 py-6 text-center"><p>{% translate "Beschreiben Sie, was Sie brauchen, zum Beispiel:" %}</p>
+<p class="italic">{% translate "„Lege eine Datenbank für meine Schallplatten an, mit Künstlern, Genres und wem ich welche Platte geliehen habe.“" %}</p>
+<p class="italic">{% translate "„Füge der Tabelle Bücher ein Feld für die ISBN hinzu und zeige es auf der Datensatzseite oben.“" %}</p></div>{% endfor %}

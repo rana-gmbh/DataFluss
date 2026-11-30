@@ -6539,3 +6539,484 @@ msgstr "附有粗體、斜體、標題、清單和連結的工具列；以 Markd
 
 msgid "Gekürzt: Der ganze Artikel steht in der Wikipedia."
 msgstr "已截短：完整條目請見維基百科。"
+
+msgid "KI ist für diese Datenbank ausgeschaltet."
+msgstr "此資料庫已關閉 AI。"
+
+msgid "Ihre Rolle darf KI nicht nutzen."
+msgstr "您的角色不得使用 AI。"
+
+msgid "Ihre Rolle darf keine Tabellen gestalten."
+msgstr "您的角色不得設計表格。"
+
+msgid ""
+"KI darf in dieser Datenbank keine Datensätze lesen oder ändern "
+"(Einstellungen → KI)."
+msgstr "AI 不得讀取或更改此資料庫中的記錄（設定 → AI）。"
+
+msgid "Dieser Zugang darf nur lesen."
+msgstr "此存取只能讀取。"
+
+#, python-format
+msgid "Sie dürfen in %(table)s nichts ändern."
+msgstr "您不得更改 %(table)s 中的任何內容。"
+
+msgid "Vorlage geprüft"
+msgstr "範本已檢查"
+
+msgid "Vorlage mit Problemen"
+msgstr "範本有問題"
+
+#, python-format
+msgid "Tabellen angelegt: %(names)s"
+msgstr "已建立表格：%(names)s"
+
+#, python-format
+msgid "Tabelle angelegt: %(name)s"
+msgstr "已建立表格：%(name)s"
+
+#, python-format
+msgid "Tabelle %(name)s geändert"
+msgstr "表格 %(name)s 已更改"
+
+#, python-format
+msgid "Feld %(field)s in %(table)s angelegt"
+msgstr "已在 %(table)s 中建立欄位 %(field)s"
+
+#, python-format
+msgid "Feld %(field)s in %(table)s geändert"
+msgstr "已更改 %(table)s 中的欄位 %(field)s"
+
+msgid "wiederhergestellt"
+msgstr "已還原"
+
+#, python-format
+msgid "Feld %(field)s in %(table)s %(what)s"
+msgstr "%(table)s 中的欄位 %(field)s %(what)s"
+
+#, python-format
+msgid "Reihenfolge der Felder in %(table)s geändert"
+msgstr "已更改 %(table)s 中欄位的順序"
+
+#, python-format
+msgid "Rechte der Tabelle %(table)s geändert"
+msgstr "已更改表格 %(table)s 的權限"
+
+#, python-format
+msgid "Datensatzseite von %(table)s geändert"
+msgstr "已更改 %(table)s 的記錄頁面"
+
+#, python-format
+msgid "Ansicht %(view)s für %(table)s gespeichert"
+msgstr "已為 %(table)s 儲存檢視 %(view)s"
+
+#, python-format
+msgid "%(n)s Datensätze in %(table)s angelegt"
+msgstr "已在 %(table)s 中建立 %(n)s 筆記錄"
+
+#, python-format
+msgid "%(n)s Datensätze in %(table)s geändert"
+msgstr "已更改 %(table)s 中的 %(n)s 筆記錄"
+
+#, python-format
+msgid "%(n)s Datensätze in %(table)s gelöscht"
+msgstr "已刪除 %(table)s 中的 %(n)s 筆記錄"
+
+msgid "Diese Änderung hat jemand anderes gemacht."
+msgstr "此變更由其他人做出。"
+
+#, python-format
+msgid "Rückgängig: %(summary)s"
+msgstr "已復原：%(summary)s"
+
+msgid "Unbekannter oder widerrufener Zugang."
+msgstr "未知或已撤銷的存取。"
+
+msgid "Die Anfrage ist zu groß."
+msgstr "請求過大。"
+
+msgid "Diese Einstellung gehört dem Server und wird dort geändert."
+msgstr "此設定屬於伺服器，需在伺服器上更改。"
+
+msgid "KI ist jetzt eingeschaltet."
+msgstr "AI 現已開啟。"
+
+msgid "KI ist jetzt ausgeschaltet."
+msgstr "AI 現已關閉。"
+
+msgid "Die Verbindung wurde entfernt."
+msgstr "連線已移除。"
+
+msgid "Bitte einen Anbieter wählen."
+msgstr "請選擇一個提供者。"
+
+msgid "Bitte den API-Schlüssel eingeben."
+msgstr "請輸入 API 金鑰。"
+
+msgid "Die Verbindung funktioniert."
+msgstr "連線正常。"
+
+msgid "Der Zugang wurde widerrufen."
+msgstr "存取已撤銷。"
+
+#, python-format
+msgid "Rückgängig gemacht: %(summary)s"
+msgstr "已復原：%(summary)s"
+
+#, python-format
+msgid ""
+"%(n)s Schritt wurde gespeichert. Unter Einstellungen → KI lässt er sich "
+"rückgängig machen."
+msgid_plural ""
+"%(n)s Schritte wurden gespeichert. Unter Einstellungen → KI lassen sie sich "
+"rückgängig machen."
+msgstr[0] "已儲存 %(n)s 個步驟。可在「設定 → AI」中復原。"
+
+#, python-format
+msgid ""
+"Die vorbereiteten Schritte passen nicht mehr zur Datenbank (%(problem)s). "
+"Bitte verwerfen."
+msgstr "準備好的步驟已不再適合資料庫（%(problem)s）。請捨棄它們。"
+
+msgid ""
+"Bitte zuerst unter Einstellungen → KI einen Anbieter und Schlüssel "
+"eintragen."
+msgstr "請先在「設定 → AI」中填寫提供者和金鑰。"
+
+msgid "KI ist ausgeschaltet oder Ihre Rolle darf sie nicht nutzen."
+msgstr "AI 已關閉，或您的角色不得使用它。"
+
+msgid "Neuer Anbieter: das Gespräch beginnt von vorn."
+msgstr "新的提供者：對話重新開始。"
+
+msgid ""
+"Der Assistent hat nach vielen Schritten angehalten. Schreiben Sie „weiter“, "
+"wenn er fortfahren soll."
+msgstr "助理在多個步驟後停止了。如需繼續，請輸入「繼續」。"
+
+#, python-format
+msgid "Nicht angewendet, nichts wurde gespeichert: %(problem)s"
+msgstr "未套用，未儲存任何內容：%(problem)s"
+
+#, python-format
+msgid "%(n)s vorbereiteter Schritt wurde angewendet."
+msgid_plural "%(n)s vorbereitete Schritte wurden angewendet."
+msgstr[0] "已套用 %(n)s 個準備好的步驟。"
+
+msgid "Die vorbereiteten Schritte wurden verworfen."
+msgstr "準備好的步驟已捨棄。"
+
+#, python-format
+msgid "Die Adresse muss mit http:// oder https:// beginnen, etwa %(example)s."
+msgstr "位址必須以 http:// 或 https:// 開頭，例如 %(example)s。"
+
+msgid "Für Anthropic und OpenAI nur verschlüsselt (https://)."
+msgstr "Anthropic 和 OpenAI 僅限加密連線（https://）。"
+
+#, python-format
+msgid ""
+"%(provider)s lehnt den Schlüssel ab. Bitte unter Einstellungen → KI prüfen."
+msgstr "%(provider)s 拒絕了該金鑰。請在「設定 → AI」中檢查。"
+
+#, python-format
+msgid "%(provider)s kennt dieses Modell oder diese Adresse nicht. %(detail)s"
+msgstr "%(provider)s 不認識此模型或位址。%(detail)s"
+
+#, python-format
+msgid ""
+"%(provider)s bittet um eine Pause oder das Guthaben ist aufgebraucht. "
+"%(detail)s"
+msgstr "%(provider)s 請求暫停，或額度已用完。%(detail)s"
+
+#, python-format
+msgid "%(provider)s antwortet mit einem Fehler (%(code)s). %(detail)s"
+msgstr "%(provider)s 回傳錯誤（%(code)s）。%(detail)s"
+
+#, python-format
+msgid ""
+"%(provider)s ist nicht erreichbar. Besteht eine Verbindung, läuft das lokale"
+" Modell?"
+msgstr "無法連線 %(provider)s。是否有網路連線，本機模型是否在執行？"
+
+msgid "Die Antwort ist zu groß."
+msgstr "回覆過大。"
+
+#, python-format
+msgid "%(provider)s hat keine lesbare Antwort geschickt."
+msgstr "%(provider)s 未傳送可讀的回覆。"
+
+msgid "Bitte unter Einstellungen → KI einen API-Schlüssel eingeben."
+msgstr "請在「設定 → AI」中輸入 API 金鑰。"
+
+msgid "Das Modell hat diese Anfrage abgelehnt."
+msgstr "模型拒絕了此請求。"
+
+msgid "Das lokale Modell"
+msgstr "本機模型"
+
+msgid "Diese Änderung wurde schon rückgängig gemacht."
+msgstr "此變更已被復原。"
+
+msgid ""
+"Eine spätere KI-Änderung baut darauf auf. Bitte zuerst diese rückgängig "
+"machen."
+msgstr "之後的一項 AI 變更基於此變更。請先復原那一項。"
+
+#, python-format
+msgid ""
+"Seitdem wurde etwas daran geändert: %(names)s. Bitte von Hand anpassen."
+msgstr "此後已有變更：%(names)s。請手動調整。"
+
+msgid "KI nutzen"
+msgstr "使用 AI"
+
+msgid ""
+"Tabellen mit dem KI-Assistenten oder über MCP gestalten, sobald KI "
+"eingeschaltet ist."
+msgstr "開啟 AI 後，可透過 AI 助理或 MCP 設計表格。"
+
+msgid "KI"
+msgstr "AI"
+
+msgid "KI-Assistent"
+msgstr "AI 助理"
+
+msgid ""
+"DataFluss funktioniert vollständig ohne KI. Wer möchte, kann sich beim "
+"Gestalten und Füllen der Tabellen helfen lassen: vom KI-Assistenten in "
+"DataFluss mit einem eigenen Schlüssel oder einem lokalen Modell, oder aus "
+"Claude, ChatGPT/Codex und anderen KI-Apps über MCP. Jede Änderung lässt sich"
+" rückgängig machen."
+msgstr ""
+"DataFluss 完全可以在沒有 AI 的情況下使用。如有需要，您可以在設計和填寫表格時獲得協助：使用 DataFluss 中的 AI "
+"助理（搭配您自己的金鑰或本機模型），或透過 MCP 從 Claude、ChatGPT/Codex 及其他 AI 應用程式使用。每項變更都可以復原。"
+
+msgid "KI für diese Datenbank"
+msgstr "此資料庫的 AI"
+
+msgid "KI einschalten"
+msgstr "開啟 AI"
+
+msgid ""
+"Personen mit dem Recht „KI nutzen“ (anfangs nur IT) dürfen dann den "
+"Assistenten und MCP verwenden. Dabei gehen Tabellen, Felder, Datensatzseiten"
+" und Ansichten an den gewählten Anbieter."
+msgstr "擁有「使用 AI」權限的人員（最初僅 IT）隨後可以使用助理和 MCP。表格、欄位、記錄頁面和檢視會傳送給所選提供者。"
+
+msgid "KI darf Datensätze lesen und ändern"
+msgstr "AI 可以讀取和更改記錄"
+
+msgid ""
+"Nur wenn eingeschaltet, gehen auch Inhalte der Datensätze an die KI – und "
+"nur aus Tabellen, die die Person selbst lesen darf. Verborgene Felder und "
+"Passwörter bleiben immer außen vor."
+msgstr "只有開啟此項時，記錄內容才會傳送給 AI——且僅限該人員本身可讀取的表格。隱藏欄位和密碼始終不會傳送。"
+
+msgid "Datensätze: erlaubt."
+msgstr "記錄：允許。"
+
+msgid "Datensätze: nicht erlaubt."
+msgstr "記錄：不允許。"
+
+msgid ""
+"Ob KI eingeschaltet ist, entscheidet, wer die Einstellungen der Organisation"
+" ändern darf."
+msgstr "是否開啟 AI，由有權更改組織設定的人員決定。"
+
+msgid "Ihr Anbieter für den Assistenten"
+msgstr "您的助理提供者"
+
+msgid ""
+"Der Assistent in DataFluss nutzt Ihren eigenen API-Schlüssel (abgerechnet "
+"bei Anthropic oder OpenAI) oder ein lokales Modell wie Ollama oder LM "
+"Studio, bei dem nichts den Computer verlässt."
+msgstr ""
+"DataFluss 中的助理使用您自己的 API 金鑰（由 Anthropic 或 OpenAI 計費），或使用 Ollama、LM Studio "
+"等本機模型，資料不會離開電腦。"
+
+msgid "Anbieter"
+msgstr "提供者"
+
+msgid "Lokales Modell (OpenAI-kompatibel)"
+msgstr "本機模型（相容 OpenAI）"
+
+msgid "Modell"
+msgstr "模型"
+
+msgid "Neuer API-Schlüssel"
+msgstr "新的 API 金鑰"
+
+msgid "meist nicht nötig"
+msgstr "通常不需要"
+
+msgid "Speichern und testen"
+msgstr "儲存並測試"
+
+msgid "Die Verbindung samt Schlüssel entfernen?"
+msgstr "移除此連線及其金鑰？"
+
+msgid ""
+"Der Schlüssel gehört nur Ihnen, wird verschlüsselt auf diesem Server oder "
+"Computer gespeichert, nie angezeigt, nicht abgeglichen und nicht in "
+"Sicherungen oder Vorlagen übernommen."
+msgstr "金鑰僅屬於您，加密儲存在此伺服器或電腦上，從不顯示，不會同步，也不會包含在備份或範本中。"
+
+msgid "Zum Assistenten"
+msgstr "前往助理"
+
+msgid "MCP: aus Claude, Codex und anderen KI-Apps"
+msgstr "MCP：來自 Claude、Codex 和其他 AI 應用程式"
+
+msgid ""
+"Mit einem Claude-Abonnement (Pro, Max, Team) oder einem ChatGPT-Abonnement "
+"arbeiten Sie in der App des Anbieters – Claude Desktop, Claude Code oder "
+"Codex – und verbinden sie über MCP mit DataFluss. DataFluss fragt dafür nie "
+"nach Ihren Zugangsdaten bei Anthropic oder OpenAI, sondern gibt der App "
+"einen eigenen Zugang, den Sie jederzeit widerrufen können."
+msgstr ""
+"如果您有 Claude 訂閱（Pro、Max、Team）或 ChatGPT 訂閱，請在提供者的應用程式中工作——Claude "
+"Desktop、Claude Code 或 Codex——並透過 MCP 將其連線到 DataFluss。DataFluss 從不詢問您在 "
+"Anthropic 或 OpenAI 的登入資訊，而是為該應用程式提供一個可隨時撤銷的專用存取。"
+
+msgid "Neuer Zugang – jetzt kopieren, er wird nur einmal angezeigt:"
+msgstr "新的存取——請立即複製，它只顯示一次："
+
+msgid "Einstellungen → Entwickler → Konfiguration bearbeiten"
+msgstr "設定 → 開發者 → 編輯設定"
+
+msgid "Für Codex den Zugang als Umgebungsvariable DATAFLUSS_TOKEN setzen."
+msgstr "對於 Codex，請將存取設定為環境變數 DATAFLUSS_TOKEN。"
+
+msgid ""
+"Eine Datenbank auf diesem Computer ist von außen nicht erreichbar. Für "
+"Claude Desktop startet die App die Datenbank selbst:"
+msgstr "此電腦上的資料庫無法從外部存取。對於 Claude Desktop，應用程式會自行啟動資料庫："
+
+msgid "Name des neuen Zugangs"
+msgstr "新存取的名稱"
+
+msgid "z. B. Claude Desktop am Laptop"
+msgstr "例如：筆記型電腦上的 Claude Desktop"
+
+msgid "darf ändern"
+msgstr "可以更改"
+
+msgid "Zugang anlegen"
+msgstr "建立存取"
+
+msgid "nur lesen"
+msgstr "唯讀"
+
+msgid "Zuletzt benutzt"
+msgstr "上次使用"
+
+msgid "noch nie"
+msgstr "從未"
+
+msgid ""
+"Diesen Zugang widerrufen? Die App kommt danach nicht mehr in die Datenbank."
+msgstr "撤銷此存取？之後該應用程式將無法再存取資料庫。"
+
+msgid "Widerrufen"
+msgstr "撤銷"
+
+msgid "Was geht wohin?"
+msgstr "資料去向"
+
+msgid ""
+"Ausgeschaltet geht nichts an eine KI, und kein Menüpunkt erinnert daran."
+msgstr "關閉時，不會向任何 AI 傳送資料，也不會出現相關選單項目。"
+
+msgid ""
+"Eingeschaltet sieht die KI den Aufbau der Datenbank. Datensätze nur mit dem "
+"zweiten Schalter."
+msgstr "開啟時，AI 可以看到資料庫的結構。記錄僅在開啟第二個開關時可見。"
+
+msgid ""
+"Was die KI verändern darf, folgt den Rechten der Person: Tabellen gestalten "
+"braucht „Tabellen gestalten“, Datensätze das Bearbeiten-Recht der Tabelle."
+msgstr "AI 可以更改的內容取決於該人員的權限：設計表格需要「設計表格」權限，記錄需要該表格的編輯權限。"
+
+msgid ""
+"Der Assistent bereitet Änderungen nur vor; gespeichert wird erst, wenn Sie "
+"„Anwenden“ drücken."
+msgstr "助理只準備變更；只有在您點擊「套用」後才會儲存。"
+
+msgid "Ihre KI-Änderungen"
+msgstr "您的 AI 變更"
+
+msgid "Assistent"
+msgstr "助理"
+
+msgid "rückgängig"
+msgstr "已復原"
+
+msgid "Diese Änderung rückgängig machen?"
+msgstr "復原此變更？"
+
+msgid "Noch keine."
+msgstr "暫無。"
+
+msgid "mit Datensätzen"
+msgstr "含記錄"
+
+msgid "nur Aufbau"
+msgstr "僅結構"
+
+msgid ""
+"Das Gespräch löschen und neu beginnen? Vorbereitete Schritte gehen verloren."
+msgstr "刪除對話並重新開始？準備好的步驟將遺失。"
+
+msgid "Neues Gespräch"
+msgstr "新對話"
+
+msgid ""
+"Für den Assistenten braucht es einen Anbieter: einen eigenen API-Schlüssel "
+"von Anthropic oder OpenAI, oder ein lokales Modell."
+msgstr "助理需要一個提供者：您自己的 Anthropic 或 OpenAI API 金鑰，或本機模型。"
+
+msgid "Anbieter einrichten"
+msgstr "設定提供者"
+
+msgid ""
+"Mit einem Claude- oder ChatGPT-Abonnement nutzen Sie stattdessen MCP aus der"
+" App des Anbieters (ebenfalls unter Einstellungen → KI)."
+msgstr "如果您有 Claude 或 ChatGPT 訂閱，請改為從提供者的應用程式使用 MCP（同樣在「設定 → AI」中）。"
+
+msgid "Nachricht an den Assistenten"
+msgstr "傳給助理的訊息"
+
+msgid "Was soll der Assistent tun? (Strg+Enter sendet)"
+msgstr "助理應該做什麼？（Ctrl+Enter 傳送）"
+
+msgid "Der Assistent arbeitet …"
+msgstr "助理正在工作……"
+
+msgid "Beschreiben Sie, was Sie brauchen, zum Beispiel:"
+msgstr "請描述您的需求，例如："
+
+msgid ""
+"„Lege eine Datenbank für meine Schallplatten an, mit Künstlern, Genres und "
+"wem ich welche Platte geliehen habe.“"
+msgstr "「為我的黑膠唱片建立一個資料庫，包括藝術家、類型，以及我把哪張唱片借給了誰。」"
+
+msgid ""
+"„Füge der Tabelle Bücher ein Feld für die ISBN hinzu und zeige es auf der "
+"Datensatzseite oben.“"
+msgstr "「在「圖書」表中新增一個 ISBN 欄位，並顯示在記錄頁面頂部。」"
+
+msgid ""
+"Noch ist nichts gespeichert. Bitte prüfen; jeder Schritt lässt sich später "
+"unter Einstellungen → KI rückgängig machen."
+msgstr "目前尚未儲存任何內容。請檢查；每個步驟之後都可以在「設定 → AI」中復原。"
+
+msgid "Ein"
+msgstr "開"
+
+msgid "Optional: Assistent und MCP für Claude, Codex und lokale Modelle"
+msgstr "可選：用於 Claude、Codex 和本機模型的助理與 MCP"
+
+#, python-format
+msgid "%(n)s vorbereiteter Schritt"
+msgid_plural "%(n)s vorbereitete Schritte"
+msgstr[0] "%(n)s 個準備好的步驟"

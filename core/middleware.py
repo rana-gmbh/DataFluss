@@ -29,7 +29,9 @@ PUBLIC_NAMES = {"login", "set_language", "js_catalog", "oidc_authentication_init
                 # connected computer, with a device token (publish/api.py).
                 "site_file", "site_file_path", "sync_publish_list", "sync_publish_run",
                 # Sites other computers publish here, with a site token (publish/hosting.py).
-                "hosting_site", "hosting_files"}
+                "hosting_site", "hosting_files",
+                # The MCP server checks a token of its own (ai/views.py mcp_endpoint).
+                "ai_mcp"}
 
 
 def _refuse(request, target):

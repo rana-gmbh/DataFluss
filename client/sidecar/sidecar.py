@@ -25,6 +25,8 @@ Environment, set by the shell:
     SYNC_TOKEN      the device token, from the Keychain (databases connected to a server only)
     MEDIA_KEY       base64, from the Keychain, for photos and attachments
     SCHULE_CLIENT_DB_NAME   the database's name, shown in the sidebar's switcher
+    SIDECAR_MODE    "mcp": the MCP protocol on stdin/stdout instead of frames (DataFluss --mcp, docs/AI-PLAN.md)
+    DATAFLUSS_MCP_TOKEN     with SIDECAR_MODE=mcp: the MCP token from Einstellungen → KI
 """
 import json
 import os
@@ -445,6 +447,24 @@ def _catalog_index():
     sys.stdout.flush()
 
 
+def _serve_mcp(out, stdin):
+    """`DataFluss --mcp <database>` (client/shell/src-tauri/src/mcp_bridge.rs): the MCP protocol on stdin and stdout
+    instead of frames, for Claude Desktop and other MCP clients (ai/mcp.py). DATAFLUSS_MCP_TOKEN names the person."""
+    import io
+
+    from django.core.management.base import CommandError
+
+    from ai import mcp
+    from ai.management.commands.mcp import context_for
+
+    try:
+        ctx = context_for(os.environ.get("DATAFLUSS_MCP_TOKEN", ""))
+    except CommandError as exc:
+        print(f"DataFluss: {exc}", file=sys.stderr)
+        sys.exit(2)
+    mcp.serve_stdio(ctx, io.TextIOWrapper(stdin, encoding="utf-8"), io.TextIOWrapper(out, encoding="utf-8", write_through=True))
+
+
 def main():
     if sys.argv[1:2] == ["--catalog-index"]:
         _catalog_index()
@@ -483,6 +503,9 @@ def main():
         sys.exit(3)
     call_command("migrate", interactive=False, verbosity=0)
     migrate_ms = (time.perf_counter() - STARTED) * 1000 - setup_ms
+    if os.environ.get("SIDECAR_MODE") == "mcp":
+        _serve_mcp(frames_out, stdin)
+        return
     task = os.environ.get("SIDECAR_TASK", "serve")
     if task in TASKS and not _run_task(task, stdin, writer, db_dir):
         sys.exit(1)

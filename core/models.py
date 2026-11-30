@@ -276,6 +276,9 @@ class SchoolSettings(models.Model):
     # Whether the server (or a computer with its own database) asks datafluss.de once a day for newer versions of
     # the catalog templates applied here (tables/catalog.py check_updates).
     catalog_updates = models.BooleanField(default=True, db_default=True)
+    # AI (docs/AI-PLAN.md): off until an admin switches it on; records reach an AI only with the second switch.
+    ai_enabled = models.BooleanField(default=False, db_default=False)
+    ai_rows = models.BooleanField(default=False, db_default=False)
 
     class Meta:
         verbose_name = "Schuleinstellungen"

@@ -24,6 +24,9 @@
 {% if request.user|can:'publish.manage' %}
   <a class="surface p-4 hover:border-[var(--line-strong)]" href="{% url 'publication_list' %}">{% icon 'external' 'text-[20px] text-[var(--accent)]' %}<h2 class="font-semibold mt-2">{% translate "Veröffentlichen" %}</h2><p class="muted text-[13px]">{% translate "Tabellen als Website, die jeder lesen kann" %}</p></a>
 {% endif %}
+{% if request.user|can:'admin.school' or request.user|can:'ai.use' %}
+  <a class="surface p-4 hover:border-[var(--line-strong)]" href="{% url 'ai_settings' %}">{% icon 'sparkles' 'text-[20px] text-[var(--accent)]' %}<h2 class="font-semibold mt-2 flex items-center gap-2">{% translate "KI" %}{% if school.ai_enabled %}<span class="badge badge-ok">{% translate "Ein" %}</span>{% endif %}</h2><p class="muted text-[13px]">{% translate "Optional: Assistent und MCP für Claude, Codex und lokale Modelle" %}</p></a>
+{% endif %}
 {% if request.user|can:'admin.backup' %}
   <a class="surface p-4 hover:border-[var(--line-strong)]" href="{% url 'backups' %}">{% icon 'archive' 'text-[20px] text-[var(--accent)]' %}<h2 class="font-semibold mt-2">{% translate "Sicherung" %}</h2><p class="muted text-[13px]">{% translate "Alle Daten sichern und einspielen" %}</p></a>
 {% endif %}

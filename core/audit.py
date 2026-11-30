@@ -8,7 +8,7 @@ from .models import AuditEvent
 
 LABELS = {
     "2fa_enrolled": _("Zwei-Faktor eingerichtet"), "2fa_policy": _("Zwei-Faktor-Regel"), "2fa_reset": _("Zwei-Faktor zurückgesetzt"),
-    "attachment": _("Datei gelöscht"), "backup": _("Sicherung"), "bulk": _("Sammelaktion"), "card": _("Karte"), "card_lookup": _("Kartensuche"),
+    "ai": _("KI"), "attachment": _("Datei gelöscht"), "backup": _("Sicherung"), "bulk": _("Sammelaktion"), "card": _("Karte"), "card_lookup": _("Kartensuche"),
     "credential": _("Zugang"), "daz": _("DaZ"), "daz_pdf": _("DaZ-PDF"), "device": _("Gerät"), "download": _("Datei geöffnet"), "export": _("Export"),
     "export_secrets": _("Export mit Passwörtern"), "field": _("Feld"), "import": _("Import"), "kiga": _("Kindergarten"), "kiga_pdf": _("Kindergarten-PDF"),
     "login": _("Anmeldung"), "login_failed": _("Anmeldung fehlgeschlagen"), "logout": _("Abmeldung"), "mask": _("Maske"),

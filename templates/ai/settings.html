@@ -1,0 +1,108 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "KI" %}{% endblock %}
+{% block content %}
+<div class="flex items-center gap-2 mb-1"><a class="btn btn-ghost btn-icon" href="{% url 'settings_home' %}" aria-label="{% translate 'Zurück zu den Einstellungen' %}"><svg class="icon rotate-180"><use href="/static/img/icons.svg#chevron"></use></svg></a>
+  <h1 class="page-title inline-flex items-center gap-2">{% icon 'sparkles' 'text-[20px] text-[var(--accent)]' %}{% translate "KI" %}</h1></div>
+<p class="muted text-[13px] mb-4 max-w-3xl">{% translate "DataFluss funktioniert vollständig ohne KI. Wer möchte, kann sich beim Gestalten und Füllen der Tabellen helfen lassen: vom KI-Assistenten in DataFluss mit einem eigenen Schlüssel oder einem lokalen Modell, oder aus Claude, ChatGPT/Codex und anderen KI-Apps über MCP. Jede Änderung lässt sich rückgängig machen." %}</p>
+<div class="grid lg:grid-cols-3 gap-4 items-start">
+<div class="lg:col-span-2 space-y-4">
+
+  <section class="surface p-5 space-y-3" aria-labelledby="ai-switch">
+    <h2 id="ai-switch" class="font-semibold flex items-center gap-2">{% translate "KI für diese Datenbank" %}
+      {% if school.ai_enabled %}<span class="badge badge-ok">{% translate "Eingeschaltet" %}</span>{% else %}<span class="badge">{% translate "Ausgeschaltet" %}</span>{% endif %}</h2>
+    {% if may_switch and not server_owned %}
+    <form method="post" action="{% url 'ai_switch' %}" class="space-y-3" x-data="{ on: {{ school.ai_enabled|yesno:'true,false' }} }">{% csrf_token %}
+      <label class="flex items-start gap-2 text-[13.5px]"><input type="checkbox" class="mt-1" name="ai_enabled" value="1" x-model="on" {% if school.ai_enabled %}checked{% endif %}>
+        <span><strong>{% translate "KI einschalten" %}</strong><br><span class="muted">{% translate "Personen mit dem Recht „KI nutzen“ (anfangs nur IT) dürfen dann den Assistenten und MCP verwenden. Dabei gehen Tabellen, Felder, Datensatzseiten und Ansichten an den gewählten Anbieter." %}</span></span></label>
+      <label class="flex items-start gap-2 text-[13.5px]" :class="on ? '' : 'opacity-50'"><input type="checkbox" class="mt-1" name="ai_rows" value="1" :disabled="!on" {% if school.ai_rows %}checked{% endif %}>
+        <span><strong>{% translate "KI darf Datensätze lesen und ändern" %}</strong><br><span class="muted">{% translate "Nur wenn eingeschaltet, gehen auch Inhalte der Datensätze an die KI – und nur aus Tabellen, die die Person selbst lesen darf. Verborgene Felder und Passwörter bleiben immer außen vor." %}</span></span></label>
+      <button class="btn btn-primary">{% icon 'save' %}{% translate "Speichern" %}</button>
+    </form>
+    {% elif server_owned %}
+    <p class="text-[13px]">{% translate "Diese Einstellung gehört dem Server und wird dort geändert." %}
+      {% if school.ai_rows %}{% translate "Datensätze: erlaubt." %}{% else %}{% translate "Datensätze: nicht erlaubt." %}{% endif %}</p>
+    {% else %}
+    <p class="text-[13px]">{% translate "Ob KI eingeschaltet ist, entscheidet, wer die Einstellungen der Organisation ändern darf." %}</p>
+    {% endif %}
+  </section>
+
+  {% if school.ai_enabled and may_use %}
+  <section class="surface p-5 space-y-3" aria-labelledby="ai-connection">
+    <h2 id="ai-connection" class="font-semibold">{% translate "Ihr Anbieter für den Assistenten" %}</h2>
+    <p class="muted text-[13px]">{% translate "Der Assistent in DataFluss nutzt Ihren eigenen API-Schlüssel (abgerechnet bei Anthropic oder OpenAI) oder ein lokales Modell wie Ollama oder LM Studio, bei dem nichts den Computer verlässt." %}</p>
+    <form method="post" action="{% url 'ai_connection' %}" class="grid sm:grid-cols-2 gap-3" x-data="{ provider: '{{ connection.provider|default:'anthropic' }}' }">{% csrf_token %}
+      <div><label class="label" for="ai-provider">{% translate "Anbieter" %}</label>
+        <select id="ai-provider" class="input" name="provider" x-model="provider">{% for value, label in providers %}<option value="{{ value }}" {% if connection.provider == value %}selected{% endif %}>{% if value == 'local' %}{% translate "Lokales Modell (OpenAI-kompatibel)" %}{% else %}{{ label }}{% endif %}</option>{% endfor %}</select></div>
+      <div><label class="label" for="ai-model">{% translate "Modell" %}</label>
+        <input id="ai-model" class="input mono" name="model" value="{{ connection.model }}" :placeholder="{anthropic: '{{ defaults.anthropic }}', openai: '{{ defaults.openai }}', local: '{{ defaults.local }}'}[provider]"></div>
+      <div x-show="provider === 'local'" x-cloak class="sm:col-span-2"><label class="label" for="ai-url">{% translate "Adresse" %}</label>
+        <input id="ai-url" class="input mono" name="base_url" value="{{ connection.base_url }}" placeholder="http://localhost:11434/v1"></div>
+      <div class="sm:col-span-2"><label class="label" for="ai-key">{% if connection.key %}{% translate "Neuer API-Schlüssel" %}{% else %}{% translate "API-Schlüssel" %}{% endif %} <span x-show="provider === 'local'" class="muted">({% translate "meist nicht nötig" %})</span></label>
+        <input id="ai-key" class="input mono" name="key" type="password" autocomplete="off" spellcheck="false" placeholder="{% if connection.key %}{% translate 'Leer lassen, um den gespeicherten zu behalten' %} (…{{ connection.key_hint }}){% endif %}"></div>
+      <div class="sm:col-span-2 flex flex-wrap gap-2">
+        <button class="btn" name="action" value="test">{% icon 'check' %}{% translate "Speichern und testen" %}</button>
+        <button class="btn btn-primary" name="action" value="save">{% icon 'save' %}{% translate "Speichern" %}</button>
+        {% if connection %}<button class="btn btn-danger" name="action" value="remove" data-confirm="{% translate 'Die Verbindung samt Schlüssel entfernen?' %}">{% icon 'trash' %}{% translate "Entfernen" %}</button>{% endif %}
+      </div>
+    </form>
+    <p class="muted text-[12px]">{% translate "Der Schlüssel gehört nur Ihnen, wird verschlüsselt auf diesem Server oder Computer gespeichert, nie angezeigt, nicht abgeglichen und nicht in Sicherungen oder Vorlagen übernommen." %}</p>
+    {% if connection %}<a class="btn btn-sm" href="{% url 'ai_assistant' %}">{% icon 'sparkles' %}{% translate "Zum Assistenten" %}</a>{% endif %}
+  </section>
+
+  <section class="surface p-5 space-y-3" aria-labelledby="ai-mcp">
+    <h2 id="ai-mcp" class="font-semibold">{% translate "MCP: aus Claude, Codex und anderen KI-Apps" %}</h2>
+    <p class="muted text-[13px]">{% translate "Mit einem Claude-Abonnement (Pro, Max, Team) oder einem ChatGPT-Abonnement arbeiten Sie in der App des Anbieters – Claude Desktop, Claude Code oder Codex – und verbinden sie über MCP mit DataFluss. DataFluss fragt dafür nie nach Ihren Zugangsdaten bei Anthropic oder OpenAI, sondern gibt der App einen eigenen Zugang, den Sie jederzeit widerrufen können." %}</p>
+    {% if new_token %}
+    <div class="rounded-lg border border-[var(--accent)] p-4 space-y-3" role="status">
+      <p class="font-medium">{% translate "Neuer Zugang – jetzt kopieren, er wird nur einmal angezeigt:" %}</p>
+      <input class="input mono" readonly value="{{ new_token }}" @click="$el.select()" x-data aria-label="{% translate 'Zugang' %}">
+      {% if not on_computer %}
+      <p class="text-[13px] font-medium">Claude Code</p>
+      <pre class="mono text-[12px] whitespace-pre-wrap break-all bg-[var(--surface-2)] p-2 rounded">claude mcp add --transport http datafluss {{ mcp_url }} --header "Authorization: Bearer {{ new_token }}"</pre>
+      <p class="text-[13px] font-medium">Claude Desktop <span class="muted font-normal">({% translate "Einstellungen → Entwickler → Konfiguration bearbeiten" %})</span></p>
+      <pre class="mono text-[12px] whitespace-pre-wrap break-all bg-[var(--surface-2)] p-2 rounded">{"mcpServers": {"datafluss": {"command": "npx", "args": ["-y", "mcp-remote", "{{ mcp_url }}", "--header", "Authorization: Bearer ${DATAFLUSS_TOKEN}"], "env": {"DATAFLUSS_TOKEN": "{{ new_token }}"}}}}</pre>
+      <p class="text-[13px] font-medium">Codex <span class="muted font-normal">(~/.codex/config.toml)</span></p>
+      <pre class="mono text-[12px] whitespace-pre-wrap break-all bg-[var(--surface-2)] p-2 rounded">[mcp_servers.datafluss]
+url = "{{ mcp_url }}"
+bearer_token_env_var = "DATAFLUSS_TOKEN"</pre>
+      <p class="muted text-[12px]">{% translate "Für Codex den Zugang als Umgebungsvariable DATAFLUSS_TOKEN setzen." %}</p>
+      {% else %}
+      <p class="text-[13px]">{% translate "Eine Datenbank auf diesem Computer ist von außen nicht erreichbar. Für Claude Desktop startet die App die Datenbank selbst:" %}</p>
+      <pre class="mono text-[12px] whitespace-pre-wrap break-all bg-[var(--surface-2)] p-2 rounded">{"mcpServers": {"datafluss": {"command": "/Applications/DataFluss.app/Contents/MacOS/DataFluss", "args": ["--mcp", "{{ client.db_name }}"], "env": {"DATAFLUSS_MCP_TOKEN": "{{ new_token }}"}}}}</pre>
+      {% endif %}
+    </div>
+    {% endif %}
+    <form method="post" action="{% url 'ai_token_new' %}" class="flex flex-wrap items-end gap-2">{% csrf_token %}
+      <div class="grow"><label class="label" for="token-name">{% translate "Name des neuen Zugangs" %}</label>
+        <input id="token-name" class="input" name="name" placeholder="{% translate 'z. B. Claude Desktop am Laptop' %}" required maxlength="80"></div>
+      <label class="flex items-center gap-2 text-[13px] pb-2"><input type="checkbox" name="may_change" value="1" checked>{% translate "darf ändern" %}</label>
+      <button class="btn btn-primary">{% icon 'plus' %}{% translate "Zugang anlegen" %}</button>
+    </form>
+    {% if tokens %}<ul class="divide-y divide-[var(--line)] text-[13px]">{% for token in tokens %}
+      <li class="py-2 flex items-center gap-3"><span class="grow"><strong>{{ token.name }}</strong> <span class="mono muted">{{ token.hint }}…</span>
+        {% if not token.may_change %}<span class="badge">{% translate "nur lesen" %}</span>{% endif %}<br>
+        <span class="muted">{% translate "Zuletzt benutzt" %}: {% if token.last_used %}{{ token.last_used|date:"SHORT_DATETIME_FORMAT" }}{% else %}{% translate "noch nie" %}{% endif %}</span></span>
+        <form method="post" action="{% url 'ai_token_revoke' token.pk %}">{% csrf_token %}<button class="btn btn-sm btn-danger" data-confirm="{% translate 'Diesen Zugang widerrufen? Die App kommt danach nicht mehr in die Datenbank.' %}">{% translate "Widerrufen" %}</button></form></li>
+    {% endfor %}</ul>{% endif %}
+  </section>
+  {% endif %}
+</div>
+
+<div class="space-y-4">
+  <div class="surface p-4 space-y-2 text-[13px]"><h2 class="font-semibold">{% translate "Was geht wohin?" %}</h2>
+    <p>{% translate "Ausgeschaltet geht nichts an eine KI, und kein Menüpunkt erinnert daran." %}</p>
+    <p>{% translate "Eingeschaltet sieht die KI den Aufbau der Datenbank. Datensätze nur mit dem zweiten Schalter." %}</p>
+    <p>{% translate "Was die KI verändern darf, folgt den Rechten der Person: Tabellen gestalten braucht „Tabellen gestalten“, Datensätze das Bearbeiten-Recht der Tabelle." %}</p>
+    <p>{% translate "Der Assistent bereitet Änderungen nur vor; gespeichert wird erst, wenn Sie „Anwenden“ drücken." %}</p>
+  </div>
+  {% if may_use %}
+  <div class="surface p-4 space-y-2"><h2 class="font-semibold">{% translate "Ihre KI-Änderungen" %}</h2>
+    {% for change in changes %}<div class="flex items-start gap-2 text-[13px] py-1">
+      <span class="grow">{{ change.summary }}<br><span class="muted">{{ change.created_at|date:"SHORT_DATETIME_FORMAT" }} · {% if change.source == 'mcp' %}MCP{% else %}{% translate "Assistent" %}{% endif %}</span></span>
+      {% if change.undone_at %}<span class="badge">{% translate "rückgängig" %}</span>{% else %}
+      <form method="post" action="{% url 'ai_change_undo' change.pk %}">{% csrf_token %}<button class="btn btn-sm" data-confirm="{% translate 'Diese Änderung rückgängig machen?' %}">{% icon 'undo' %}<span class="sr-only">{% translate "Rückgängig" %}</span></button></form>{% endif %}
+    </div>{% empty %}<p class="muted text-[13px]">{% translate "Noch keine." %}</p>{% endfor %}
+  </div>
+  {% endif %}
+</div></div>
+{% endblock %}

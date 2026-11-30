@@ -6790,3 +6790,528 @@ msgstr ""
 
 msgid "Gekürzt: Der ganze Artikel steht in der Wikipedia."
 msgstr "Shortened: the whole article is on Wikipedia."
+
+msgid "KI ist für diese Datenbank ausgeschaltet."
+msgstr "AI is switched off for this database."
+
+msgid "Ihre Rolle darf KI nicht nutzen."
+msgstr "Your role may not use AI."
+
+msgid "Ihre Rolle darf keine Tabellen gestalten."
+msgstr "Your role may not design tables."
+
+msgid ""
+"KI darf in dieser Datenbank keine Datensätze lesen oder ändern "
+"(Einstellungen → KI)."
+msgstr "AI may not read or change records in this database (Settings → AI)."
+
+msgid "Dieser Zugang darf nur lesen."
+msgstr "This access may only read."
+
+#, python-format
+msgid "Sie dürfen in %(table)s nichts ändern."
+msgstr "You may not change anything in %(table)s."
+
+msgid "Vorlage geprüft"
+msgstr "Template checked"
+
+msgid "Vorlage mit Problemen"
+msgstr "Template with problems"
+
+#, python-format
+msgid "Tabellen angelegt: %(names)s"
+msgstr "Tables created: %(names)s"
+
+#, python-format
+msgid "Tabelle angelegt: %(name)s"
+msgstr "Table created: %(name)s"
+
+#, python-format
+msgid "Tabelle %(name)s geändert"
+msgstr "Table %(name)s changed"
+
+#, python-format
+msgid "Feld %(field)s in %(table)s angelegt"
+msgstr "Field %(field)s created in %(table)s"
+
+#, python-format
+msgid "Feld %(field)s in %(table)s geändert"
+msgstr "Field %(field)s changed in %(table)s"
+
+msgid "wiederhergestellt"
+msgstr "restored"
+
+#, python-format
+msgid "Feld %(field)s in %(table)s %(what)s"
+msgstr "Field %(field)s in %(table)s %(what)s"
+
+#, python-format
+msgid "Reihenfolge der Felder in %(table)s geändert"
+msgstr "Order of the fields in %(table)s changed"
+
+#, python-format
+msgid "Rechte der Tabelle %(table)s geändert"
+msgstr "Rights of the table %(table)s changed"
+
+#, python-format
+msgid "Datensatzseite von %(table)s geändert"
+msgstr "Record page of %(table)s changed"
+
+#, python-format
+msgid "Ansicht %(view)s für %(table)s gespeichert"
+msgstr "View %(view)s saved for %(table)s"
+
+#, python-format
+msgid "%(n)s Datensätze in %(table)s angelegt"
+msgstr "%(n)s records created in %(table)s"
+
+#, python-format
+msgid "%(n)s Datensätze in %(table)s geändert"
+msgstr "%(n)s records changed in %(table)s"
+
+#, python-format
+msgid "%(n)s Datensätze in %(table)s gelöscht"
+msgstr "%(n)s records deleted in %(table)s"
+
+msgid "Diese Änderung hat jemand anderes gemacht."
+msgstr "Someone else made this change."
+
+#, python-format
+msgid "Rückgängig: %(summary)s"
+msgstr "Undone: %(summary)s"
+
+msgid "Unbekannter oder widerrufener Zugang."
+msgstr "Unknown or revoked access."
+
+msgid "Die Anfrage ist zu groß."
+msgstr "The request is too large."
+
+msgid "Diese Einstellung gehört dem Server und wird dort geändert."
+msgstr "This setting belongs to the server and is changed there."
+
+msgid "KI ist jetzt eingeschaltet."
+msgstr "AI is now switched on."
+
+msgid "KI ist jetzt ausgeschaltet."
+msgstr "AI is now switched off."
+
+msgid "Die Verbindung wurde entfernt."
+msgstr "The connection was removed."
+
+msgid "Bitte einen Anbieter wählen."
+msgstr "Please choose a provider."
+
+msgid "Bitte den API-Schlüssel eingeben."
+msgstr "Please enter the API key."
+
+msgid "Die Verbindung funktioniert."
+msgstr "The connection works."
+
+msgid "Der Zugang wurde widerrufen."
+msgstr "The access was revoked."
+
+#, python-format
+msgid "Rückgängig gemacht: %(summary)s"
+msgstr "Undone: %(summary)s"
+
+#, python-format
+msgid ""
+"%(n)s Schritt wurde gespeichert. Unter Einstellungen → KI lässt er sich "
+"rückgängig machen."
+msgid_plural ""
+"%(n)s Schritte wurden gespeichert. Unter Einstellungen → KI lassen sie sich "
+"rückgängig machen."
+msgstr[0] "%(n)s step was saved. It can be undone under Settings → AI."
+msgstr[1] "%(n)s steps were saved. They can be undone under Settings → AI."
+
+#, python-format
+msgid ""
+"Die vorbereiteten Schritte passen nicht mehr zur Datenbank (%(problem)s). "
+"Bitte verwerfen."
+msgstr ""
+"The prepared steps no longer fit the database (%(problem)s). Please discard "
+"them."
+
+msgid ""
+"Bitte zuerst unter Einstellungen → KI einen Anbieter und Schlüssel "
+"eintragen."
+msgstr "Please first enter a provider and key under Settings → AI."
+
+msgid "KI ist ausgeschaltet oder Ihre Rolle darf sie nicht nutzen."
+msgstr "AI is switched off or your role may not use it."
+
+msgid "Neuer Anbieter: das Gespräch beginnt von vorn."
+msgstr "New provider: the conversation starts over."
+
+msgid ""
+"Der Assistent hat nach vielen Schritten angehalten. Schreiben Sie „weiter“, "
+"wenn er fortfahren soll."
+msgstr ""
+"The assistant stopped after many steps. Write “continue” if it should go on."
+
+#, python-format
+msgid "Nicht angewendet, nichts wurde gespeichert: %(problem)s"
+msgstr "Not applied, nothing was saved: %(problem)s"
+
+#, python-format
+msgid "%(n)s vorbereiteter Schritt wurde angewendet."
+msgid_plural "%(n)s vorbereitete Schritte wurden angewendet."
+msgstr[0] "%(n)s prepared step was applied."
+msgstr[1] "%(n)s prepared steps were applied."
+
+msgid "Die vorbereiteten Schritte wurden verworfen."
+msgstr "The prepared steps were discarded."
+
+#, python-format
+msgid "Die Adresse muss mit http:// oder https:// beginnen, etwa %(example)s."
+msgstr "The address must start with http:// or https://, such as %(example)s."
+
+msgid "Für Anthropic und OpenAI nur verschlüsselt (https://)."
+msgstr "For Anthropic and OpenAI only encrypted (https://)."
+
+#, python-format
+msgid ""
+"%(provider)s lehnt den Schlüssel ab. Bitte unter Einstellungen → KI prüfen."
+msgstr "%(provider)s rejects the key. Please check it under Settings → AI."
+
+#, python-format
+msgid "%(provider)s kennt dieses Modell oder diese Adresse nicht. %(detail)s"
+msgstr "%(provider)s does not know this model or address. %(detail)s"
+
+#, python-format
+msgid ""
+"%(provider)s bittet um eine Pause oder das Guthaben ist aufgebraucht. "
+"%(detail)s"
+msgstr "%(provider)s asks for a pause, or the credit is used up. %(detail)s"
+
+#, python-format
+msgid "%(provider)s antwortet mit einem Fehler (%(code)s). %(detail)s"
+msgstr "%(provider)s answers with an error (%(code)s). %(detail)s"
+
+#, python-format
+msgid ""
+"%(provider)s ist nicht erreichbar. Besteht eine Verbindung, läuft das lokale"
+" Modell?"
+msgstr ""
+"%(provider)s cannot be reached. Is there a connection, is the local model "
+"running?"
+
+msgid "Die Antwort ist zu groß."
+msgstr "The answer is too large."
+
+#, python-format
+msgid "%(provider)s hat keine lesbare Antwort geschickt."
+msgstr "%(provider)s did not send a readable answer."
+
+msgid "Bitte unter Einstellungen → KI einen API-Schlüssel eingeben."
+msgstr "Please enter an API key under Settings → AI."
+
+msgid "Das Modell hat diese Anfrage abgelehnt."
+msgstr "The model declined this request."
+
+msgid "Das lokale Modell"
+msgstr "The local model"
+
+msgid "Diese Änderung wurde schon rückgängig gemacht."
+msgstr "This change has already been undone."
+
+msgid ""
+"Eine spätere KI-Änderung baut darauf auf. Bitte zuerst diese rückgängig "
+"machen."
+msgstr "A later AI change builds on it. Please undo that one first."
+
+#, python-format
+msgid ""
+"Seitdem wurde etwas daran geändert: %(names)s. Bitte von Hand anpassen."
+msgstr "Something was changed since: %(names)s. Please adjust it by hand."
+
+msgid "KI nutzen"
+msgstr "Use AI"
+
+msgid ""
+"Tabellen mit dem KI-Assistenten oder über MCP gestalten, sobald KI "
+"eingeschaltet ist."
+msgstr ""
+"Design tables with the AI assistant or through MCP, once AI is switched on."
+
+msgid "KI"
+msgstr "AI"
+
+msgid "KI-Assistent"
+msgstr "AI assistant"
+
+msgid ""
+"DataFluss funktioniert vollständig ohne KI. Wer möchte, kann sich beim "
+"Gestalten und Füllen der Tabellen helfen lassen: vom KI-Assistenten in "
+"DataFluss mit einem eigenen Schlüssel oder einem lokalen Modell, oder aus "
+"Claude, ChatGPT/Codex und anderen KI-Apps über MCP. Jede Änderung lässt sich"
+" rückgängig machen."
+msgstr ""
+"DataFluss works fully without AI. If you like, you can get help designing "
+"and filling your tables: from the AI assistant in DataFluss with your own "
+"key or a local model, or from Claude, ChatGPT/Codex and other AI apps "
+"through MCP. Every change can be undone."
+
+msgid "KI für diese Datenbank"
+msgstr "AI for this database"
+
+msgid "KI einschalten"
+msgstr "Switch on AI"
+
+msgid ""
+"Personen mit dem Recht „KI nutzen“ (anfangs nur IT) dürfen dann den "
+"Assistenten und MCP verwenden. Dabei gehen Tabellen, Felder, Datensatzseiten"
+" und Ansichten an den gewählten Anbieter."
+msgstr ""
+"People with the right “Use AI” (at first only IT) may then use the assistant"
+" and MCP. Tables, fields, record pages and views are sent to the chosen "
+"provider."
+
+msgid "KI darf Datensätze lesen und ändern"
+msgstr "AI may read and change records"
+
+msgid ""
+"Nur wenn eingeschaltet, gehen auch Inhalte der Datensätze an die KI – und "
+"nur aus Tabellen, die die Person selbst lesen darf. Verborgene Felder und "
+"Passwörter bleiben immer außen vor."
+msgstr ""
+"Only when switched on does the content of records reach the AI too – and "
+"only from tables the person may read. Hidden fields and passwords always "
+"stay out."
+
+msgid "Datensätze: erlaubt."
+msgstr "Records: allowed."
+
+msgid "Datensätze: nicht erlaubt."
+msgstr "Records: not allowed."
+
+msgid ""
+"Ob KI eingeschaltet ist, entscheidet, wer die Einstellungen der Organisation"
+" ändern darf."
+msgstr ""
+"Whoever may change the organisation's settings decides whether AI is "
+"switched on."
+
+msgid "Ihr Anbieter für den Assistenten"
+msgstr "Your provider for the assistant"
+
+msgid ""
+"Der Assistent in DataFluss nutzt Ihren eigenen API-Schlüssel (abgerechnet "
+"bei Anthropic oder OpenAI) oder ein lokales Modell wie Ollama oder LM "
+"Studio, bei dem nichts den Computer verlässt."
+msgstr ""
+"The assistant in DataFluss uses your own API key (billed by Anthropic or "
+"OpenAI) or a local model such as Ollama or LM Studio, where nothing leaves "
+"the computer."
+
+msgid "Anbieter"
+msgstr "Provider"
+
+msgid "Lokales Modell (OpenAI-kompatibel)"
+msgstr "Local model (OpenAI-compatible)"
+
+msgid "Modell"
+msgstr "Model"
+
+msgid "Neuer API-Schlüssel"
+msgstr "New API key"
+
+msgid "meist nicht nötig"
+msgstr "usually not needed"
+
+msgid "Speichern und testen"
+msgstr "Save and test"
+
+msgid "Die Verbindung samt Schlüssel entfernen?"
+msgstr "Remove the connection and its key?"
+
+msgid ""
+"Der Schlüssel gehört nur Ihnen, wird verschlüsselt auf diesem Server oder "
+"Computer gespeichert, nie angezeigt, nicht abgeglichen und nicht in "
+"Sicherungen oder Vorlagen übernommen."
+msgstr ""
+"The key belongs to you alone. It is stored encrypted on this server or "
+"computer, never shown, not synced and not included in backups or templates."
+
+msgid "Zum Assistenten"
+msgstr "To the assistant"
+
+msgid "MCP: aus Claude, Codex und anderen KI-Apps"
+msgstr "MCP: from Claude, Codex and other AI apps"
+
+msgid ""
+"Mit einem Claude-Abonnement (Pro, Max, Team) oder einem ChatGPT-Abonnement "
+"arbeiten Sie in der App des Anbieters – Claude Desktop, Claude Code oder "
+"Codex – und verbinden sie über MCP mit DataFluss. DataFluss fragt dafür nie "
+"nach Ihren Zugangsdaten bei Anthropic oder OpenAI, sondern gibt der App "
+"einen eigenen Zugang, den Sie jederzeit widerrufen können."
+msgstr ""
+"With a Claude subscription (Pro, Max, Team) or a ChatGPT subscription, you "
+"work in the provider's app – Claude Desktop, Claude Code or Codex – and "
+"connect it to DataFluss through MCP. DataFluss never asks for your Anthropic"
+" or OpenAI credentials; it gives the app an access of its own that you can "
+"revoke at any time."
+
+msgid "Neuer Zugang – jetzt kopieren, er wird nur einmal angezeigt:"
+msgstr "New access – copy it now, it is shown only once:"
+
+msgid "Einstellungen → Entwickler → Konfiguration bearbeiten"
+msgstr "Settings → Developer → Edit Config"
+
+msgid "Für Codex den Zugang als Umgebungsvariable DATAFLUSS_TOKEN setzen."
+msgstr ""
+"For Codex, set the access as the environment variable DATAFLUSS_TOKEN."
+
+msgid ""
+"Eine Datenbank auf diesem Computer ist von außen nicht erreichbar. Für "
+"Claude Desktop startet die App die Datenbank selbst:"
+msgstr ""
+"A database on this computer cannot be reached from outside. For Claude "
+"Desktop, the app starts the database itself:"
+
+msgid "Name des neuen Zugangs"
+msgstr "Name of the new access"
+
+msgid "z. B. Claude Desktop am Laptop"
+msgstr "e.g. Claude Desktop on the laptop"
+
+msgid "darf ändern"
+msgstr "may change"
+
+msgid "Zugang anlegen"
+msgstr "Create access"
+
+msgid "nur lesen"
+msgstr "read only"
+
+msgid "Zuletzt benutzt"
+msgstr "Last used"
+
+msgid "noch nie"
+msgstr "never"
+
+msgid ""
+"Diesen Zugang widerrufen? Die App kommt danach nicht mehr in die Datenbank."
+msgstr ""
+"Revoke this access? The app can no longer reach the database afterwards."
+
+msgid "Widerrufen"
+msgstr "Revoke"
+
+msgid "Was geht wohin?"
+msgstr "What goes where?"
+
+msgid ""
+"Ausgeschaltet geht nichts an eine KI, und kein Menüpunkt erinnert daran."
+msgstr ""
+"When switched off, nothing goes to an AI, and no menu item reminds of it."
+
+msgid ""
+"Eingeschaltet sieht die KI den Aufbau der Datenbank. Datensätze nur mit dem "
+"zweiten Schalter."
+msgstr ""
+"When switched on, the AI sees how the database is built. Records only with "
+"the second switch."
+
+msgid ""
+"Was die KI verändern darf, folgt den Rechten der Person: Tabellen gestalten "
+"braucht „Tabellen gestalten“, Datensätze das Bearbeiten-Recht der Tabelle."
+msgstr ""
+"What the AI may change follows the person's rights: designing tables needs "
+"“Design tables”, records need the table's edit right."
+
+msgid ""
+"Der Assistent bereitet Änderungen nur vor; gespeichert wird erst, wenn Sie "
+"„Anwenden“ drücken."
+msgstr ""
+"The assistant only prepares changes; they are saved when you press “Apply”."
+
+msgid "Ihre KI-Änderungen"
+msgstr "Your AI changes"
+
+msgid "Assistent"
+msgstr "Assistant"
+
+msgid "rückgängig"
+msgstr "undone"
+
+msgid "Diese Änderung rückgängig machen?"
+msgstr "Undo this change?"
+
+msgid "Noch keine."
+msgstr "None yet."
+
+msgid "mit Datensätzen"
+msgstr "with records"
+
+msgid "nur Aufbau"
+msgstr "structure only"
+
+msgid ""
+"Das Gespräch löschen und neu beginnen? Vorbereitete Schritte gehen verloren."
+msgstr "Delete the conversation and start over? Prepared steps are lost."
+
+msgid "Neues Gespräch"
+msgstr "New conversation"
+
+msgid ""
+"Für den Assistenten braucht es einen Anbieter: einen eigenen API-Schlüssel "
+"von Anthropic oder OpenAI, oder ein lokales Modell."
+msgstr ""
+"The assistant needs a provider: your own API key from Anthropic or OpenAI, "
+"or a local model."
+
+msgid "Anbieter einrichten"
+msgstr "Set up a provider"
+
+msgid ""
+"Mit einem Claude- oder ChatGPT-Abonnement nutzen Sie stattdessen MCP aus der"
+" App des Anbieters (ebenfalls unter Einstellungen → KI)."
+msgstr ""
+"With a Claude or ChatGPT subscription, use MCP from the provider's app "
+"instead (also under Settings → AI)."
+
+msgid "Nachricht an den Assistenten"
+msgstr "Message to the assistant"
+
+msgid "Was soll der Assistent tun? (Strg+Enter sendet)"
+msgstr "What should the assistant do? (Ctrl+Enter sends)"
+
+msgid "Der Assistent arbeitet …"
+msgstr "The assistant is working …"
+
+msgid "Beschreiben Sie, was Sie brauchen, zum Beispiel:"
+msgstr "Describe what you need, for example:"
+
+msgid ""
+"„Lege eine Datenbank für meine Schallplatten an, mit Künstlern, Genres und "
+"wem ich welche Platte geliehen habe.“"
+msgstr ""
+"“Create a database for my records, with artists, genres and who I lent which"
+" record to.”"
+
+msgid ""
+"„Füge der Tabelle Bücher ein Feld für die ISBN hinzu und zeige es auf der "
+"Datensatzseite oben.“"
+msgstr ""
+"“Add a field for the ISBN to the table Books and show it at the top of the "
+"record page.”"
+
+msgid ""
+"Noch ist nichts gespeichert. Bitte prüfen; jeder Schritt lässt sich später "
+"unter Einstellungen → KI rückgängig machen."
+msgstr ""
+"Nothing is saved yet. Please check; every step can be undone later under "
+"Settings → AI."
+
+msgid "Ein"
+msgstr "On"
+
+msgid "Optional: Assistent und MCP für Claude, Codex und lokale Modelle"
+msgstr "Optional: assistant and MCP for Claude, Codex and local models"
+
+#, python-format
+msgid "%(n)s vorbereiteter Schritt"
+msgid_plural "%(n)s vorbereitete Schritte"
+msgstr[0] "%(n)s prepared step"
+msgstr[1] "%(n)s prepared steps"

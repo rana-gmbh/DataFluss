@@ -1,0 +1,9 @@
+{% load i18n ui %}{% if pending %}<section class="surface p-4 space-y-3 border-[var(--accent)]" aria-labelledby="ai-pending">
+  <h2 id="ai-pending" class="font-semibold flex items-center gap-2">{% icon 'wand' 'text-[var(--accent)]' %}{% blocktranslate count n=pending|length %}{{ n }} vorbereiteter Schritt{% plural %}{{ n }} vorbereitete Schritte{% endblocktranslate %}</h2>
+  <ol class="list-decimal pl-5 text-[13.5px] space-y-1">{% for step in pending %}<li>{{ step.summary }}</li>{% endfor %}</ol>
+  <p class="muted text-[12px]">{% translate "Noch ist nichts gespeichert. Bitte prüfen; jeder Schritt lässt sich später unter Einstellungen → KI rückgängig machen." %}</p>
+  <div class="flex flex-wrap gap-2">
+    <form method="post" action="{% url 'ai_assistant_apply' %}">{% csrf_token %}<button class="btn btn-primary">{% icon 'check' %}{% translate "Anwenden" %}</button></form>
+    <form method="post" action="{% url 'ai_assistant_discard' %}">{% csrf_token %}<button class="btn">{% icon 'x' %}{% translate "Verwerfen" %}</button></form>
+  </div>
+</section>{% endif %}

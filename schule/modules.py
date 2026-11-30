@@ -19,7 +19,7 @@ from importlib.util import find_spec
 from . import bundles
 
 MODULES = {
-    "platform": ("core", "vault", "masks", "prints", "transfer", "archive", "tables", "publish", "sync"),
+    "platform": ("core", "vault", "masks", "prints", "transfer", "archive", "tables", "publish", "ai", "sync"),
     "schulverwaltung": ("people", "devices"),
 }
 REQUIRED = ("platform", "schulverwaltung")  # always loaded; a database may still switch Schulverwaltung off (core/modules.py)
@@ -36,7 +36,7 @@ TITLES = {
 # static files and URL names resolve in this order.
 ORDER = [
     "core", "people", "devices", "vault", "masks", "prints", "transfer", "archive", "tables", "publish",
-    "sync",
+    "ai", "sync",
 ]
 
 

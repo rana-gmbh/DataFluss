@@ -50,6 +50,8 @@ LEFT_OUT = {
     "auth.group_permissions",
     "core.user_user_permissions",
     "core.updatestate",
+    # AI keys, tokens, conversations and undo notes belong to one computer or server (docs/AI-PLAN.md §3).
+    "ai.connection", "ai.accesstoken", "ai.conversation", "ai.change",
 }
 
 

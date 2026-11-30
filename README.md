@@ -85,7 +85,8 @@ A module brings ready-made sections, forms, print templates and sample data.
 
 How modules plug in, and how a signed module reaches the computers of an organisation: [docs/modules.md](docs/modules.md).
 Own tables, formulas and templates: [docs/tables.md](docs/tables.md). Publishing tables as a read-only website:
-[docs/publish.md](docs/publish.md).
+[docs/publish.md](docs/publish.md). Optional AI help (off by default): the assistant with your own key or a local
+model, and an MCP server for Claude, Codex and other AI apps: [docs/ai.md](docs/ai.md).
 
 ## Run a server
 

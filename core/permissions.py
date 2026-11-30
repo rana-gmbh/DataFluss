@@ -48,6 +48,7 @@ CAPABILITIES = {
     "admin.backup": {IT},
     "tables.design": {IT},  # own tables: tables, fields, rights; records follow each table's rights
     "publish.manage": {IT},  # publications: read-only websites of chosen tables (publish/)
+    "ai.use": {IT},  # AI help (ai/): the MCP server and the assistant, once AI is on for the database
     "home.view": {IT, SEK, SL},  # the start page; module roles have their own (core/modules.py "home")
 }
 
@@ -110,7 +111,7 @@ DERIVED = {
 
 # "Einstellungen" opens for anyone with one of these; it is not a right of its own (core/context.py NAV).
 SETTINGS = ("admin.masks", "admin.fields", "tables.design", "admin.platforms", "admin.users", "admin.school",
-            "admin.update", "admin.backup", "admin.audit", "publish.manage")
+            "admin.update", "admin.backup", "admin.audit", "publish.manage", "ai.use")
 
 
 def has_capability(user, capability):

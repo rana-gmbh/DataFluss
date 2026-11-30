@@ -45,7 +45,8 @@ changed later. A role with accounts can only be deleted once its accounts get an
 - **Eigene Tabellen**: every table with Kein Zugriff, Lesen or Bearbeiten, the same rights as in the
   table's tab "Rechte", and the switch "Tabellen gestalten".
 - **Gestalten und Verwalten**: fields, masks, users and roles, school and languages, updates, backups,
-  protocol.
+  protocol, and **KI nutzen** (the AI assistant and MCP, only while AI is switched on for the database;
+  see [ai.md](ai.md)). Only IT has KI nutzen at first.
 
 The column on the right says in sentences what the role can do and shows the sidebar its accounts get,
 while the role is changed. Saving lists the changes and how many accounts they apply to.

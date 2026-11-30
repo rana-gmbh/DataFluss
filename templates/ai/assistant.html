@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n ui static %}
+{% block title %}{% translate "KI-Assistent" %}{% endblock %}
+{% block scripts %}<script src="{% static 'js/assistant.js' %}" defer></script>{% endblock %}
+{% block content %}
+<div class="flex items-center gap-2 mb-4 flex-wrap">
+  <h1 class="page-title inline-flex items-center gap-2 grow">{% icon 'sparkles' 'text-[20px] text-[var(--accent)]' %}{% translate "KI-Assistent" %}</h1>
+  {% if connection %}<span class="muted text-[12px]">{{ connection.get_provider_display }}{% if connection.model %} · <span class="mono">{{ connection.model }}</span>{% endif %}</span>{% endif %}
+  <span class="badge">{% if rows %}{% translate "mit Datensätzen" %}{% else %}{% translate "nur Aufbau" %}{% endif %}</span>
+  <form method="post" action="{% url 'ai_assistant_new' %}">{% csrf_token %}<button class="btn btn-sm" data-confirm="{% translate 'Das Gespräch löschen und neu beginnen? Vorbereitete Schritte gehen verloren.' %}">{% icon 'plus' %}{% translate "Neues Gespräch" %}</button></form>
+</div>
+{% if not connection %}
+<div class="surface p-5 space-y-2 max-w-2xl"><p>{% translate "Für den Assistenten braucht es einen Anbieter: einen eigenen API-Schlüssel von Anthropic oder OpenAI, oder ein lokales Modell." %}</p>
+  <a class="btn btn-primary" href="{% url 'ai_settings' %}">{% icon 'settings' %}{% translate "Anbieter einrichten" %}</a>
+  <p class="muted text-[12px]">{% translate "Mit einem Claude- oder ChatGPT-Abonnement nutzen Sie stattdessen MCP aus der App des Anbieters (ebenfalls unter Einstellungen → KI)." %}</p></div>
+{% else %}
+<div class="max-w-3xl space-y-4" data-assistant data-send-url="{% url 'ai_assistant_send' %}">
+  <div class="surface p-4 space-y-4 min-h-[240px]" data-assistant-log aria-live="polite">{% include "ai/_log.html" %}</div>
+  <div data-assistant-pending>{% include "ai/_pending.html" %}</div>
+  <form class="surface p-3 space-y-2" data-assistant-form>{% csrf_token %}
+    <label class="sr-only" for="ai-text">{% translate "Nachricht an den Assistenten" %}</label>
+    <textarea id="ai-text" name="text" class="input min-h-[80px]" rows="3" maxlength="8000" placeholder="{% translate 'Was soll der Assistent tun? (Strg+Enter sendet)' %}" data-assistant-text></textarea>
+    <div class="flex items-center gap-2">
+      <button class="btn btn-primary" data-assistant-button>{% icon 'sparkles' %}{% translate "Senden" %}</button>
+      <span class="muted text-[12px]" data-assistant-status hidden>{% translate "Der Assistent arbeitet …" %}</span>
+    </div>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
