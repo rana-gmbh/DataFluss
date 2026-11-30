@@ -1130,12 +1130,10 @@ fn database_of(request: &Request<Vec<u8>>) -> Option<String> {
 fn main() {
     let context = tauri::generate_context!();
     if let Some(wanted) = mcp_bridge::wanted(&std::env::args().collect::<Vec<_>>()) {
-        // An MCP client started the app for one database: no window, no updates, just the bridge.
-        let app = tauri::Builder::default().build(context).expect("Tauri app");
-        #[cfg(target_os = "macos")]
-        let _ = app.handle().set_activation_policy(tauri::ActivationPolicy::Prohibited);
-        let program = sidecar_program(app.handle()).unwrap_or_default();
-        std::process::exit(mcp_bridge::run(app.handle(), program, &wanted));
+        // An MCP client started the app for one database: no window, no updates, just the bridge. It builds no
+        // Tauri app, because on macOS that registers the process as the app, and DataFluss then would not open
+        // while Claude Desktop is connected.
+        std::process::exit(mcp_bridge::run(&context.config().identifier, &wanted));
     }
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())

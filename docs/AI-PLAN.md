@@ -129,7 +129,7 @@ changed again since, and says what.
 | 1 | App `ai`: switches, `ai.use`, tool registry, change recorder and undo, MCP core, `/mcp/` with tokens, `manage.py mcp`, tests | built 2026-11-29 |
 | 2 | Einstellungen → KI: switches, tokens, own connection (provider, model, key, address), list of AI changes with undo, audit labels, translations | built 2026-11-29 |
 | 3 | Assistant: providers, prepared steps, panel and page, apply/discard/undo, tests with a stand-in provider server | built 2026-11-29 |
-| 4 | Desktop: sidecar MCP mode, `--mcp` in the shell, config snippets for Claude Desktop, Claude Code, Codex | built 2026-11-29; the sidecar mode was tried on SQLCipher, the shell switch only compiled (`cargo check`), not yet tried in a built app |
+| 4 | Desktop: sidecar MCP mode, `--mcp` in the shell, config snippets for Claude Desktop, Claude Code, Codex | built 2026-11-29; tried with Claude Desktop and the test app on 2026-11-30. `--mcp` builds no Tauri app, because on macOS that registered the bridge as the running app and DataFluss would then not open while Claude Desktop was connected |
 | 5 | Later: OAuth 2.1 for remote connectors (claude.ai, ChatGPT developer mode), streamed answers, AI help in the import (column mapping) and in the formula dialog, rights finer than "admins", cost hints | open |
 
 ## 8. Open points and risks

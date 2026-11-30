@@ -38,7 +38,12 @@ pub fn now() -> u64 {
 }
 
 pub fn root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let root = app.path().app_data_dir().map_err(|e| e.to_string())?.join("databases");
+    root_in(&app.path().app_data_dir().map_err(|e| e.to_string())?)
+}
+
+/// The databases folder under an app data folder (also used by `--mcp`, which runs without a Tauri app).
+pub fn root_in(data: &Path) -> Result<PathBuf, String> {
+    let root = data.join("databases");
     std::fs::create_dir_all(&root).map_err(|e| e.to_string())?;
     Ok(root)
 }
@@ -46,7 +51,11 @@ pub fn root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
 /// Module bundles (schule/bundles.py), shared by every database on this computer. Each sidecar
 /// checks their signatures before it loads one.
 pub fn modules_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let root = app.path().app_data_dir().map_err(|e| e.to_string())?.join("modules");
+    modules_root_in(&app.path().app_data_dir().map_err(|e| e.to_string())?)
+}
+
+pub fn modules_root_in(data: &Path) -> Result<PathBuf, String> {
+    let root = data.join("modules");
     std::fs::create_dir_all(&root).map_err(|e| e.to_string())?;
     Ok(root)
 }
@@ -91,7 +100,11 @@ pub fn write(dir: &Path, node: &Node) -> Result<(), String> {
 }
 
 pub fn list(app: &tauri::AppHandle) -> Result<Vec<Node>, String> {
-    let mut nodes: Vec<Node> = std::fs::read_dir(root(app)?)
+    list_in(&root(app)?)
+}
+
+pub fn list_in(root: &Path) -> Result<Vec<Node>, String> {
+    let mut nodes: Vec<Node> = std::fs::read_dir(root)
         .map_err(|e| e.to_string())?
         .filter_map(|entry| entry.ok())
         .filter(|entry| entry.path().is_dir())
