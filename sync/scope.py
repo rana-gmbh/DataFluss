@@ -148,9 +148,18 @@ class Scope:
     def allows(self, model, pk, when=None):
         """After a push: whether the record, as the push left it, is one this user may change (the modules' rules,
         and for a person the right to edit its kind)."""
-        if codec.entity_of(model) == "people.person" and not self.edits_people:
+        label = codec.entity_of(model)
+        if label == "people.person" and not self.edits_people:
             kind = model._base_manager.filter(pk=pk).values_list("kind", flat=True).first()
             if kind and not self.user.can(f"{kind}.edit"):
+                return False
+        if label == "people.comment" and not self.edits_people:  # written in one's own name only
+            author = model._base_manager.filter(pk=pk).values_list("author_id", flat=True).first()
+            if author not in (None, self.user.pk):
+                return False
+        if label == "core.savedview":  # one's own, or shared by someone who may design tables
+            owner = model._base_manager.filter(pk=pk).values_list("owner_id", flat=True).first()
+            if owner != self.user.pk and not (owner is None and self.user.can("tables.design")):
                 return False
         return all(module.allows(self, model, pk, when) for module in self.modules)
 
@@ -326,8 +335,12 @@ class Scope:
         if label == "core.savedview":
             from core.models import SavedView
 
-            owner = SavedView._base_manager.filter(pk=pk).values_list("owner_id", flat=True).first()
-            return owner in (None, self.user.pk)
+            found = SavedView._base_manager.filter(pk=pk).values_list("owner_id", flat=True)
+            if not found.exists():
+                return True  # a new one: whose it is, is checked in allows()
+            owner = found.first()
+            # Views shared with everyone come from templates and table designers, as on the web.
+            return owner == self.user.pk or (owner is None and can("tables.design"))
         if label == "core.userrole":
             return can("admin.users")
         if label == "people.person":
@@ -339,8 +352,13 @@ class Scope:
             return can(f"{kind}.edit") if kind else can("person.edit")  # a new one: its kind is checked in allows()
         if label in ("people.schoolyear", "people.classgroup"):
             return can("class.manage")
-        if label == "people.comment":  # as on the page: whoever sees the person may comment
-            return can("person.view") or self.edits_people
+        if label == "people.comment":  # as on the page: whoever sees the person may comment, and only on one's own
+            if self.edits_people:
+                return True
+            from people.models import Comment
+
+            author = Comment._base_manager.filter(pk=pk).values_list("author_id", flat=True)
+            return can("person.view") and (not author.exists() or author.first() == self.user.pk)
         if label == "people.attachment":
             return can("person.edit") or self.edits_people
         if app == "people":

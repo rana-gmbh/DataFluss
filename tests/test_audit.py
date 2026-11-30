@@ -255,3 +255,57 @@ class PeopleRightsTests(AppTestCase):
         page = self.client.get(reverse("class_detail", args=[self.group.pk])).content.decode()
         self.assertIn("lena@schule.example", page)
         self.assertIn("L7", page)
+
+
+class ImportSessionTests(AppTestCase):
+    def test_an_import_belongs_to_whoever_uploaded_it(self):
+        from transfer.models import ImportSession
+
+        session = ImportSession.objects.create(filename="liste.csv", entity="pupil", headers=["Nachname"], rows=[["Muster"]],
+                                               user=self.it, mapping={}, match_key="")
+        self.login(self.sek)
+        self.assertEqual(self.client.get(reverse("transfer_mapping", args=[session.pk])).status_code, 404)
+        self.client.post(reverse("transfer_discard", args=[session.pk]))
+        self.assertTrue(ImportSession.objects.filter(pk=session.pk).exists())
+        self.login(self.it)
+        ImportSession.objects.filter(pk=session.pk).update(status=ImportSession.DONE)
+        self.client.post(reverse("transfer_discard", args=[session.pk]))
+        self.assertTrue(ImportSession.objects.filter(pk=session.pk).exists())  # its undo data stays
+
+
+class SyncCommentAndViewTests(AppTestCase):
+    def setUp(self):
+        from core.models import SavedView
+        from people.models import Comment
+
+        self.device = device_for(self.sl)
+        first_copy(self.device)
+        self.theirs = Comment.objects.create(person=self.pupil, author=self.sek, text="Vom Sekretariat")
+        self.shared = SavedView.objects.create(entity="pupil", name="Alle", owner=None, config={})
+
+    def stamp(self):
+        return hlc.tick()
+
+    def test_a_device_changes_only_its_own_comments_and_views(self):
+        from core.models import SavedView
+        from people.models import Comment
+
+        server.push(self.device, "b1", [
+            {"e": "people.comment", "id": str(self.theirs.pk), "op": "set", "k": "text", "val": "geändert", "v": self.stamp(), "base": ""},
+            {"e": "core.savedview", "id": str(self.shared.pk), "op": "set", "k": "name", "val": "Meins", "v": self.stamp(), "base": ""},
+        ])
+        self.assertEqual(Comment.objects.get(pk=self.theirs.pk).text, "Vom Sekretariat")
+        self.assertEqual(SavedView.objects.get(pk=self.shared.pk).name, "Alle")
+
+    def test_a_new_comment_only_in_ones_own_name(self):
+        import uuid
+
+        from people.models import Comment
+
+        forged, own = uuid.uuid4(), uuid.uuid4()
+        for pk, author, batch in ((forged, self.sek.pk, "b2"), (own, self.sl.pk, "b3")):
+            stamp = self.stamp()
+            server.push(self.device, batch, [{"e": "people.comment", "id": str(pk), "op": "upsert", "v": {"+": stamp},
+                                              "f": {"person": str(self.pupil.pk), "author": author, "text": "Hallo"}}])
+        self.assertFalse(Comment.objects.filter(pk=forged).exists())
+        self.assertTrue(Comment.objects.filter(pk=own).exists())

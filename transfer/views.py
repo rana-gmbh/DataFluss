@@ -3,7 +3,7 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
-from django.http import HttpResponse, HttpResponseBadRequest
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.text import slugify
@@ -40,7 +40,10 @@ def home(request):
     journal.delete(ImportSession.objects.filter(status__in=[ImportSession.UPLOADED, ImportSession.PREVIEWED], created_at__lt=timezone.now() - timedelta(days=1)))
     can_import = request.user.can("data.import")
     sessions = list(ImportSession.objects.select_related("user")[:10])
+    from core.models import Role
+
     for session in sessions:
+        session.mine = session.user_id == request.user.pk or request.user.role == Role.IT  # _session
         target = targets.target_for(session.entity)
         if session.entity == NINOX:
             session.undo_blocker = _("Über die Sicherung zurückzunehmen.")
@@ -88,7 +91,7 @@ def upload(request):
 @require("data.import")
 @require_http_methods(["GET", "POST"])
 def mapping(request, pk):
-    session = get_object_or_404(ImportSession, pk=pk, status__in=[ImportSession.UPLOADED, ImportSession.PREVIEWED])
+    session = _session(request, pk, status__in=[ImportSession.UPLOADED, ImportSession.PREVIEWED])
     target = _target(request, session)
     if request.method == "POST":
         known = {key for key, _label in target.targets(request.user)}
@@ -109,6 +112,17 @@ def mapping(request, pk):
     })
 
 
+def _session(request, pk, **filters):
+    """An import belongs to whoever uploaded it: its rows can hold anything, so others (IT excepted) cannot
+    look at, change, run, undo or throw it away."""
+    from core.models import Role
+
+    session = get_object_or_404(ImportSession, pk=pk, **filters)
+    if session.user_id != request.user.pk and request.user.role != Role.IT:
+        raise Http404
+    return session
+
+
 def _target(request, session):
     target = targets.target_for(session.entity)
     if target is None or not target.may_import(request.user):
@@ -118,7 +132,7 @@ def _target(request, session):
 
 @require("data.import")
 def preview(request, pk):
-    session = get_object_or_404(ImportSession, pk=pk, status=ImportSession.PREVIEWED)
+    session = _session(request, pk, status=ImportSession.PREVIEWED)
     _target(request, session)
     return render(request, "transfer/preview.html", {"session": session, "report": session.report, "rows": session.report.get("rows", [])[:300], "total": len(session.rows), "active_nav": "transfer"})
 
@@ -126,7 +140,7 @@ def preview(request, pk):
 @require("data.import")
 @require_POST
 def run_commit(request, pk):
-    session = get_object_or_404(ImportSession, pk=pk)
+    session = _session(request, pk)
     target = _target(request, session)
     try:
         result = target.commit(session, request.user)
@@ -141,7 +155,7 @@ def run_commit(request, pk):
 @require("data.import")
 @require_POST
 def undo(request, pk):
-    session = get_object_or_404(ImportSession, pk=pk)
+    session = _session(request, pk)
     if session.entity == NINOX:
         return HttpResponseBadRequest()
     target = _target(request, session)
@@ -158,7 +172,8 @@ def undo(request, pk):
 @require("data.import")
 @require_POST
 def discard(request, pk):
-    get_object_or_404(ImportSession, pk=pk).delete()
+    # Only one not run yet: a finished import keeps what its undo needs.
+    _session(request, pk, status__in=[ImportSession.UPLOADED, ImportSession.PREVIEWED]).delete()
     return redirect("transfer")
 
 
