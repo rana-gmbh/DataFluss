@@ -383,8 +383,8 @@ msgstr "free and open source (AGPL-3.0)"
 msgid "macOS (Apple silicon) und Windows 10/11"
 msgstr "macOS (Apple silicon) and Windows 10/11"
 
-msgid "DataFluss mit der Schulverwaltung: die Schülerliste"
-msgstr "DataFluss with school administration: the list of pupils"
+msgid "DataFluss mit der Vorlage Inventar: die Liste der Gegenstände und ein geöffneter Datensatz"
+msgstr "DataFluss with the Inventory template: the list of items and an open record"
 
 msgid "Neu in Version 1.5"
 msgstr "New in version 1.5"
@@ -490,9 +490,9 @@ msgid ""
 msgstr "Off until you switch it on for a database. Records only with a second switch, never passwords. Every change the AI makes can be undone."
 
 msgid ""
-"Außerdem: Anmeldung in zwei Schritten ist jetzt wählbar, Bilder öffnen sich "
+"Außerdem: Zwei-Faktor-Anmeldung ist jetzt wählbar, Bilder öffnen sich "
 "in der Fotoansicht."
-msgstr "Also: two-step sign-in is now optional, and pictures open in the photo view."
+msgstr "Also: two-factor sign-in is now optional, and pictures open in the photo view."
 
 msgid "Alle Änderungen in den Versionshinweisen"
 msgstr "All changes in the release notes"
@@ -656,8 +656,8 @@ msgstr "Apple silicon, signed and notarised"
 msgid "DMG laden"
 msgstr "Download DMG"
 
-msgid "Windows 10 und 11, x64"
-msgstr "Windows 10 and 11, x64"
+msgid "Windows 10 und 11, x64, signiert"
+msgstr "Windows 10 and 11, x64, signed"
 
 msgid "Installer laden"
 msgstr "Download installer"
@@ -1557,3 +1557,12 @@ msgstr ""
 
 msgid "Adresse der Website"
 msgstr "Address of the website"
+
+msgid "DataFluss: eine Tabelle mit geöffnetem Datensatz"
+msgstr "DataFluss: a table with an open record"
+
+msgid "Für Sammlungen, Vereine, kleine Firmen und Schulen – wie Airtable oder Ninox, aber auf Ihrem eigenen Computer."
+msgstr "For collections, clubs, small businesses and schools – like Airtable or Ninox, but on your own computer."
+
+msgid "Erste Schritte"
+msgstr "Getting started"

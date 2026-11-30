@@ -125,6 +125,8 @@ window.I18N = (() => {
     "Bitte der Datenbank einen Namen geben.": ["Please give the database a name.", "请为数据库命名。", "請為資料庫命名。"],
     "Sicherung wird geprüft …": ["Checking backup …", "正在检查备份…", "正在檢查備份…"],
     "Demo anlegen": ["Create demo", "创建演示", "建立示範"],
+    "Womit möchten Sie DataFluss ausprobieren? Alles ist erfunden; tragen Sie keine echten Daten ein.": ["What would you like to try DataFluss with? Everything is invented; do not enter real data.", "您想用什么来试用 DataFluss？所有内容均为虚构，请勿输入真实数据。", "您想用什麼來試用 DataFluss？所有內容均為虛構，請勿輸入真實資料。"],
+    "Rund 600 erfundene Personen, Geräte und Zugänge. Ein Konto für jede Rolle, ohne Zwei-Faktor-Anmeldung.": ["About 600 invented people, devices and logins. One account for each role, without two-factor sign-in.", "约 600 名虚构人员、设备和账号。每个角色一个账户，无需双重验证登录。", "約 600 名虛構人員、裝置和帳號。每個角色一個帳戶，無需雙重驗證登入。"],
     "Die Schulverwaltung mit rund 600 erfundenen Personen, Geräten und Zugängen, zum Ausprobieren. Ein Konto für jede Rolle, ohne Zwei-Faktor-Anmeldung. Keine echten Daten eintragen.": ["School administration with about 600 invented people, devices and logins, to try things out. An account for every role, without two-factor sign-in. Do not enter real data.", "学校管理，含约 600 个虚构人员、设备和账号，供试用。每个角色一个账号，无需双重验证。请勿输入真实数据。", "學校管理，含約 600 個虛構人員、設備和帳號，供試用。每個角色一個帳號，無需雙重驗證。請勿輸入真實資料。"],
     "Demo wird angelegt …": ["Creating demo …", "正在创建演示…", "正在建立示範…"],
     "Anmeldedaten": ["Sign-in details", "登录信息", "登入資訊"],

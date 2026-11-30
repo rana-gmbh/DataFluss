@@ -55,6 +55,22 @@ class HomeTests(TestCase):
             found = github._fetch()
         self.assertEqual((found["version"], found["mac"]), ("9.9.9", ""))
 
+    def test_downloads_show_their_size_and_the_share_picture_is_a_jpeg(self):
+        answer = {"tag_name": "v9.9.9", "published_at": "2027-01-01T00:00:00Z", "assets": [
+            {"name": "DataFluss-9.9.9.dmg", "size": 69278977,
+             "browser_download_url": "https://github.com/rana-gmbh/DataFluss/releases/download/v9.9.9/DataFluss-9.9.9.dmg"},
+            {"name": "DataFluss-9.9.9-setup.exe", "size": "big",
+             "browser_download_url": "https://github.com/rana-gmbh/DataFluss/releases/download/v9.9.9/DataFluss-9.9.9-setup.exe"}]}
+        with mock.patch("urllib.request.urlopen") as urlopen:
+            urlopen.return_value.__enter__.return_value.read.return_value = json.dumps(answer).encode()
+            found = github._fetch()
+        self.assertEqual((found["mac_size"], found["windows_size"]), (69278977, 0))
+        with mock.patch.object(github, "_fetch", return_value=found):
+            page = self.get(HTTP_ACCEPT_LANGUAGE="de")
+        self.assertContains(page, "66,1\xa0MB")
+        self.assertContains(page, "share.jpg")
+        self.assertContains(page, 'property="og:image:type" content="image/jpeg"')
+
     def test_www_redirects_and_the_catalog_urls_stay_on_their_host(self):
         answer = self.client.get("/vorlagen/x/", HTTP_HOST="www." + HOST)
         self.assertEqual((answer.status_code, answer["Location"]), (301, "http://datafluss.localhost:8140/vorlagen/x/"))

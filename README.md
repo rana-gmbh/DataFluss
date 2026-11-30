@@ -71,6 +71,8 @@ The apps update themselves. Server and apps always carry the same version number
 
 ## Quick start
 
+Auf Deutsch: [Erste Schritte](docs/erste-schritte.md).
+
 1. Install and open DataFluss. A short welcome explains the four ways in.
 2. Click **New database** (*Neue Datenbank*) to start your own, or **Try it with invented data** to look around
    a school administration with invented people.

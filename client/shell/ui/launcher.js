@@ -498,15 +498,41 @@ async function importBackup() {
   }
 }
 
+// "Mit erfundenen Daten ausprobieren": a template with its sample records, or the Schulverwaltung with invented
+// people, so somebody without a school can look around too.
 async function startDemo() {
+  await offeredTemplates();
+  const box = document.createElement("div");
+  box.append(Object.assign(document.createElement("p"), {
+    className: "muted", textContent: t("Womit möchten Sie DataFluss ausprobieren? Alles ist erfunden; tragen Sie keine echten Daten ein."),
+  }));
+  const list = Object.assign(document.createElement("div"), { className: "choices" });
+  list.setAttribute("role", "radiogroup");
+  list.setAttribute("aria-label", t("Ausgangspunkt"));
+  const choice = (value, title, description) => {
+    const label = Object.assign(document.createElement("label"), { className: "choice" });
+    const input = Object.assign(document.createElement("input"), { type: "radio", name: "demo-start", value, checked: !list.children.length });
+    const text = document.createElement("span");
+    text.append(Object.assign(document.createElement("strong"), { textContent: title }));
+    if (description) text.append(Object.assign(document.createElement("span"), { className: "muted small", textContent: description }));
+    label.append(input, text);
+    list.append(label);
+  };
+  for (const template of databaseTemplates().filter((each) => each.has_demo)) {
+    choice(`vorlage:${template.id}`, pick(template.title, template.titles), pick(template.description, template.descriptions));
+  }
+  choice("schulverwaltung", t("Schulverwaltung"), t("Rund 600 erfundene Personen, Geräte und Zugänge. Ein Konto für jede Rolle, ohne Zwei-Faktor-Anmeldung."));
+  box.append(list);
   openSheet("Demo anlegen", {
-    html: Object.assign(document.createElement("p"), {
-      className: "muted",
-      textContent: t("Die Schulverwaltung mit rund 600 erfundenen Personen, Geräten und Zugängen, zum Ausprobieren. Ein Konto für jede Rolle, ohne Zwei-Faktor-Anmeldung. Keine echten Daten eintragen."),
-    }),
+    html: box,
     actions: [
       { label: "Abbrechen" },
-      { label: "Demo anlegen", kind: "primary", submit: true, run: createDemo },
+      { label: "Demo anlegen", kind: "primary", submit: true, run: () => {
+        const start = sheet.querySelector('[name="demo-start"]:checked').value;
+        const template = pickedTemplate(start);
+        if (!template) return createDemo();
+        return createDemo(pick(template.title, template.titles), [], { without: ["schulverwaltung"], templates: [template.id] });
+      } },
     ],
   });
 }

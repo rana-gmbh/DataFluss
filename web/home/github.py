@@ -16,15 +16,20 @@ def _fetch():
     request = urllib.request.Request(API, headers={"Accept": "application/vnd.github+json", "User-Agent": "DataFluss"})
     with urllib.request.urlopen(request, timeout=5) as response:
         data = json.loads(response.read(512 * 1024))
-    assets = {a.get("name", ""): a.get("browser_download_url", "") for a in data.get("assets") or [] if isinstance(a, dict)}
+    assets = {a.get("name", ""): a for a in data.get("assets") or [] if isinstance(a, dict)}
 
     def pick(suffix):
-        url = next((u for n, u in assets.items() if n.endswith(suffix)), "")
+        url = next((str(a.get("browser_download_url") or "") for n, a in assets.items() if n.endswith(suffix)), "")
         return url if url.startswith(f"https://github.com/{REPOSITORY}/releases/download/") else ""
+
+    def size(suffix):
+        found = next((a.get("size") for n, a in assets.items() if n.endswith(suffix)), 0)
+        return found if isinstance(found, int) and found > 0 else 0
 
     tag = str(data.get("tag_name") or "")
     return {"version": tag.removeprefix("v")[:20], "date": str(data.get("published_at") or "")[:10],
-            "mac": pick(".dmg"), "windows": pick("-setup.exe"), "notes": f"{RELEASES}/tag/{tag}" if tag else RELEASES}
+            "mac": pick(".dmg"), "windows": pick("-setup.exe"), "mac_size": size(".dmg"), "windows_size": size("-setup.exe"),
+            "notes": f"{RELEASES}/tag/{tag}" if tag else RELEASES}
 
 
 def latest():
