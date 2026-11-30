@@ -222,3 +222,36 @@ class ServerWithoutSchoolTests(AppTestCase):
 
         with mock.patch("getpass.getpass", return_value="ein-langes-Passwort-2026"), self.assertRaises(CommandError):
             call_command("create_admin", "noch", "--without-schulverwaltung", stdout=StringIO())
+
+
+class PeopleRightsTests(AppTestCase):
+    def setUp(self):
+        from django.utils import timezone
+
+        from devices.models import Asset, AssetCategory, Assignment
+
+        UserRole.objects.create(key="klassenleitung", name="Klassenleitung", areas={"home": "read", "pupils": "read"},
+                                fields={"pupil": {"email": "hidden"}})
+        self.teacher = User.objects.create_user("kl", password="x" * 14, role="klassenleitung")
+        asset = Asset.objects.create(category=AssetCategory.objects.create(name="Laptop", prefix="L"), number="L7", serial="SN-77")
+        Assignment.objects.create(asset=asset, person=self.pupil, issued_at=timezone.now())
+        self.login(self.teacher)
+
+    def test_the_class_page_and_the_list_follow_the_role(self):
+        page = self.client.get(reverse("class_detail", args=[self.group.pk])).content.decode()
+        self.assertNotIn("lena@schule.example", page)
+        self.assertNotIn("L7", page)
+        rows = self.client.get(reverse("api_persons"), {"entity": "pupil"}).json()
+        self.assertNotIn("device", rows[0])
+        self.assertNotIn("serial", rows[0])
+
+    def test_the_person_page_leaves_out_devices_and_guardians(self):
+        for block in ("devices", "cases", "guardians"):
+            with self.subTest(block=block):
+                self.assertEqual(self.client.get(reverse("person_block", args=[self.pupil.pk, block])).status_code, 403)
+
+    def test_it_still_sees_everything(self):
+        self.login(self.it)
+        page = self.client.get(reverse("class_detail", args=[self.group.pk])).content.decode()
+        self.assertIn("lena@schule.example", page)
+        self.assertIn("L7", page)

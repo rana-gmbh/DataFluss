@@ -66,7 +66,10 @@ def person_record(person, include_secrets=False):
     active_card = person.cards.filter(active=True).first()
     fields["kartennummer"] = active_card.code if active_card else ""
     labels["kartennummer"] = "Kartennummer"
-    assignments = list(person.assignments.select_related("asset"))
+    printer = get_current_user()
+    # Devices and support cases belong to the IT section: printed only for a role that may see them.
+    devices = printer is None or not getattr(printer, "is_authenticated", False) or printer.can("device.view")
+    assignments = list(person.assignments.select_related("asset")) if devices else []
     current = [a for a in assignments if a.returned_at is None]
     fields["geraet"] = ", ".join(a.asset.number for a in current)
     fields["seriennummer"] = ", ".join(a.asset.serial for a in current if a.asset.serial)
@@ -76,7 +79,7 @@ def person_record(person, include_secrets=False):
         "photo": data_uri(person.photo) if person.photo else "",
         "logins": _logins({"person": person}, {person.kind}, include_secrets),
         "devices": [[a.asset.number, a.asset.serial, _d(a.issued_at), _d(a.returned_at)] for a in assignments],
-        "cases": [[_d(c.date), c.description, c.status, c.replacement_number] for c in person.support_cases.all()],
+        "cases": [[_d(c.date), c.description, c.status, c.replacement_number] for c in person.support_cases.all()] if devices else [],
     }
 
 

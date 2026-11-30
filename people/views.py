@@ -58,6 +58,8 @@ def _grid_columns(entity, user):
             column.update(decimals=fieldtypes.decimals(fd), unit=fieldtypes.config(fd).get("unit", ""))
         columns.append(column)
     columns.insert(0, {"key": "photo_url", "title": _("Bild"), "type": "photo", "visible": True, "editable": False})
+    if not user.can("device.view"):
+        return columns  # devices and serial numbers belong to the IT section
     position = next((i for i, c in enumerate(columns) if c["key"] == "email"), len(columns))
     columns.insert(position + 1, {"key": "device", "title": _("Gerät"), "type": "text", "visible": True, "editable": False})
     columns.insert(position + 2, {"key": "serial", "title": _("Seriennummer"), "type": "text", "visible": entity == "pupil", "editable": False})
@@ -108,6 +110,7 @@ def person_rows(entity, scope="active", ids=None, user=None):
     elif scope == "archived":
         qs = qs.filter(archived=True)
     fields = [f for f in ms.fields_for(entity, user=user) if f.type != "secret"]
+    devices = user is None or user.can("device.view")
     rows = []
     for person in qs:
         row = {"id": str(person.pk), "name": person.display_name, "photo_url": person.thumb_url, "initials": person.initials, "archived": person.archived}
@@ -122,9 +125,10 @@ def person_rows(entity, scope="active", ids=None, user=None):
                 row[fd.key] = ", ".join(value)
             else:
                 row[fd.key] = value if value is not None else ""
-        assets = [a.asset for a in person.open_assignments]
-        row["device"] = ", ".join(a.number for a in assets)
-        row["serial"] = ", ".join(a.serial for a in assets if a.serial)
+        if devices:
+            assets = [a.asset for a in person.open_assignments]
+            row["device"] = ", ".join(a.number for a in assets)
+            row["serial"] = ", ".join(a.serial for a in assets if a.serial)
         rows.append(row)
     return rows
 
@@ -619,8 +623,14 @@ def class_detail(request, pk):
     members = group.members.filter(archived=False).prefetch_related(
         Prefetch("assignments", Assignment.objects.filter(returned_at__isnull=True).select_related("asset"), to_attr="open_assignments")
     )
+    from core import fieldrules
+
+    unseen = fieldrules.hidden(request.user, "pupil")
     return render(request, "people/class_detail.html", {
         "group": group, "members": members,
+        # The columns follow the role (core/fieldrules.py; devices only with device.view), as the pupil list does.
+        "show_email": "email" not in unseen, "show_school_type": "school_type" not in unseen,
+        "show_devices": request.user.can("device.view"),
         "print_templates": PrintTemplate.objects.filter(source__in=["pupil", "class"], archived=False),
         "active_nav": "classes",
     })

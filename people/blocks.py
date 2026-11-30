@@ -19,6 +19,8 @@ def enrollments(request, person):
 
 
 def guardians(request, person):
+    if not request.user.can("guardian.view"):
+        raise PermissionDenied  # the page leaves the block out (people/views.py)
     rows = []
     platforms = Platform.active_for(Platform.GUARDIAN)
     for link in person.guardianships.select_related("guardian"):
@@ -32,11 +34,15 @@ def guardians(request, person):
 
 
 def devices(request, person):
+    if not request.user.can("device.view"):
+        raise PermissionDenied
     assignments = list(person.assignments.select_related("asset", "asset__category"))
     return {"current": [a for a in assignments if a.returned_at is None], "past": [a for a in assignments if a.returned_at]}
 
 
 def cases(request, person):
+    if not request.user.can("device.view"):
+        raise PermissionDenied
     return {"cases": person.support_cases.select_related("asset")}
 
 
