@@ -11,7 +11,7 @@
 .shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 50px rgb(15 23 42 / .18); }
 .shot-hero { margin-top: 36px; }
 .home h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.015em; margin-top: 0; }
-.features, .showcase, .catalog, .download, .opensource { padding-top: 64px; }
+.features, .showcase, .catalog, .download, .opensource, .whatsnew { padding-top: 64px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
 .feature h3 { font-size: 16px; margin-bottom: 6px; } .feature p { margin: 0 0 10px; color: var(--ink-2); }
@@ -24,5 +24,14 @@ figcaption { margin-top: 8px; }
 .catalog .cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .download code { display: inline-block; background: var(--surface-2); padding: 4px 8px; border-radius: 6px; }
 .opensource { text-align: center; max-width: 760px; } .opensource p { color: var(--ink-2); font-size: 16px; }
-@media (max-width: 900px) { .grid3, .show, .catalog, .pair { grid-template-columns: 1fr; } .intro { padding-top: 32px; } }
+/* What is new in the current version */
+.whatsnew-head { max-width: 760px; margin-bottom: 36px; } .whatsnew-head p:not(.eyebrow) { color: var(--ink-2); font-size: 16px; }
+.whatsnew h3 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 10px; }
+.show-flip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .show-flip .show-text { order: 2; }
+.checks { list-style: none; padding: 0; margin: 0; color: var(--ink-2); font-size: 15px; }
+.checks li { position: relative; padding-left: 22px; margin-bottom: 8px; }
+.checks li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.ai { margin-bottom: 20px; } .feature h4 { font-size: 15px; margin: 0 0 6px; }
+.whatsnew-more { font-size: 15px; }
+@media (max-width: 900px) { .grid3, .show, .show-flip, .catalog, .pair { grid-template-columns: 1fr; } .show-flip .show-text { order: 0; } .intro { padding-top: 32px; } }
 .nav a.btn-primary { color: var(--accent-ink); }

@@ -20,6 +20,7 @@
   <div class="wrap top-row">
     <a class="brand" href="/"><img src="{% static 'web/logo.svg' %}" alt="" width="28" height="28"><span>DataFluss</span></a>
     <nav class="nav" aria-label="{% translate 'Hauptmenü' %}">
+      <a href="#neu">{% translate "Neu" %}</a>
       <a href="#funktionen">{% translate "Funktionen" %}</a>
       <a href="#beispiele">{% translate "Beispiele" %}</a>
       <a href="{{ catalog_url }}">{% translate "Vorlagen" %}</a>
@@ -42,15 +43,62 @@
     <figure class="shot shot-hero"><img src="{% static 'home/hero.webp' %}" alt="{% translate 'DataFluss mit der Schulverwaltung: die Schülerliste' %}" width="1600" height="1072"></figure>
   </section>
 
+  <section id="neu" class="wrap whatsnew">
+    <div class="whatsnew-head">
+      <p class="eyebrow">{% translate "Neu in Version 1.5" %}</p>
+      <h2>{% translate "Ein eigenes Wiki, Datenbanken als Website und KI, wenn Sie wollen" %}</h2>
+      <p>{% translate "DataFluss 1.5 bringt eine Wiki-Vorlage mit Artikeln aus Wikipedia, veröffentlicht Datenbanken als statische Websites, etwa auf Vercel oder GitHub Pages, und hilft auf Wunsch mit KI beim Gestalten und Füllen. Die KI ist aus, bis Sie sie einschalten." %}</p>
+    </div>
+    <div class="show">
+      <div class="show-text">
+        <p class="eyebrow">{% translate "Vorlage" %}</p>
+        <h3>{% translate "Persönliches Wiki mit Wikipedia-Import" %}</h3>
+        <ul class="checks">
+          <li>{% translate "Artikel aus Wikipedia übernehmen und aktualisieren, in 14 Sprachen – mit Text, Hauptbild, Fotos und den Lizenzangaben." %}</li>
+          <li>{% translate "Formatierter Text mit fett, kursiv, Links und [[Titel]]-Verweisen zwischen Artikeln." %}</li>
+          <li>{% translate "Bilder, Dokumente, Weblinks, Notizen und Quellen zu jedem Artikel." %}</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="{% static 'home/wiki.webp' %}" alt="{% translate 'Die Vorlage Persönliches Wiki: aus Wikipedia übernommene Artikel als Galerie' %}" width="1600" height="1088" loading="lazy">
+        <figcaption class="muted small">{% translate "Artikel und Bilder aus Wikipedia; Lizenz und Urheber stehen im jeweiligen Artikel." %}</figcaption></figure>
+    </div>
+    <div class="show show-flip">
+      <div class="show-text">
+        <p class="eyebrow">{% translate "Veröffentlichen" %}</p>
+        <h3>{% translate "Datenbanken als statische Website" %}</h3>
+        <ul class="checks">
+          <li>{% translate "Ausgewählte Tabellen werden zu einer schnellen Website mit Galerie, Datensatzseiten und Suche – nur zum Lesen." %}</li>
+          <li>{% translate "Online stellen, wo Sie möchten: Vercel, GitHub Pages, Netlify, S3, SFTP, WebDAV, FTP oder Ihr DataFluss-Server." %}</li>
+          <li>{% translate "Beim nächsten Veröffentlichen gehen nur geänderte Dateien hoch." %}</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="{% static 'home/published-site.webp' %}" alt="{% translate 'Eine als Website auf Vercel veröffentlichte Filmdatenbank: die Seite eines Films mit Poster, Besetzung und Sichtungen' %}" width="1600" height="1228" loading="lazy">
+        <figcaption class="muted small">{% translate "Daten und Bilder von TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB." %}</figcaption></figure>
+    </div>
+    <div class="ai">
+      <p class="eyebrow">{% translate "KI, nur wenn Sie wollen" %}</p>
+      <h3>{% translate "Tabellen gestalten und füllen mit KI" %}</h3>
+      <div class="grid3">
+        <div class="feature"><h4>{% translate "Mit Claude, ChatGPT und Co." %}</h4><p>{% translate "Über den MCP-Server arbeiten Claude Desktop, Claude Code, Codex und andere mit Ihrer Datenbank – mit Ihrem bestehenden Abo, in der App des Anbieters." %}</p></div>
+        <div class="feature"><h4>{% translate "Assistent in DataFluss" %}</h4><p>{% translate "Mit eigenem Schlüssel für Anthropic oder OpenAI oder einem lokalen Modell, bei dem nichts den Computer verlässt. Gespeichert wird erst, wenn Sie „Anwenden“ drücken." %}</p></div>
+        <div class="feature"><h4>{% translate "Sie behalten die Kontrolle" %}</h4><p>{% translate "Aus, bis Sie sie pro Datenbank einschalten. Datensätze nur mit einem zweiten Schalter, nie Passwörter. Jede Änderung der KI lässt sich rückgängig machen." %}</p></div>
+      </div>
+    </div>
+    <p class="whatsnew-more muted">{% translate "Außerdem: Anmeldung in zwei Schritten ist jetzt wählbar, Bilder öffnen sich in der Fotoansicht." %} <a href="{{ releases }}/tag/v1.5.0">{% translate "Alle Änderungen in den Versionshinweisen" %}</a> · <a href="{{ repository }}/blob/main/docs/ai.md">{% translate "Anleitung zur KI" %}</a></p>
+  </section>
+
   <section id="funktionen" class="wrap features">
     <h2>{% translate "Was DataFluss kann" %}</h2>
     <div class="grid3">
       <div class="feature"><h3>{% translate "Funktioniert offline" %}</h3><p>{% translate "Jede Datenbank liegt verschlüsselt auf Ihrem Mac oder PC. Arbeiten geht auch ohne Internet." %}</p></div>
       <div class="feature"><h3>{% translate "Gleicht ab, wenn Sie wollen" %}</h3><p>{% translate "Mit einem DataFluss-Server verbunden, fließen Änderungen in beide Richtungen – auch nach Tagen ohne Verbindung." %}</p></div>
       <div class="feature"><h3>{% translate "Eigene Tabellen" %}</h3><p>{% translate "Felder, Verknüpfungen, Berechnungen, Datensatzseiten und Drucke selbst gestalten – ohne eine Zeile Code." %}</p></div>
-      <div class="feature"><h3>{% translate "Fertige Vorlagen" %}</h3><p>{% translate "Schulverwaltung, Filme & Serien, Bibliothek, Termine, Inventar – und Vorlagen, die andere teilen." %}</p></div>
+      <div class="feature"><h3>{% translate "Fertige Vorlagen" %}</h3><p>{% translate "Schulverwaltung, Filme & Serien, Persönliches Wiki, Bibliothek, Termine, Inventar – und Vorlagen, die andere teilen." %}</p></div>
       <div class="feature"><h3>{% translate "Druckt gut" %}</h3><p>{% translate "Ausweise, Listen und Briefe im Designer gestalten und als PDF drucken." %}</p></div>
       <div class="feature"><h3>{% translate "Rollen und Rechte" %}</h3><p>{% translate "Wer was sehen und ändern darf, bis hinunter zu einzelnen Feldern – mit Verlauf jeder Änderung." %}</p></div>
+      <div class="feature"><h3>{% translate "Als Website veröffentlichen" %}</h3><p>{% translate "Ausgewählte Tabellen als statische Website auf Vercel, GitHub Pages, Netlify oder dem eigenen Server." %}</p></div>
+      <div class="feature"><h3>{% translate "Wiki und formatierter Text" %}</h3><p>{% translate "Fett, kursiv, Links und Verweise zwischen Datensätzen – und Artikel direkt aus Wikipedia." %}</p></div>
+      <div class="feature"><h3>{% translate "KI auf Wunsch" %}</h3><p>{% translate "Claude, ChatGPT oder ein lokales Modell helfen beim Gestalten und Füllen – ausgeschaltet, bis Sie es wollen." %}</p></div>
     </div>
   </section>
 
