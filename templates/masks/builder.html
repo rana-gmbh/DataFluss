@@ -5,7 +5,7 @@
 {{ config|json_script:"builder-config" }}
 <div class="flex flex-wrap items-center gap-2 mb-4">
   <a class="btn btn-ghost btn-icon" href="{% if mask.table_id %}{% url 'table_settings' mask.table.key %}?tab=seite{% else %}{% url 'mask_list' %}{% endif %}" aria-label="{% translate 'Zurück' %}"><svg class="icon rotate-180"><use href="{% static 'img/icons.svg' %}#chevron"></use></svg></a>
-  <div class="flex-1 min-w-40"><h1 class="page-title flex items-center gap-1">{{ mask.display_name }}<button type="button" class="btn btn-ghost btn-sm btn-icon" id="builder-rename" title="{% translate 'Maske umbenennen' %}" aria-label="{% translate 'Maske umbenennen' %}">{% icon 'pen' 'text-[14px]' %}</button></h1><p class="muted text-[12px]" id="builder-status"></p></div>
+  <div class="flex-1 min-w-40"><h1 class="page-title flex items-center gap-1">{{ mask.display_name }}<button type="button" class="btn btn-ghost btn-sm btn-icon" id="builder-rename" title="{% translate 'Datensatzseite umbenennen' %}" aria-label="{% translate 'Datensatzseite umbenennen' %}">{% icon 'pen' 'text-[14px]' %}</button></h1><p class="muted text-[12px]" id="builder-status"></p></div>
   <button class="btn" id="builder-undo" disabled>{% icon 'undo' %}{% translate "Rückgängig" %}</button>
   <button class="btn" id="builder-preview">{% icon 'eye' %}{% translate "Vorschau" %}</button>
   <button class="btn" id="builder-save">{% icon 'save' %}{% translate "Entwurf speichern" %}</button>
@@ -29,7 +29,7 @@
     <details class="mt-4 pt-3 border-t" style="border-color: var(--line)"><summary class="section-title cursor-pointer">{% translate "Versionen" %}</summary>
       <div class="mt-2 space-y-1">{% for v in versions %}<form method="post" action="{% url 'mask_action' mask.pk %}" class="flex items-center gap-2 text-[12.5px]">{% csrf_token %}<span class="flex-1">{% blocktranslate trimmed with number=v.number %}Version {{ number }}{% endblocktranslate %} <span class="muted">{{ v.created_at|date:"d.m.Y" }}</span></span>{% if v.status == 'published' %}<span class="badge badge-ok">{% translate "Aktiv" %}</span>{% elif v.status == 'draft' %}<span class="badge badge-warn">{% translate "Entwurf" %}</span>{% else %}<input type="hidden" name="action" value="restore"><input type="hidden" name="number" value="{{ v.number }}"><button class="btn btn-sm" data-confirm="{% blocktranslate trimmed with number=v.number %}Version {{ number }} wieder aktivieren?{% endblocktranslate %}">{% translate "Aktivieren" %}</button>{% endif %}</form>{% endfor %}</div>
       {% if mask.draft %}<form method="post" action="{% url 'mask_action' mask.pk %}" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="discard"><button class="btn btn-sm w-full" data-confirm="{% translate 'Entwurf verwerfen?' %}">{% translate "Entwurf verwerfen" %}</button></form>{% endif %}
-      {% if not mask.is_default %}<form method="post" action="{% url 'mask_action' mask.pk %}" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="delete"><button class="btn btn-sm btn-danger w-full" data-confirm="{% translate 'Maske löschen?' %}">{% translate "Maske löschen" %}</button></form>{% endif %}
+      {% if not mask.is_default %}<form method="post" action="{% url 'mask_action' mask.pk %}" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="delete"><button class="btn btn-sm btn-danger w-full" data-confirm="{% translate 'Datensatzseite löschen?' %}">{% translate "Datensatzseite löschen" %}</button></form>{% endif %}
     </details>
   </aside>
 </div>

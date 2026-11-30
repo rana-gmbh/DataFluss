@@ -60,7 +60,7 @@ for _capability in ("pupil.view", "pupil.edit", "pupil.archive", "staff.view", "
     CAPABILITY_MODULES.setdefault(_capability, "schulverwaltung")
 
 ROLE_SUMMARY = [
-    (IT, _("Voller Zugriff, inklusive Masken, Vorlagen, Benutzer und Export von Passwörtern.")),
+    (IT, _("Voller Zugriff, inklusive Datensatzseiten, Vorlagen, Benutzer und Export von Passwörtern.")),
     (SEK, _("Stammdaten pflegen, Passwörter anzeigen und Zugangsblätter drucken.")),
     (SL, _("Daten und Berichte lesen, keine Passwörter.")),
 ]

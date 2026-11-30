@@ -155,10 +155,10 @@ def mask_save(request, pk):
     payload = json.loads(request.body or b"{}")
     tree = _clean_tree(payload.get("tree") or {}, _blocks_of(mask))
     if not tree["tabs"]:
-        return JsonResponse({"error": _("Eine Maske braucht mindestens einen Reiter.")}, status=422)
+        return JsonResponse({"error": _("Eine Datensatzseite braucht mindestens einen Reiter.")}, status=422)
     if payload.get("publish"):
         version = ms.publish_tree(mask, tree, request.user)
-        audit.log("mask", f"Maske veröffentlicht: {mask.name} (Version {version.number})", request=request, target=mask.pk)
+        audit.log("mask", f"Datensatzseite veröffentlicht: {mask.name} (Version {version.number})", request=request, target=mask.pk)
         return JsonResponse({"ok": True, "published": version.number})
     draft = mask.draft
     if draft:
@@ -236,7 +236,7 @@ def field_list(request):
                 request.POST.get("required"), request.POST.get("help_text"), request.POST.get("in_grid"),
             )
             audit.log("field", f"Feld angelegt: {fd.label}", request=request)
-            messages.success(request, _("%(field)s wurde angelegt. Ziehen Sie das Feld jetzt in eine Maske.") % {"field": fd.display_label})
+            messages.success(request, _("%(field)s wurde angelegt. Ziehen Sie das Feld jetzt auf eine Datensatzseite.") % {"field": fd.display_label})
             return redirect(f"/einstellungen/felder/?bereich={fd.entity}")
         except ValidationError as exc:
             error = " ".join(exc.messages)

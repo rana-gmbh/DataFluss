@@ -80,7 +80,7 @@ PLATFORM_AREAS = [
     ]),
     Area("admin", _("Verwaltung"), ADMIN, extras=[
         Extra("admin.fields", _("Felder anlegen und ändern"), _("Eigene Felder für Schüler und Personal."), ("admin.fields",), needs=""),
-        Extra("admin.masks", _("Masken gestalten"), _("Masken für Schüler und Personal."), ("admin.masks",), needs=""),
+        Extra("admin.masks", _("Datensatzseiten gestalten"), _("Datensatzseiten für Schüler und Personal."), ("admin.masks",), needs=""),
         Extra("admin.users", _("Benutzer und Rollen"), _("Konten anlegen und Rollen festlegen."), ("admin.users",), needs=""),
         Extra("admin.school", _("Schule oder Organisation"), _("Name, Logo und Sprachen."), ("admin.school",), needs=""),
         Extra("admin.update", _("Aktualisierung"), _("Neue Versionen einspielen."), ("admin.update",), needs=""),

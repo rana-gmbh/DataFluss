@@ -8,7 +8,7 @@
       <label class="flex items-center gap-2 text-[13px]" lang="{{ code }}"><input type="radio" name="language" value="{{ code }}" {% if code == ui_language %}checked{% endif %} class="accent-[var(--accent)]">{{ name }}</label>{% endfor %}</div>
   </fieldset>
   {% if ui_single_language %}<input type="hidden" name="name_scope" value="{{ current_scope }}">{% else %}
-  <fieldset><legend class="label">{% translate "Felder, Auswahlwerte und Masken umbenennen" %}</legend>
+  <fieldset><legend class="label">{% translate "Felder, Auswahlwerte und Datensatzseiten umbenennen" %}</legend>
     <p class="muted text-[12px] mb-2">{% translate "Namen behalten die Sprache, in der sie eingegeben wurden, bis jemand sie für eine Sprache umbenennt." %}</p>
     <div class="space-y-1.5">
       <label class="flex items-center gap-2 text-[13px]"><input type="radio" name="name_scope" value="" {% if not current_scope %}checked{% endif %} class="accent-[var(--accent)]">{% translate "Jedes Mal fragen" %}</label>

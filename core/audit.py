@@ -11,7 +11,7 @@ LABELS = {
     "ai": _("KI"), "attachment": _("Datei gelöscht"), "backup": _("Sicherung"), "bulk": _("Sammelaktion"), "card": _("Karte"), "card_lookup": _("Kartensuche"),
     "credential": _("Zugang"), "daz": _("DaZ"), "daz_pdf": _("DaZ-PDF"), "device": _("Gerät"), "download": _("Datei geöffnet"), "export": _("Export"),
     "export_secrets": _("Export mit Passwörtern"), "field": _("Feld"), "import": _("Import"), "kiga": _("Kindergarten"), "kiga_pdf": _("Kindergarten-PDF"),
-    "login": _("Anmeldung"), "login_failed": _("Anmeldung fehlgeschlagen"), "logout": _("Abmeldung"), "mask": _("Maske"),
+    "login": _("Anmeldung"), "login_failed": _("Anmeldung fehlgeschlagen"), "logout": _("Abmeldung"), "mask": _("Datensatzseite"),
     "password_changed": _("Passwort geändert"), "password_reset": _("Passwort neu erzeugt"), "person_created": _("Person angelegt"),
     "platform": _("Plattform"), "print": _("Druck"), "reveal": _("Passwort angezeigt"), "rollover": _("Schuljahreswechsel"),
     "server_error": _("Serverfehler"), "settings": _("Einstellungen"), "teaching": _("Unterricht"), "template": _("Druckvorlage"), "update": _("Aktualisierung"),

@@ -19,7 +19,7 @@ each role on its own later. Its settings have four tabs:
 - **Felder:** add fields, drag them into order, open one to edit it. While a field's name is typed, the
   type is guessed from it ("E-Mail", "Geburtsdatum", "Preis", "Bemerkung", "Bezahlt?"); a name like another
   table's ("Buch" for "Bücher") or like pupils, staff or devices proposes a link to it.
-- **Datensatzseite:** arrange the record page in the mask designer (see below).
+- **Datensatzseite:** arrange the record page in the designer (see below).
 - **Rechte:** for every role: no access, read or edit. IT always has full access.
 - **Allgemein:** name, description, icon, whether it shows in the sidebar, and which field gives a
   record its title.
@@ -100,7 +100,7 @@ is left. The bar above offers **Weiterer Datensatz** for entering several in a r
 which removes a record that was never filled in (one with values goes to the bin). Records can be put in
 the bin from their page or from the list; the bin brings back one or all.
 
-Without any design, a record page shows all fields. **Datensatzseite → Im Maskendesigner gestalten**
+Without any design, a record page shows all fields. **Datensatzseite → Datensatzseite gestalten**
 opens the same designer as for pupils: tabs, sections, widths, notes, conditions ("show if") and the
 history block. Fields a page does not place still appear at the bottom under "Weitere Felder", so a new
 field is never invisible.

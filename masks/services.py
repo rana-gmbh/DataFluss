@@ -239,7 +239,7 @@ def usage_of(entity, key):
     found = []
     for version in MaskVersion.objects.filter(mask__entity=entity, status=MaskVersion.PUBLISHED).select_related("mask"):
         if f'"{key}"' in str(version.tree).replace("'", '"'):
-            found.append((_("Maske"), version.mask.display_name))
+            found.append((_("Datensatzseite"), version.mask.display_name))
     for template in PrintTemplate.objects.filter(source__in=[entity, "class"], archived=False):
         if key in str(template.tree) or key in template.code_html:
             found.append((_("Bericht"), template.name))

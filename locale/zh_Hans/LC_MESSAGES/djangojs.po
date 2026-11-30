@@ -245,17 +245,17 @@ msgstr "值"
 msgid "Nicht gespeichert"
 msgstr "未保存"
 
-msgid "Veröffentlicht. Die Maske ist jetzt aktiv."
-msgstr "已发布。表单布局现已生效。"
+msgid "Veröffentlicht. Die Datensatzseite ist jetzt aktiv."
+msgstr "已发布。记录页面现已生效。"
 
-msgid "Maske veröffentlichen? Alle Benutzer sehen sie sofort."
-msgstr "发布表单布局？所有用户将立即看到。"
+msgid "Datensatzseite veröffentlichen? Alle Benutzer sehen sie sofort."
+msgstr "发布记录页面？所有用户将立即看到。"
 
 msgid "Vorschau nicht möglich"
 msgstr "无法预览"
 
-msgid "%(field)s angelegt. Jetzt in die Maske ziehen."
-msgstr "已创建 %(field)s。现在请将其拖入表单布局。"
+msgid "%(field)s angelegt. Jetzt auf die Datensatzseite ziehen."
+msgstr "已创建 %(field)s。现在请将其拖到记录页面。"
 
 msgid "Abschnitt %(n)s"
 msgstr "分区 %(n)s"
@@ -298,8 +298,8 @@ msgstr "复制字段"
 msgid "Duplizieren"
 msgstr "复制"
 
-msgid "Aus der Maske entfernen"
-msgstr "从表单布局中移除"
+msgid "Von der Datensatzseite entfernen"
+msgstr "从记录页面中移除"
 
 msgid "Umbenennen"
 msgstr "重命名"
@@ -346,8 +346,8 @@ msgstr "插入到"
 msgid "schon platziert"
 msgstr "已在布局中"
 
-msgid "Name der Maske"
-msgstr "表单布局名称"
+msgid "Name der Datensatzseite"
+msgstr "记录页面名称"
 
 msgid "Synchronisation …"
 msgstr "同步 …"
@@ -728,11 +728,11 @@ msgstr "设计"
 msgid "Umbenennen …"
 msgstr "重命名 …"
 
-msgid "Maske löschen"
-msgstr "删除表单布局"
+msgid "Datensatzseite löschen"
+msgstr "删除记录页面"
 
-msgid "Maske löschen?"
-msgstr "删除表单布局？"
+msgid "Datensatzseite löschen?"
+msgstr "删除记录页面？"
 
 msgid "Nur für %(language)s"
 msgstr "仅限 %(language)s"

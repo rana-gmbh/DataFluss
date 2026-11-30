@@ -256,13 +256,13 @@
     const body = await res.json().catch(() => ({}));
     if (!res.ok) return App.toast(body.error || gettext("Nicht gespeichert"));
     dirty = false;
-    if (publish) { cfg.published = body.published; cfg.isDraft = false; App.toast(gettext("Veröffentlicht. Die Maske ist jetzt aktiv.")); }
+    if (publish) { cfg.published = body.published; cfg.isDraft = false; App.toast(gettext("Veröffentlicht. Die Datensatzseite ist jetzt aktiv.")); }
     else { cfg.isDraft = true; App.toast(gettext("Entwurf gespeichert")); }
     status();
   }
 
   $("builder-save").addEventListener("click", () => save(false));
-  $("builder-publish").addEventListener("click", () => { if (confirm(gettext("Maske veröffentlichen? Alle Benutzer sehen sie sofort."))) save(true); });
+  $("builder-publish").addEventListener("click", () => { if (confirm(gettext("Datensatzseite veröffentlichen? Alle Benutzer sehen sie sofort."))) save(true); });
   $("builder-undo").addEventListener("click", () => {
     if (!history.length) return;
     tree = JSON.parse(history.pop());
@@ -306,7 +306,7 @@
     cfg.fields.push(body);
     dialog.close();
     render();
-    App.toast(interpolate(gettext("%(field)s angelegt. Jetzt in die Maske ziehen."), { field: body.label }, true));
+    App.toast(interpolate(gettext("%(field)s angelegt. Jetzt auf die Datensatzseite ziehen."), { field: body.label }, true));
   });
 
   // Right-click menus: what the buttons and drag and drop do, plus moving and duplicating
@@ -363,7 +363,7 @@
       !isField && item.type !== "field" && { label: gettext("Duplizieren"), icon: "copyplus", run: () => { checkpoint(); section.items.splice(index + 1, 0, JSON.parse(JSON.stringify(item))); render(); } },
       isField && editField(item.field),
       "-",
-      { label: gettext("Aus der Maske entfernen"), icon: "x", danger: true, run: () => { checkpoint(); section.items.splice(index, 1); selected = null; render(); } },
+      { label: gettext("Von der Datensatzseite entfernen"), icon: "x", danger: true, run: () => { checkpoint(); section.items.splice(index, 1); selected = null; render(); } },
     ];
   });
 
@@ -428,7 +428,7 @@
   if (renameMask) renameMask.addEventListener("click", async () => {
     if (dirty) await save(false); // the page reloads after renaming
     if (dirty) return;
-    Names.renameAndPost(`/einstellungen/masken/${cfg.id}/aktion/`, cfg.name, cfg.hasNames, { action: "rename" }, gettext("Name der Maske"));
+    Names.renameAndPost(`/einstellungen/masken/${cfg.id}/aktion/`, cfg.name, cfg.hasNames, { action: "rename" }, gettext("Name der Datensatzseite"));
   });
 
   render();

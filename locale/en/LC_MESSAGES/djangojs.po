@@ -248,17 +248,17 @@ msgstr "Value"
 msgid "Nicht gespeichert"
 msgstr "Not saved"
 
-msgid "Veröffentlicht. Die Maske ist jetzt aktiv."
-msgstr "Published. The layout is now live."
+msgid "Veröffentlicht. Die Datensatzseite ist jetzt aktiv."
+msgstr "Published. The record page is now live."
 
-msgid "Maske veröffentlichen? Alle Benutzer sehen sie sofort."
-msgstr "Publish the layout? All users will see it immediately."
+msgid "Datensatzseite veröffentlichen? Alle Benutzer sehen sie sofort."
+msgstr "Publish the record page? All users will see it immediately."
 
 msgid "Vorschau nicht möglich"
 msgstr "Preview not available"
 
-msgid "%(field)s angelegt. Jetzt in die Maske ziehen."
-msgstr "%(field)s created. Now drag it into the layout."
+msgid "%(field)s angelegt. Jetzt auf die Datensatzseite ziehen."
+msgstr "%(field)s created. Now drag it onto the record page."
 
 msgid "Abschnitt %(n)s"
 msgstr "Section %(n)s"
@@ -303,8 +303,8 @@ msgstr "Duplicate field"
 msgid "Duplizieren"
 msgstr "Duplicate"
 
-msgid "Aus der Maske entfernen"
-msgstr "Remove from layout"
+msgid "Von der Datensatzseite entfernen"
+msgstr "Remove from the record page"
 
 msgid "Umbenennen"
 msgstr "Rename"
@@ -351,8 +351,8 @@ msgstr "Insert into"
 msgid "schon platziert"
 msgstr "already placed"
 
-msgid "Name der Maske"
-msgstr "Layout name"
+msgid "Name der Datensatzseite"
+msgstr "Record page name"
 
 msgid "Synchronisation …"
 msgstr "Sync …"
@@ -745,11 +745,11 @@ msgstr "Design"
 msgid "Umbenennen …"
 msgstr "Rename …"
 
-msgid "Maske löschen"
-msgstr "Delete layout"
+msgid "Datensatzseite löschen"
+msgstr "Delete record page"
 
-msgid "Maske löschen?"
-msgstr "Delete the layout?"
+msgid "Datensatzseite löschen?"
+msgstr "Delete the record page?"
 
 msgid "Nur für %(language)s"
 msgstr "Only for %(language)s"
