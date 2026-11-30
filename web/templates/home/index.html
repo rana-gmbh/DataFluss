@@ -43,7 +43,7 @@
       {% if release.windows %}<a class="btn btn-lg" href="{{ release.windows }}">{% translate "Für Windows laden" %}</a>{% endif %}
       {% if not release.mac and not release.windows %}<a class="btn btn-primary btn-lg" href="{{ releases }}/latest">{% translate "Herunterladen" %}</a>{% endif %}
     </div>
-    <p class="muted small">{% if release.version %}{% blocktranslate with v=release.version %}Version {{ v }}{% endblocktranslate %}{% if release.date %} · {{ release.date }}{% endif %} · {% endif %}{% translate "kostenlos und Open Source (AGPL-3.0)" %} · {% translate "macOS (Apple silicon) und Windows 10/11" %}</p>
+    <p class="muted small">{% if release.version %}{% blocktranslate with v=release.version %}Version {{ v }}{% endblocktranslate %}{% if release.day %} · {{ release.day|date:"DATE_FORMAT" }}{% endif %} · {% endif %}{% translate "kostenlos und Open Source (AGPL-3.0)" %} · {% translate "macOS (Apple silicon) und Windows 10/11" %}</p>
     <figure class="shot shot-hero"><img src="{% static 'home/hero.webp' %}" alt="{% translate 'DataFluss mit der Schulverwaltung: die Schülerliste' %}" width="1600" height="1072"></figure>
   </section>
 

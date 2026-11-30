@@ -8,6 +8,6 @@
     <a class="btn btn-sm" href="{% url 'template_new_version' t.key %}">{% translate "Neue Version" %}</a>
     <form method="post" action="{% url 'template_withdraw' t.key %}">{% csrf_token %}{% if t.blocked %}<span class="badge badge-warn">{% translate "vom Prüfer gesperrt" %}</span>{% elif t.withdrawn %}<button class="btn btn-sm" name="action" value="restore">{% translate "Wieder zeigen" %}</button>{% else %}<button class="btn btn-sm btn-ghost" data-confirm="{% translate 'Die Vorlage nicht mehr zeigen?' %}">{% translate "Zurückziehen" %}</button>{% endif %}</form></div></div>
   {% if t.listed %}<p class="small">{% stars t.rating "sm" %} {{ t.rating|comma }} ({{ t.ratings }}) · {% blocktranslate count n=t.downloads %}{{ n }} Download{% plural %}{{ n }} Downloads{% endblocktranslate %}</p>{% endif %}
-  <table class="fields"><tbody>{% for v in t.versions.all %}<tr><td>{% blocktranslate with n=v.number %}Version {{ n }}{% endblocktranslate %}</td><td>{{ v.get_status_display }}</td><td class="muted">{{ v.created|date:"j. n. Y" }}</td><td class="muted">{{ v.decision }}</td></tr>{% endfor %}</tbody></table>
+  <table class="fields"><tbody>{% for v in t.versions.all %}<tr><td>{% blocktranslate with n=v.number %}Version {{ n }}{% endblocktranslate %}</td><td>{{ v.get_status_display }}</td><td class="muted">{{ v.created|date:"SHORT_DATE_FORMAT" }}</td><td class="muted">{{ v.decision }}</td></tr>{% endfor %}</tbody></table>
 </section>{% empty %}<div class="empty"><p>{% translate "Sie haben noch keine Vorlage geteilt." %}</p></div>{% endfor %}
 {% endblock %}

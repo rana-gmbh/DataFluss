@@ -29,7 +29,7 @@
     <form method="post" action="{% url 'sites_action' %}" class="row">{% csrf_token %}<input type="hidden" name="site" value="{{ r.site.pk }}">
       <button class="btn btn-sm" name="action" value="token" data-confirm="{% translate 'Einen neuen Token erstellen? Der alte gilt danach nicht mehr.' %}">{% translate "Neuer Token" %}</button>
       <button class="btn btn-sm btn-ghost" name="action" value="delete" data-confirm="{% translate 'Diese Website mit allen Dateien löschen?' %}">{% translate "Löschen" %}</button></form></div>
-  <p class="muted small">{{ r.used|filesizeformat }} · {% translate "seit" %} {{ r.site.created|date:"j. n. Y" }}{% if r.site.disabled_reason %} · {{ r.site.disabled_reason }}{% endif %}</p>
+  <p class="muted small">{{ r.used|filesizeformat }} · {% translate "seit" %} {{ r.site.created|date:"SHORT_DATE_FORMAT" }}{% if r.site.disabled_reason %} · {{ r.site.disabled_reason }}{% endif %}</p>
 </section>{% empty %}<p class="muted">{% translate "Noch keine Website." %}</p>{% endfor %}
 {% if rows|length < limit %}<form method="post" action="{% url 'sites_action' %}" class="panel form">{% csrf_token %}<input type="hidden" name="action" value="create">
   <label class="strong" for="site-name">{% translate "Neue Website" %}</label><input id="site-name" class="input" name="name" maxlength="100" required placeholder="{% translate 'z. B. Filmclub Lindenhof' %}">

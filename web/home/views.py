@@ -8,12 +8,22 @@ from katalog.views import listed
 from . import github
 
 
+def _day(text):
+    """The release's day from GitHub's ISO date, for the page's own date format (30. November 2026)."""
+    from datetime import date
+
+    try:
+        return date.fromisoformat(str(text or "")[:10])
+    except ValueError:
+        return None
+
+
 def index(request):
     templates = list(listed().order_by("-official", "-rating", "-downloads")[:3])
     for t in templates:  # pages of the template site, whose URLs this host does not have
         t.page_url = settings.SITE_URL + reverse("template_detail", args=[t.key], urlconf="datafluss_web.urls")
     return render(request, "home/index.html", {
-        "release": github.latest(), "releases": github.RELEASES, "repository": f"https://github.com/{github.REPOSITORY}",
+        "release": {**(release := github.latest() or {}), "day": _day(release.get("date"))}, "releases": github.RELEASES, "repository": f"https://github.com/{github.REPOSITORY}",
         "templates": templates, "catalog_url": settings.SITE_URL, "sites_url": settings.SITES_URL, "home_url": settings.HOME_URL,
     })
 

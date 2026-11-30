@@ -10,7 +10,7 @@
 {% empty %}<p class="muted">{% translate "Keine Anträge." %}</p>{% endfor %}
 
 <h2>{% translate "Meldungen" %} <span class="muted">({{ reports|length }})</span></h2>
-{% for m in reports %}<div class="panel"><p><b>{{ m.site.name }}</b> <span class="muted small">/{{ m.site.slug }}/ · {{ m.site.owner.email }}</span></p><p class="muted">{{ m.reason }} – {{ m.reporter.email|default:"?" }}, {{ m.created|date:"j. n. Y" }}</p>
+{% for m in reports %}<div class="panel"><p><b>{{ m.site.name }}</b> <span class="muted small">/{{ m.site.slug }}/ · {{ m.site.owner.email }}</span></p><p class="muted">{{ m.reason }} – {{ m.reporter.email|default:"?" }}, {{ m.created|date:"SHORT_DATE_FORMAT" }}</p>
   <form method="post" action="{% url 'sites_switch' m.site.pk %}" class="row">{% csrf_token %}<input class="input" name="note" placeholder="{% translate 'Grund (sieht das Konto)' %}">
     <button class="btn btn-sm" name="action" value="off">{% translate "Website abschalten" %}</button><button class="btn btn-sm btn-ghost" name="action" value="done">{% translate "Erledigt, nichts zu tun" %}</button></form>
   <form method="post" action="{% url 'sites_decide' m.site.owner.site_access.pk %}" class="row">{% csrf_token %}<input type="hidden" name="note" value="{% translate 'Gesperrt nach einer Meldung.' %}">
