@@ -72,6 +72,23 @@ import, and changes sent from a connected computer.
   own (and never IT), not change one's own role, and not change accounts that may do more.
 - Every change is in the protocol.
 
+## Connected computers and the vault key
+
+A computer connected to a server gets only the records its user's role may see, with hidden fields left out
+and secret values masked. It does, however, receive the server's **vault key**, whatever the role: the key that
+encrypts vault passwords, secret fields, two-factor secrets and stored API keys. The computer needs it to check
+its user's two-factor code without a connection and to read the secrets the role may see.
+
+What that means in practice:
+
+- A role without vault rights never receives other people's secrets, so the key alone opens nothing on that
+  computer. It matters only together with a second leak, such as an old backup or a database dump of the
+  server found on the same computer.
+- Each computer's database is itself encrypted, with its key in the system's keychain (macOS) or credential
+  manager (Windows).
+- When a computer is lost, disconnect it under **Einstellungen → Synchronisation → Verbundene Computer**; if a server backup could
+  have been on it too, change the vault passwords stored there.
+
 ## For module authors
 
 A module adds its rights to the editor with `modules.add_area(key, title, section, read=[…], edit=[…],

@@ -71,6 +71,22 @@ class HomeTests(TestCase):
         self.assertContains(page, "share.jpg")
         self.assertContains(page, 'property="og:image:type" content="image/jpeg"')
 
+    def test_the_english_page_has_its_own_address(self):
+        with mock.patch.object(github, "_fetch", return_value=RELEASE):
+            english = self.get("/en/", HTTP_ACCEPT_LANGUAGE="de")
+            german = self.get("/", HTTP_ACCEPT_LANGUAGE="de")
+        self.assertContains(english, "Your own database.")
+        self.assertEqual(english["Content-Language"], "en")
+        self.assertContains(english, 'rel="canonical" href="http://datafluss.localhost:8140/en/"')
+        self.assertContains(german, 'rel="canonical" href="http://datafluss.localhost:8140/"')
+        for page in (english, german):
+            self.assertContains(page, 'hreflang="en" href="http://datafluss.localhost:8140/en/"')
+            self.assertContains(page, 'hreflang="x-default" href="http://datafluss.localhost:8140/"')
+        self.assertContains(german, "/sprache/en/?next=/en/")
+        sitemap = self.get("/sitemap.xml").content.decode()
+        self.assertIn("<loc>http://datafluss.localhost:8140/en/</loc>", sitemap)
+        self.assertIn('hreflang="de"', sitemap)
+
     def test_www_redirects_and_the_catalog_urls_stay_on_their_host(self):
         answer = self.client.get("/vorlagen/x/", HTTP_HOST="www." + HOST)
         self.assertEqual((answer.status_code, answer["Location"]), (301, "http://datafluss.localhost:8140/vorlagen/x/"))

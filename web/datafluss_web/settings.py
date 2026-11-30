@@ -29,7 +29,7 @@ ALLOWED_HOSTS = [h for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h]
                                                                                      "www." + (urlparse(HOME_URL).hostname or ""),
                                                                                      "127.0.0.1", "localhost"]
 CSRF_TRUSTED_ORIGINS = [SITE_URL]
-# Behind Coolify's proxy the client's address is the first one in X-Forwarded-For (konten/limits.py).
+# Behind Coolify's proxy the client's address is the last one in X-Forwarded-For (konten/limits.py).
 TRUST_PROXY = env_bool("TRUST_PROXY")
 
 INSTALLED_APPS = [

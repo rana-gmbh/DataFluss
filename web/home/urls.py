@@ -8,6 +8,7 @@ from . import views
 # Legal pages live once, on the template site (one text for all three hosts); the main page links there.
 urlpatterns = [
     path("", views.index, name="home"),
+    path("en/", views.index, {"language": "en"}, name="home_en"),  # the English page at an address of its own
     path("sprache/<str:code>/", konten_views.language, name="language"),
     path("healthz/", katalog_views.healthz, name="healthz"),
     path("robots.txt", views.robots, name="robots"),

@@ -4,13 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DataFluss – {% translate "Die eigene Datenbank, offline und auf demselben Stand" %}</title>
-  <link rel="canonical" href="{{ home_url }}/">
+  <link rel="canonical" href="{{ home_url }}/{% if LANG == 'en' %}en/{% endif %}">
+  <link rel="alternate" hreflang="de" href="{{ home_url }}/">
+  <link rel="alternate" hreflang="en" href="{{ home_url }}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{ home_url }}/">
   <meta name="description" content="{% translate 'DataFluss hält Ihre Daten in eigenen, verschlüsselten Datenbanken auf Mac, PC und Server – offline nutzbar, auf Wunsch abgeglichen. Open Source.' %}">
   <meta property="og:site_name" content="DataFluss">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DataFluss – {% translate 'Die eigene Datenbank, offline und auf demselben Stand' %}">
   <meta property="og:description" content="{% translate 'Die eigene Datenbank. Auf Ihrem Computer, auf Ihrem Server oder beidem – immer auf demselben Stand.' %}">
-  <meta property="og:url" content="{{ home_url }}/">
+  <meta property="og:url" content="{{ home_url }}/{% if LANG == 'en' %}en/{% endif %}">
   <meta property="og:locale" content="{% if LANG == 'en' %}en_US{% else %}de_DE{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="{{ home_url }}{% static 'home/share.jpg' %}">
@@ -26,7 +29,7 @@
 <a class="skip" href="#main">{% translate "Zum Inhalt springen" %}</a>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="/"><img src="{% static 'web/logo.svg' %}" alt="" width="28" height="28"><span>DataFluss</span></a>
+    <a class="brand" href="/{% if LANG == 'en' %}en/{% endif %}"><img src="{% static 'web/logo.svg' %}" alt="" width="28" height="28"><span>DataFluss</span></a>
     <nav class="nav" aria-label="{% translate 'Hauptmenü' %}">
       <a href="#neu">{% translate "Neu" %}</a>
       <a href="#funktionen">{% translate "Funktionen" %}</a>
@@ -169,7 +172,7 @@
   <div class="wrap foot-row">
     <span>© Rana GmbH · <a href="{{ repository }}">GitHub</a> · <a href="{{ catalog_url }}">DataFluss Templates</a></span>
     <span><a href="{{ catalog_url }}/impressum/">{% translate "Impressum" %}</a> · <a href="{{ catalog_url }}/datenschutz/">{% translate "Datenschutz" %}</a></span>
-    <nav class="lang" aria-label="{% translate 'Sprache' %}">{% get_available_languages as languages %}{% for code, name in languages %}{% get_language_info for code as info %}<a href="{% url 'language' code %}?next=/" lang="{{ code }}" hreflang="{{ code }}"{% if code == LANG %} class="current" aria-current="true"{% endif %}>{{ info.name_local }}</a>{% endfor %}</nav>
+    <nav class="lang" aria-label="{% translate 'Sprache' %}">{% get_available_languages as languages %}{% for code, name in languages %}{% get_language_info for code as info %}<a href="{% url 'language' code %}?next=/{% if code == 'en' %}en/{% endif %}" lang="{{ code }}" hreflang="{{ code }}"{% if code == LANG %} class="current" aria-current="true"{% endif %}>{{ info.name_local }}</a>{% endfor %}</nav>
   </div>
 </footer>
 </body>

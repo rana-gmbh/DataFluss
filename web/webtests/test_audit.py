@@ -3,6 +3,7 @@ sign-in mail carries only a plain path."""
 from pathlib import Path
 
 from django.core import mail
+from django.test import SimpleTestCase
 from django.urls import reverse
 
 from katalog import services
@@ -134,3 +135,16 @@ class EnglishPagesTests(SiteCase):
         page = self.client.get(reverse("websites")).content.decode()
         self.assertIn("databases.datafluss.de veröffentlichen", page)
         self.assertNotIn("CC BY 4.0", page)
+
+
+class ClientAddressTests(SimpleTestCase):
+    def test_only_the_address_the_proxy_added_counts(self):
+        from django.test import RequestFactory, override_settings
+
+        from konten import limits
+
+        request = RequestFactory().get("/", HTTP_X_FORWARDED_FOR="1.2.3.4, 203.0.113.9", REMOTE_ADDR="10.0.0.2")
+        with override_settings(TRUST_PROXY=True):
+            self.assertEqual(limits.client_ip(request), "203.0.113.9")
+        with override_settings(TRUST_PROXY=False):
+            self.assertEqual(limits.client_ip(request), "10.0.0.2")

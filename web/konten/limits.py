@@ -24,8 +24,10 @@ MIN_SECONDS = 3
 
 
 def client_ip(request):
+    """Coolify's proxy adds the address it saw last; anything before it came from the client and proves nothing
+    (like core/audit.py in the app), so a made-up X-Forwarded-For cannot dodge the limits."""
     if settings.TRUST_PROXY and request.META.get("HTTP_X_FORWARDED_FOR"):
-        return request.META["HTTP_X_FORWARDED_FOR"].split(",")[0].strip()
+        return request.META["HTTP_X_FORWARDED_FOR"].split(",")[-1].strip()
     return request.META.get("REMOTE_ADDR", "")
 
 
