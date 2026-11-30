@@ -683,7 +683,7 @@ msgstr "首頁"
 msgid "Die Startseite mit Zahlen, Aufgaben und der Suche."
 msgstr "帶有統計、待辦事項和搜尋的首頁。"
 
-msgid "Liste, Datenblätter und Suche; Bearbeiten heißt anlegen und ändern."
+msgid "Liste, Datensätze und Suche; Bearbeiten heißt anlegen und ändern."
 msgstr "清單、資料頁和搜尋；編輯表示新增和修改。"
 
 msgid "Archivieren und löschen"
@@ -779,7 +779,7 @@ msgstr "新增和修改欄位"
 msgid "Eigene Felder für Schüler und Personal."
 msgstr "學生和教職員的自訂欄位。"
 
-msgid "Datenblätter gestalten"
+msgid "Masken gestalten"
 msgstr "設計資料頁"
 
 msgid "Masken für Schüler und Personal."

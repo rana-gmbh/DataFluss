@@ -705,7 +705,7 @@ msgstr "Start page"
 msgid "Die Startseite mit Zahlen, Aufgaben und der Suche."
 msgstr "The start page with figures, to-dos and the search."
 
-msgid "Liste, Datenblätter und Suche; Bearbeiten heißt anlegen und ändern."
+msgid "Liste, Datensätze und Suche; Bearbeiten heißt anlegen und ändern."
 msgstr "List, record pages and search; edit means create and change."
 
 msgid "Archivieren und löschen"
@@ -801,7 +801,7 @@ msgstr "Create and change fields"
 msgid "Eigene Felder für Schüler und Personal."
 msgstr "Own fields for pupils and staff."
 
-msgid "Datenblätter gestalten"
+msgid "Masken gestalten"
 msgstr "Design record pages"
 
 msgid "Masken für Schüler und Personal."

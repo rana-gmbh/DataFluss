@@ -45,14 +45,14 @@ PEOPLE, IT, PRINT, ADMIN, TABLES = _("Personen"), _("IT"), _("Drucken und Daten"
 
 PLATFORM_AREAS = [
     Area("home", _("Startseite"), _("Übersicht"), _("Die Startseite mit Zahlen, Aufgaben und der Suche."), read=("home.view",)),
-    Area("pupils", _("Schüler"), PEOPLE, _("Liste, Datenblätter und Suche; Bearbeiten heißt anlegen und ändern."),
+    Area("pupils", _("Schüler"), PEOPLE, _("Liste, Datensätze und Suche; Bearbeiten heißt anlegen und ändern."),
          read=("pupil.view",), edit=("pupil.edit",), extras=[
              Extra("pupils.archive", _("Archivieren und löschen"), _("Schüler archivieren, in den Papierkorb legen und zurückholen."),
                    ("pupil.archive",)),
              Extra("pupils.classes", _("Klassen und Schuljahreswechsel"), _("Klassen anlegen und ändern, das Schuljahr wechseln."),
                    ("class.manage",)),
          ], module="schulverwaltung"),
-    Area("staff", _("Personal"), PEOPLE, _("Liste, Datenblätter und Suche; Bearbeiten heißt anlegen und ändern."),
+    Area("staff", _("Personal"), PEOPLE, _("Liste, Datensätze und Suche; Bearbeiten heißt anlegen und ändern."),
          read=("staff.view",), edit=("staff.edit",), extras=[
              Extra("staff.archive", _("Archivieren und löschen"), _("Personal archivieren, in den Papierkorb legen und zurückholen."),
                    ("staff.archive",)),
@@ -80,7 +80,7 @@ PLATFORM_AREAS = [
     ]),
     Area("admin", _("Verwaltung"), ADMIN, extras=[
         Extra("admin.fields", _("Felder anlegen und ändern"), _("Eigene Felder für Schüler und Personal."), ("admin.fields",), needs=""),
-        Extra("admin.masks", _("Datenblätter gestalten"), _("Masken für Schüler und Personal."), ("admin.masks",), needs=""),
+        Extra("admin.masks", _("Masken gestalten"), _("Masken für Schüler und Personal."), ("admin.masks",), needs=""),
         Extra("admin.users", _("Benutzer und Rollen"), _("Konten anlegen und Rollen festlegen."), ("admin.users",), needs=""),
         Extra("admin.school", _("Schule oder Organisation"), _("Name, Logo und Sprachen."), ("admin.school",), needs=""),
         Extra("admin.update", _("Aktualisierung"), _("Neue Versionen einspielen."), ("admin.update",), needs=""),

@@ -722,6 +722,14 @@ def _pick(item, key, language):
     return str(own or item.get(key, ""))
 
 
+def _view_names(views, table_names, language):
+    """The names of views; one that several tables share gets its table in brackets, so the list tells them apart."""
+    names = [_pick(v, "name", language) for v in views]
+    shared = {name for name in names if names.count(name) > 1}
+    return [f"{name} ({table_names[v.get('table')]})" if name in shared and v.get("table") in table_names else name
+            for name, v in zip(names, views)]
+
+
 def summary(data, language=None):
     """What a template holds, for a page about it: tables with their fields, record pages, printouts, views.
     With a language (en, zh-hans, zh-hant), names in that language where the template has them."""
@@ -737,7 +745,7 @@ def summary(data, language=None):
                        "icon": table.get("icon") or "table", "fields": fields, "records": len(demo.get(table["key"]) or [])})
     return {"tables": tables, "masks": [_pick(m, "name", language) for m in data.get("masks") or []],
             "prints": [_pick(p, "name", language) for p in data.get("prints") or []],
-            "views": [_pick(v, "name", language) for v in data.get("views") or []],
+            "views": _view_names(data.get("views") or [], {t["key"]: t["name"] for t in tables}, language),
             "fields": sum(len(t["fields"]) for t in tables), "records": sum(t["records"] for t in tables)}
 
 
