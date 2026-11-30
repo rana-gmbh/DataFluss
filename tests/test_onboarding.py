@@ -46,6 +46,26 @@ class TourTests(AppTestCase):
         self.assertIn("nav-tables", [s["anchor"] for s in self.steps(page)])
         self.assertContains(page, 'data-tour="nav-tables"')
 
+    def test_templates_publishing_and_ai_where_they_apply(self):
+        self.login(self.it)
+        anchors = lambda page: [(s["anchor"], s["title"]) for s in self.steps(self.client.get(reverse(page)))]
+        school = anchors("dashboard")
+        self.assertNotIn("templates", [a for a, _t in school])  # a school offers no database templates
+        self.assertIn(("nav-settings_home", "Veröffentlichen"), school)
+        self.assertIn(("nav-settings_home", "KI, nur wenn Sie wollen"), school)  # AI is off
+        self.assertNotIn("nav-ai_assistant", [a for a, _t in school])
+
+        SchoolSettings.objects.filter(pk=1).update(modules_off=["schulverwaltung"], ai_enabled=True)
+        page = self.client.get(reverse("dashboard"))
+        found = [(s["anchor"], s["title"]) for s in self.steps(page)]
+        self.assertIn(("templates", "Vorlagen"), found)
+        self.assertIn(("nav-ai_assistant", "KI-Assistent"), found)
+        self.assertNotIn(("nav-settings_home", "KI, nur wenn Sie wollen"), found)
+        html = page.content.decode()
+        for anchor, _title in found:
+            if anchor not in ("database", "sync"):
+                self.assertIn(f'data-tour="{anchor}"', html, anchor)
+
     def test_only_known_tours_are_stored(self):
         self.login(self.it)
         self.client.post(reverse("tour_seen"), {"tour": "irgendwas"})
