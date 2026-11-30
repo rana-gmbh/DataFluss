@@ -68,7 +68,7 @@ bearer_token_env_var = "DATAFLUSS_TOKEN"</pre>
       <p class="muted text-[12px]">{% translate "Für Codex den Zugang als Umgebungsvariable DATAFLUSS_TOKEN setzen." %}</p>
       {% else %}
       <p class="text-[13px]">{% translate "Eine Datenbank auf diesem Computer ist von außen nicht erreichbar. Für Claude Desktop startet die App die Datenbank selbst:" %}</p>
-      <pre class="mono text-[12px] whitespace-pre-wrap break-all bg-[var(--surface-2)] p-2 rounded">{"mcpServers": {"datafluss": {"command": "/Applications/DataFluss.app/Contents/MacOS/DataFluss", "args": ["--mcp", "{{ client.db_name }}"], "env": {"DATAFLUSS_MCP_TOKEN": "{{ new_token }}"}}}}</pre>
+      <pre class="mono text-[12px] whitespace-pre-wrap break-all bg-[var(--surface-2)] p-2 rounded">{"mcpServers": {"datafluss": {"command": "{{ desktop.command }}", "args": ["--mcp", "{{ desktop.database }}"], "env": {"DATAFLUSS_MCP_TOKEN": "{{ new_token }}"}}}}</pre>
       {% endif %}
     </div>
     {% endif %}

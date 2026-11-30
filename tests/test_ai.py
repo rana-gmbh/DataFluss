@@ -524,6 +524,29 @@ class SettingsPageTests(AiCase):
         self.client.post(reverse("ai_token_revoke", args=[row.pk]))
         self.assertIsNotNone(AccessToken.objects.get(pk=row.pk).revoked_at)
 
+    def test_desktop_snippet_starts_the_running_app(self):
+        import os
+        import plistlib
+        import sys
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        from ai.views import _desktop_command
+
+        with tempfile.TemporaryDirectory() as folder:
+            bundle = Path(folder) / "DataFluss Test.app"
+            (bundle / "Contents" / "MacOS").mkdir(parents=True)
+            (bundle / "Contents" / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "schulverwaltung"}))
+            sidecar = bundle / "Contents" / "Resources" / "sidecar" / "schule-sidecar"
+            env = {"SCHULE_CLIENT_DB_NAME": "Musik", "SERVER_ID": "client-3e20c8dd63"}
+            with mock.patch.dict(os.environ, env), mock.patch.object(sys, "frozen", True, create=True), mock.patch.object(sys, "executable", str(sidecar)):
+                self.assertEqual(_desktop_command(), {"command": str(bundle / "Contents" / "MacOS" / "schulverwaltung"), "database": "3e20c8dd63"})
+                self.login(self.it)
+                page = self.client.post(reverse("ai_token_new"), {"name": "Mac"}).content.decode()
+            self.assertIn('MacOS/schulverwaltung", "args": ["--mcp", "3e20c8dd63"]', page)
+        self.assertEqual(_desktop_command()["command"], "/Applications/DataFluss.app/Contents/MacOS/schulverwaltung")
+
     @override_settings()
     def test_connected_computer_cannot_switch(self):
         import os

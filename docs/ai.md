@@ -50,8 +50,8 @@ A database on a computer has no address. Claude Desktop starts the app for it in
 (macOS):
 
 ```json
-{"mcpServers": {"datafluss": {"command": "/Applications/DataFluss.app/Contents/MacOS/DataFluss",
-  "args": ["--mcp", "<name of the database>"], "env": {"DATAFLUSS_MCP_TOKEN": "<Zugang>"}}}}
+{"mcpServers": {"datafluss": {"command": "/Applications/DataFluss.app/Contents/MacOS/schulverwaltung",
+  "args": ["--mcp", "<id or name of the database>"], "env": {"DATAFLUSS_MCP_TOKEN": "<Zugang>"}}}}
 ```
 
 For a self-hosted server there is also `python manage.py mcp --token <Zugang>` (MCP over stdin/stdout).

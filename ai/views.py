@@ -1,6 +1,9 @@
 """Einstellungen → KI and the MCP endpoint (docs/AI-PLAN.md §3, §5)."""
 import json
 import os
+import plistlib
+import sys
+from pathlib import Path
 
 from django.contrib import messages
 from django.http import Http404, HttpResponse, JsonResponse
@@ -64,6 +67,23 @@ def _server_owned():
     return bool(os.environ.get("SYNC_TOKEN"))
 
 
+def _desktop_command():
+    """For the Claude Desktop snippet on a computer: the executable of the running app (also the test app),
+    and the id of this database, which the app's `--mcp` finds even when two databases share a name."""
+    command = "/Applications/DataFluss.app/Contents/MacOS/schulverwaltung"
+    if getattr(sys, "frozen", False):
+        bundle = next((p for p in Path(sys.executable).parents if p.suffix == ".app"), None)
+        if bundle is not None:
+            try:
+                with open(bundle / "Contents" / "Info.plist", "rb") as handle:
+                    command = str(bundle / "Contents" / "MacOS" / plistlib.load(handle)["CFBundleExecutable"])
+            except (OSError, KeyError, plistlib.InvalidFileException):
+                pass
+    server_id = os.environ.get("SERVER_ID", "")
+    database = server_id.removeprefix("client-") if server_id.startswith("client-") else os.environ.get("SCHULE_CLIENT_DB_NAME", "")
+    return {"command": command, "database": database}
+
+
 def _context(request, extra=None):
     school = SchoolSettings.load()
     connection = Connection.objects.filter(user=request.user).first()
@@ -75,6 +95,7 @@ def _context(request, extra=None):
         "tokens": tokens, "changes": Change.objects.filter(user=request.user).select_related("user")[:30],
         "server_owned": _server_owned(), "may_switch": request.user.can("admin.school"), "may_use": request.user.can("ai.use"),
         "mcp_url": request.build_absolute_uri("/mcp/"), "on_computer": plan.is_client(), "active_nav": "settings_home",
+        "desktop": _desktop_command() if plan.is_client() else None,
         **(extra or {}),
     }
 
