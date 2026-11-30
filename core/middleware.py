@@ -91,6 +91,13 @@ class LoginRequiredMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
+        if request.path == "/favicon.ico":
+            # Browsers ask for it whatever a page names (templates/base.html): the app icon, instead of a 404 or the
+            # sign-in page. Not a URL of its own, so it adds no page to the list of those open without rights.
+            from django.http import HttpResponsePermanentRedirect
+            from django.templatetags.static import static
+
+            return HttpResponsePermanentRedirect(static("img/app-192.png"))
         if not request.user.is_authenticated and not _is_public(request):
             return _refuse(request, f"{reverse('login')}?next={request.path}")
         return self.get_response(request)

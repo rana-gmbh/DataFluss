@@ -385,3 +385,16 @@ class NetGuardTests(AppTestCase):
                 netguard.urlopen(urllib.request.Request(url), 5)
         checked.assert_called_once_with("127.0.0.1")
         server.close()
+
+
+class SmallThingsTests(AppTestCase):
+    def test_favicon_ico_leads_to_the_app_icon(self):
+        answer = self.client.get("/favicon.ico")
+        self.assertEqual(answer.status_code, 301)
+        self.assertIn("img/app-192", answer["Location"])
+
+    def test_the_missing_backup_password_says_what_to_do(self):
+        from archive import nightly
+
+        with mock.patch.object(nightly, "is_set_up", return_value=False):
+            self.assertIn("Umgebungsvariable BACKUP_PASSWORD", nightly.summary()["text"])

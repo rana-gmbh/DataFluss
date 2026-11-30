@@ -253,6 +253,7 @@ fn database_window<'a>(builder: WebviewWindowBuilder<'a, tauri::Wry, AppHandle>,
                     }
                 }
                 DownloadEvent::Finished { path: Some(path), success: true, .. } => {
+                    mark_downloaded(&path);
                     let _ = downloads.opener().reveal_item_in_dir(path);
                 }
                 _ => {}
@@ -1065,8 +1066,32 @@ fn save_download(app: &AppHandle, name: &str, bytes: &[u8]) -> Result<PathBuf, S
     let name = if name.trim_matches('.').is_empty() { "Download".to_string() } else { name };
     let target = unique_path(app.path().download_dir().map_err(|e| e.to_string())?.join(&name));
     std::fs::write(&target, bytes).map_err(|e| e.to_string())?;
+    mark_downloaded(&target);
     let _ = app.opener().reveal_item_in_dir(&target);
     Ok(target)
+}
+
+/// Marks a saved file as downloaded, as a browser does: an attachment someone else put into a synced database
+/// may be a program or a document with macros, and only marked files are checked by Gatekeeper (macOS) or
+/// SmartScreen and Office's Protected View (Windows) when they are opened. Best effort: a file system without
+/// the mark (FAT, network shares) keeps the file all the same.
+fn mark_downloaded(path: &std::path::Path) {
+    #[cfg(target_os = "macos")]
+    {
+        let seconds = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+        let _ = std::process::Command::new("/usr/bin/xattr")
+            .args(["-w", "com.apple.quarantine", &format!("0081;{seconds:x};DataFluss;")])
+            .arg(path)
+            .status();
+    }
+    #[cfg(windows)]
+    {
+        let mut stream = path.as_os_str().to_owned();
+        stream.push(":Zone.Identifier");
+        let _ = std::fs::write(std::path::PathBuf::from(stream), "[ZoneTransfer]\r\nZoneId=3\r\n");
+    }
+    #[cfg(not(any(target_os = "macos", windows)))]
+    let _ = path;
 }
 
 /// What wry's WebKit delegate leaves out: alert/confirm/prompt (js_dialogs.rs) and the download

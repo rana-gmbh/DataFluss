@@ -140,7 +140,7 @@ def summary():
             return {"level": "ok", "text": _("Diese Datenbank ist eine Kopie vom Server. Gesichert wird auf dem Server.")}
         return {"level": "ok", "text": _("Eine Demo mit erfundenen Personen braucht keine Sicherung.")}
     if not is_set_up():
-        return {"level": "warn", "text": _("Die automatische Sicherung ist nicht eingerichtet: BACKUP_PASSWORD fehlt.")}
+        return {"level": "warn", "text": _("Die nächtliche Sicherung ist noch nicht eingerichtet: Geben Sie dem Server die Umgebungsvariable BACKUP_PASSWORD (mindestens 12 Zeichen) und starten Sie ihn neu.")}
     result = last()
     if not result:
         return {"level": "warn", "text": _("Es gibt noch keine automatische Sicherung. Die erste entsteht ab 2 Uhr nachts.")}
