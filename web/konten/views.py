@@ -30,6 +30,25 @@ def _next(request, fallback="home"):
     return reverse(fallback)
 
 
+def _fresh_code(user, secret, code):
+    """Whether a reviewer's code is right and was not used before: a code seen over someone's shoulder or in a
+    proxy log counts only once (konten.Attempt keeps the used time steps for a day)."""
+    from datetime import datetime
+
+    from .models import Attempt
+
+    totp, now = pyotp.TOTP(secret), datetime.now().timestamp()
+    for offset in (-1, 0, 1):
+        moment = now + offset * totp.interval
+        if code and totp.at(moment) == str(code).strip():
+            key = limits._key(f"totp:{user.pk}:{totp.timecode(datetime.fromtimestamp(moment))}")
+            if Attempt.objects.filter(kind="totp_used", key=key).exists():
+                return False
+            Attempt.objects.create(kind="totp_used", key=key)
+            return True
+    return False
+
+
 def login_view(request):
     if request.user.is_authenticated:
         return redirect(_next(request))
@@ -138,7 +157,7 @@ def totp(request):
         code = "".join(request.POST.get("code", "").split())
         if not limits.allowed("mail_address", f"totp:{user.pk}"):
             error = _("Zu viele Versuche. Bitte später noch einmal versuchen.")
-        elif pyotp.TOTP(secret).verify(code, valid_window=1):
+        elif _fresh_code(user, secret, code):
             if not user.totp_secret:
                 user.totp_secret = secret
                 user.save(update_fields=["totp_secret"])

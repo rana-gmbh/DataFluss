@@ -56,6 +56,9 @@ class Asset:
         return self._data
 
 
+MAX_PIXELS = 60_000_000  # far above any photo; a picture made to exhaust memory stops here
+
+
 def _make(attachment, variant):
     with attachment.file.open("rb") as handle:
         raw = handle.read()
@@ -64,6 +67,8 @@ def _make(attachment, variant):
     from PIL import Image, ImageOps
 
     with Image.open(io.BytesIO(raw)) as image:
+        if image.width * image.height > MAX_PIXELS:  # decoding would take gigabytes of memory
+            raise ValueError(f"{attachment.name}: picture too large ({image.width} × {image.height})")
         image = ImageOps.exif_transpose(image)
         image = image.convert("RGBA" if image.mode in ("RGBA", "LA", "P") else "RGB")
         image.thumbnail((variant, variant))

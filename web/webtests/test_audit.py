@@ -101,3 +101,19 @@ class LibraryPictureTests(SiteCase):
         call_command("import_library", pictures=str(folder), replace_pictures=True, stdout=StringIO())
         self.assertNotEqual(Template.objects.get(key="wiki").published.pictures.first().uid, first)
         self.assertEqual(Template.objects.get(key="buecherei").published.pictures.count(), 0)
+
+
+class ReviewerCodeTests(SiteCase):
+    def test_a_code_counts_only_once(self):
+        import pyotp
+
+        secret = pyotp.random_base32()
+        self.prue.totp_secret = secret
+        self.prue.save()
+        self.client.force_login(self.prue)
+        code = pyotp.TOTP(secret).now()
+        self.client.post(reverse("totp"), {"code": code})
+        self.assertEqual(self.client.get(reverse("review_queue")).status_code, 200)
+        self.client.logout()
+        self.client.force_login(self.prue)
+        self.assertContains(self.client.post(reverse("totp"), {"code": code}), "stimmt nicht")

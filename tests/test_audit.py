@@ -309,3 +309,50 @@ class SyncCommentAndViewTests(AppTestCase):
                                               "f": {"person": str(self.pupil.pk), "author": author, "text": "Hallo"}}])
         self.assertFalse(Comment.objects.filter(pk=forged).exists())
         self.assertTrue(Comment.objects.filter(pk=own).exists())
+
+
+class HardeningTests(AppTestCase):
+    def test_an_unpacked_module_runs_only_signed_code(self):
+        from schule import bundles
+
+        from .test_bundles import BundleCase, make_bundle
+
+        case = BundleCase()
+        case.setUp()
+        try:
+            make_bundle(case.folder)
+            bundles.load(built_in=lambda name: False)
+            unpacked = case.folder / "zeugnisbuch" / bundles.platform_version()
+            cache = unpacked / "zeugnisbuch" / "__pycache__"
+            cache.mkdir(exist_ok=True)
+            (cache / "apps.cpython-314.pyc").write_bytes(b"planted")
+            bundles.reset()
+            self.assertIn("zeugnisbuch", bundles.load(built_in=lambda name: False))
+            self.assertFalse(cache.exists())  # bytecode is made again from the checked sources
+            (unpacked / "zeugnisbuch" / "extra.py").write_text("import os")
+            bundles.reset()
+            self.assertEqual(bundles.load(built_in=lambda name: False), {})
+        finally:
+            for cleanup in reversed(case._cleanups):
+                cleanup[0](*cleanup[1], **cleanup[2])
+
+    def test_the_catalog_follows_no_redirect_elsewhere(self):
+        from tables import catalog
+
+        handler = catalog._SameSite()
+        with self.assertRaises(catalog.CatalogError):
+            handler.redirect_request(None, None, 302, "Found", {}, "http://169.254.169.254/latest/")
+
+    def test_publishing_refuses_pictures_made_to_exhaust_memory(self):
+        from io import BytesIO
+        from types import SimpleNamespace
+
+        from PIL import Image
+
+        from publish import snapshot
+
+        huge = BytesIO()
+        Image.new("1", (9000, 9000)).save(huge, "PNG")  # tiny file, 81 million pixels
+        attachment = SimpleNamespace(name="bombe.png", file=SimpleNamespace(open=lambda mode: BytesIO(huge.getvalue())))
+        with self.assertRaises(ValueError):
+            snapshot._make(attachment, 1600)

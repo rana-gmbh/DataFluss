@@ -59,12 +59,22 @@ def _context():
         return ssl.create_default_context()
 
 
+class _SameSite(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only within the catalog's own address, before any request goes elsewhere."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _allowed(newurl):
+            raise CatalogError(_("Der Vorlagenkatalog leitet an eine fremde Adresse weiter."))
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _open(url, limit):
     if not _allowed(url):
         raise CatalogError(_("Diese Adresse gehört nicht zum Vorlagenkatalog."))
     request = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "DataFluss"})
+    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=_context()), _SameSite())
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT, context=_context()) as response:
+        with opener.open(request, timeout=TIMEOUT) as response:
             if not _allowed(response.geturl()):  # a redirect elsewhere is not followed further
                 raise CatalogError(_("Der Vorlagenkatalog leitet an eine fremde Adresse weiter."))
             body = response.read(limit + 1)

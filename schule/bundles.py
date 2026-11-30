@@ -137,6 +137,18 @@ def verify_folder(path):
     for name, digest in manifest["files"].items():
         if hashlib.sha256((path / name).read_bytes()).hexdigest() != digest:
             raise BundleError(f"{name} was changed")
+    # Only the signed files: Python would also run an extra module, or bytecode placed in __pycache__ beside a
+    # signed source. Bytecode is thrown away (Python makes it again from the checked sources).
+    listed = set(manifest["files"]) | {"manifest.json", "manifest.sig"}
+    for found in sorted(path.rglob("*"), reverse=True):
+        relative = found.relative_to(path).as_posix()
+        if "__pycache__" in found.relative_to(path).parts:
+            if found.is_file():
+                found.unlink(missing_ok=True)
+            elif found.is_dir():
+                shutil.rmtree(found, ignore_errors=True)
+        elif found.is_file() and relative not in listed:
+            raise BundleError(f"{relative} is not part of the signed module")
     return manifest
 
 
