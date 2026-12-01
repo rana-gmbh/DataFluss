@@ -4,20 +4,18 @@
     <title>DataFluss</title>
     <link>https://github.com/rana-gmbh/DataFluss</link>
     <item>
-      <title>DataFluss 1.5.0</title>
-      <pubDate>Mon, 30 Nov 2026 13:00:05 +0000</pubDate>
-      <sparkle:version>1.5.0</sparkle:version>
-      <description><![CDATA[<h2>DataFluss 1.5.0</h2>
+      <title>DataFluss 1.5.1</title>
+      <pubDate>Tue, 01 Dec 2026 11:11:13 +0000</pubDate>
+      <sparkle:version>1.5.1</sparkle:version>
+      <description><![CDATA[<h2>DataFluss 1.5.1</h2>
 <ul>
-  <li><strong>New: optional AI.</strong> Off until an admin switches it on under Einstellungen → KI. Then the structure of your tables can go to an AI; records only with a second switch.</li>
-  <li><strong>Work from Claude or Codex.</strong> Claude Desktop, Claude Code and the Codex CLI connect to a database through MCP with an access you can revoke, also to a database on this Mac. Use your Claude or ChatGPT subscription there; DataFluss never asks for those sign-ins.</li>
-  <li><strong>AI assistant in DataFluss</strong> with your own Anthropic or OpenAI key, or a local model such as Ollama. It prepares changes; nothing is saved until you press "Anwenden", and every AI change can be undone.</li>
-  <li><strong>New template "Persönliches Wiki"</strong> with formatted text, links between articles and import from Wikipedia.</li>
-  <li><strong>Publish:</strong> Vercel as a target, select all tables and fields at once, and a calm progress bar.</li>
-  <li>Two-factor sign-in is now optional and off for new databases. Pictures in records open in a view you can close.</li>
-  <li>Update the server to 1.5.0 first: this version changes the database.</li>
+  <li><strong>Security update.</strong> Fixes from a full security review: rights and hidden fields are now respected on more pages, lists, prints and exports, and in what connected computers may change or delete.</li>
+  <li><strong>Try it your way:</strong> "Mit erfundenen Daten ausprobieren" now offers every template with sample data, not only the school.</li>
+  <li>The guided tour shows templates, publishing and AI. "Masken" are now called "Datensatzseiten" everywhere.</li>
+  <li>Files you save from DataFluss are marked as downloaded, so macOS and Windows check them before they open.</li>
+  <li>No database change: servers and computers on 1.5.0 and 1.5.1 keep syncing.</li>
 </ul>]]></description>
-      <enclosure url="https://github.com/rana-gmbh/DataFluss/releases/download/v1.5.0/DataFluss-1.5.0-setup.exe" sparkle:os="windows-x64" sparkle:installerArguments="/P /UPDATE /R" length="49627768" type="application/octet-stream" sparkle:edSignature="iWjl5zJrd2Ai5Xq03oBG4d0cAi/AP5C8rkvQkl+RGhleHzEloaGrXORLpyGDG5NH1TuK0tuZgZeSYK1eC0iMBg=="/>
+      <enclosure url="https://github.com/rana-gmbh/DataFluss/releases/download/v1.5.1/DataFluss-1.5.1-setup.exe" sparkle:os="windows-x64" sparkle:installerArguments="/P /UPDATE /R" length="49619832" type="application/octet-stream" sparkle:edSignature="BRMCfoC5Qgo+nCStrGiZJfkpXvpQjeaazbkdiXNURaeLnX1MtUdwxrR4X5rKKcMKfb5yAQI5tKG+vjxSYeicAg=="/>
     </item>
   </channel>
 </rss>
