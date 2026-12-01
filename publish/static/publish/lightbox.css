@@ -1,0 +1,25 @@
+/* The large picture over the page (lightbox.js). Dark in either theme, so the picture stands out. */
+[data-zoom] { cursor: zoom-in; }
+.lightbox-open { overflow: hidden; }
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  padding: 0; border: 0; background: rgba(12, 14, 20, 0.92); color: #fff; overflow: hidden; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: transparent; }
+.lightbox figure { margin: 0; width: 100%; height: 100%; padding: 64px 84px 56px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.lightbox img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 8px;
+  background: #fff; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5); }
+.lightbox figcaption { font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.78); text-align: center; flex: none; }
+.lightbox-button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; }
+.lightbox-button:hover { background: rgba(255, 255, 255, 0.24); }
+.lightbox-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox-button[hidden] { display: none; }
+.lightbox-close { top: 14px; right: 14px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 640px) {
+  .lightbox figure { padding: 64px 10px 84px; }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 16px; transform: none; }
+  .lightbox-prev { left: calc(50% - 60px); } .lightbox-next { right: calc(50% - 60px); }
+}

@@ -3,7 +3,7 @@
   {% if item.type == 'link' or item.type == 'backlink' %}
     <div class="site-chips">{% for target in item.targets %}{% if target.href %}<a class="badge badge-accent" href="{{ root }}{{ target.href }}">{{ target.title }}</a>{% else %}<span class="badge">{{ target.title }}</span>{% endif %}{% empty %}<span class="muted">–</span>{% endfor %}</div>
   {% elif item.type == 'image' %}
-    <div class="site-files">{% for file in item.files %}{% if file.thumb %}<a href="{{ root }}{{ file.href|default:file.thumb }}"><img class="site-file-image" src="{{ root }}{{ file.thumb }}" alt="{{ file.name }}" loading="lazy"></a>{% endif %}{% empty %}<span class="muted">–</span>{% endfor %}</div>
+    <div class="site-files">{% for file in item.files %}{% if file.thumb %}<a href="{{ root }}{{ file.href|default:file.thumb }}" data-zoom><img class="site-file-image" src="{{ root }}{{ file.thumb }}" alt="{{ file.name }}" loading="lazy"></a>{% endif %}{% empty %}<span class="muted">–</span>{% endfor %}</div>
   {% elif item.type == 'file' %}
     <div class="site-chips">{% for file in item.files %}{% if file.href %}<a class="badge badge-accent" href="{{ root }}{{ file.href }}" download="{{ file.name }}">{{ file.name }}</a>{% else %}<span class="badge">{{ file.name }}</span>{% endif %}{% empty %}<span class="muted">–</span>{% endfor %}</div>
   {% elif item.type == 'rating' %}

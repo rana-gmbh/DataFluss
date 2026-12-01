@@ -102,6 +102,10 @@ class LibraryPictureTests(SiteCase):
         call_command("import_library", pictures=str(folder), replace_pictures=True, stdout=StringIO())
         self.assertNotEqual(Template.objects.get(key="wiki").published.pictures.first().uid, first)
         self.assertEqual(Template.objects.get(key="buecherei").published.pictures.count(), 0)
+        # The screenshots open large on the page (the shared publish/static/publish/lightbox.js), not on a page of their own.
+        page = self.client.get("/vorlagen/wiki/")
+        self.assertContains(page, "data-zoom><img", count=2)
+        self.assertContains(page, "shared/lightbox.js")
 
 
 class ReviewerCodeTests(SiteCase):

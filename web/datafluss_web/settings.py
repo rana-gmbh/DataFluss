@@ -101,7 +101,8 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-STATICFILES_DIRS = [BASE_DIR / "static"]
+# The picture viewer is shared with DataFluss's published sites (publish/static/publish/lightbox.*).
+STATICFILES_DIRS = [BASE_DIR / "static", ("shared", BASE_DIR.parent / "publish" / "static" / "publish")]
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage" if DEBUG or TESTING

@@ -471,6 +471,10 @@ class ImageTests(PublishCase):
         self.assertIn("1986", page)
         self.assertIn('href="#i-chevron"', page)
         self.assertIn('<symbol id="i-chevron"', page)
+        # The cover opens large over the page (publish/static/publish/lightbox.js, appended to the site's script).
+        self.assertIn('class="flex-none" data-zoom>', page)
+        self.assertIn(b"[data-zoom]", site.read("_assets/site.js"))
+        self.assertIn(b".lightbox", site.read("_assets/site.css"))
 
     def test_unchanged_pictures_are_not_made_again(self):
         from publish import snapshot

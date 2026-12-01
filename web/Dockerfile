@@ -1,6 +1,6 @@
 # The template site datafluss.de (docs/website.md). Built from the repository's root:
 #   docker build -f web/Dockerfile .
-# It carries only the site and the few platform files it shares (the template check, the hosting protocol), not
+# It carries only the site and the few platform files it shares (the template check, the hosting protocol, the picture viewer), not
 # DataFluss itself.
 FROM python:3.13-slim@sha256:ae14d4ce8771606477a81446e7ef429edd6762305fc50c84507c1041fa8285d1
 
@@ -13,6 +13,7 @@ COPY core/__init__.py core/fieldtypes.py core/
 COPY prints/__init__.py prints/presets.py prints/
 COPY tables/__init__.py tables/template_check.py tables/
 COPY publish/__init__.py publish/hosting.py publish/
+COPY publish/static/publish/lightbox.js publish/static/publish/lightbox.css publish/static/publish/
 COPY tables/library/ tables/library/
 COPY locale/ locale/
 ENV DATA_DIR=/data MEDIA_ROOT=/data/media PYTHONUNBUFFERED=1

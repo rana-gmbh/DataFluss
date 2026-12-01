@@ -12,7 +12,7 @@
   {% if version.changes %}<p><b>{% translate "Was ist neu" %}:</b> {{ version.changes }}</p>{% endif %}
   {% if diff %}<div class="panel small"><p class="strong">{% blocktranslate with n=diff.from %}Gegenüber Version {{ n }}{% endblocktranslate %}</p>
     <p>{% translate "Neu" %}: {{ diff.added|join:", "|default:"–" }}</p><p>{% translate "Nicht mehr dabei" %}: {{ diff.removed|join:", "|default:"–" }}</p></div>{% endif %}
-  {% if version.pictures.all %}<div class="pictures">{% for pic in version.pictures.all %}<img src="{% url 'picture' pic.uid %}" alt="" width="{{ pic.width }}" height="{{ pic.height }}">{% endfor %}</div>{% endif %}
+  {% if version.pictures.all %}<div class="pictures">{% for pic in version.pictures.all %}<img data-zoom src="{% url 'picture' pic.uid %}" alt="" width="{{ pic.width }}" height="{{ pic.height }}">{% endfor %}</div>{% endif %}
   <h2>{% translate "Tabellen und Felder" %}</h2>
   {% for table in summary.tables %}<details class="panel" open><summary><b>{{ table.name }}</b> <span class="muted">{{ table.key }}</span></summary>{% if table.description %}<p class="muted small">{{ table.description }}</p>{% endif %}
     <table class="fields"><tbody>{% for f in table.fields %}<tr><td>{{ f.label }}</td><td class="muted">{{ f.type_label }}{% if f.options %}: {{ f.options|join:", " }}{% endif %}</td></tr>{% endfor %}</tbody></table></details>{% endfor %}

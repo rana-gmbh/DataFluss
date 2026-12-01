@@ -23,6 +23,8 @@
   <meta property="og:image:alt" content="{% translate 'DataFluss: eine Tabelle mit geöffnetem Datensatz' %}">
   <link rel="stylesheet" href="{% static 'web/site.css' %}">
   <link rel="stylesheet" href="{% static 'web/home.css' %}">
+  <link rel="stylesheet" href="{% static 'shared/lightbox.css' %}">
+  <script src="{% static 'shared/lightbox.js' %}" defer></script>
   <link rel="icon" href="{% static 'web/logo.svg' %}" type="image/svg+xml">
 </head>
 <body class="home">
@@ -51,7 +53,7 @@
       {% if not release.mac and not release.windows %}<a class="btn btn-primary btn-lg" href="{{ releases }}/latest">{% translate "Herunterladen" %}</a>{% endif %}
     </div>
     <p class="muted small">{% if release.version %}{% blocktranslate with v=release.version %}Version {{ v }}{% endblocktranslate %}{% if release.day %} · {{ release.day|date:"DATE_FORMAT" }}{% endif %} · {% endif %}{% translate "kostenlos und Open Source (AGPL-3.0)" %} · {% translate "macOS (Apple silicon) und Windows 10/11" %}</p>
-    <figure class="shot shot-hero"><img src="{% static 'home/hero.webp' %}" alt="{% translate 'DataFluss mit der Vorlage Inventar: die Liste der Gegenstände und ein geöffneter Datensatz' %}" width="1600" height="1072"></figure>
+    <figure class="shot shot-hero"><img data-zoom src="{% static 'home/hero.webp' %}" alt="{% translate 'DataFluss mit der Vorlage Inventar: die Liste der Gegenstände und ein geöffneter Datensatz' %}" width="1600" height="1072"></figure>
   </section>
 
   <section id="neu" class="wrap whatsnew">
@@ -70,7 +72,7 @@
           <li>{% translate "Bilder, Dokumente, Weblinks, Notizen und Quellen zu jedem Artikel." %}</li>
         </ul>
       </div>
-      <figure class="shot"><img src="{% static 'home/wiki.webp' %}" alt="{% translate 'Die Vorlage Persönliches Wiki: aus Wikipedia übernommene Artikel als Galerie' %}" width="1600" height="1088" loading="lazy">
+      <figure class="shot"><img data-zoom src="{% static 'home/wiki.webp' %}" alt="{% translate 'Die Vorlage Persönliches Wiki: aus Wikipedia übernommene Artikel als Galerie' %}" width="1600" height="1088" loading="lazy">
         <figcaption class="muted small">{% translate "Artikel und Bilder aus Wikipedia; Lizenz und Urheber stehen im jeweiligen Artikel." %}</figcaption></figure>
     </div>
     <div class="show show-flip">
@@ -83,7 +85,7 @@
           <li>{% translate "Beim nächsten Veröffentlichen gehen nur geänderte Dateien hoch." %}</li>
         </ul>
       </div>
-      <figure class="shot"><img src="{% static 'home/published-site.webp' %}" alt="{% translate 'Eine als Website auf Vercel veröffentlichte Filmdatenbank: die Seite eines Films mit Poster, Besetzung und Sichtungen' %}" width="1600" height="1228" loading="lazy">
+      <figure class="shot"><img data-zoom src="{% static 'home/published-site.webp' %}" alt="{% translate 'Eine als Website auf Vercel veröffentlichte Filmdatenbank: die Seite eines Films mit Poster, Besetzung und Sichtungen' %}" width="1600" height="1228" loading="lazy">
         <figcaption class="muted small">{% translate "Daten und Bilder von TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB." %}</figcaption></figure>
     </div>
     <div class="ai">
@@ -121,8 +123,8 @@
         <p>{% translate "Schüler, Personal, Eltern und Klassen, Geräte, Schäden und Zugänge an einem Ort. Mit Druckvorlagen für Ausweise und Listen, Import und Export, Sicherungen und einem Server für das ganze Kollegium." %}</p>
       </div>
       <div class="pair">
-        <figure class="shot"><img src="{% static 'home/dashboard.webp' %}" alt="{% translate 'Die Startseite der Schulverwaltung' %}" width="1200" height="804" loading="lazy"></figure>
-        <figure class="shot"><img src="{% static 'home/record.webp' %}" alt="{% translate 'Der Datensatz einer Schülerin' %}" width="1200" height="804" loading="lazy"></figure>
+        <figure class="shot"><img data-zoom src="{% static 'home/dashboard.webp' %}" alt="{% translate 'Die Startseite der Schulverwaltung' %}" width="1200" height="804" loading="lazy"></figure>
+        <figure class="shot"><img data-zoom src="{% static 'home/record.webp' %}" alt="{% translate 'Der Datensatz einer Schülerin' %}" width="1200" height="804" loading="lazy"></figure>
       </div>
     </div>
     <div class="show">
@@ -131,7 +133,7 @@
         <h2>{% translate "Filme & Serien" %}</h2>
         <p>{% translate "Die eigene Filmsammlung als Postergalerie: Titel aus The Movie Database übernehmen, mit halben Sternen bewerten, notieren wann und wie Sie gesehen haben, und eine MyMovies-Sammlung mitbringen." %}</p>
       </div>
-      <figure class="shot"><img src="{% static 'home/films.webp' %}" alt="{% translate 'Die Vorlage Filme & Serien als Postergalerie' %}" width="1600" height="1042" loading="lazy">
+      <figure class="shot"><img data-zoom src="{% static 'home/films.webp' %}" alt="{% translate 'Die Vorlage Filme & Serien als Postergalerie' %}" width="1600" height="1042" loading="lazy">
         <figcaption class="muted small">{% translate "Daten und Bilder von TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB." %}</figcaption></figure>
     </div>
   </section>

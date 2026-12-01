@@ -183,8 +183,8 @@ def _pages(site, data, say=lambda step, part=None: None):
 
 def _assets(site, data):
     site.add("_assets/app.css", _stylesheet())
-    site.add("_assets/site.css", static_file("publish/site.css"))
-    site.add("_assets/site.js", static_file("publish/site.js"))
+    site.add("_assets/site.css", static_file("publish/site.css") + b"\n" + static_file("publish/lightbox.css"))
+    site.add("_assets/site.js", static_file("publish/site.js") + b"\n" + static_file("publish/lightbox.js"))
     site.add("_assets/favicon.svg", static_file("img/favicon.svg"))
     site.add("_assets/fonts/Inter.woff2", static_file("fonts/Inter.woff2"))
     site.add("_assets/fonts/LICENSE-Inter.txt", static_file("fonts/LICENSE-Inter.txt"))

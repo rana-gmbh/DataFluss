@@ -30,6 +30,8 @@ class HomeTests(TestCase):
         self.assertContains(page, "Version 1.3.1")
         self.assertEqual(dict(page.cookies), {})
         self.assertIn("script-src 'self'", page["Content-Security-Policy"])
+        self.assertContains(page, "<img data-zoom ", count=6)  # every screenshot opens large (lightbox.js)
+        self.assertContains(page, "shared/lightbox.js")
         english = self.get(HTTP_ACCEPT_LANGUAGE="en")
         self.assertContains(english, "Your own database.")
         # The template site keeps its own start page.

@@ -12,8 +12,10 @@
   <meta property="og:url" content="{{ site_url }}{{ request.path }}">
   {% block og_image %}{% endblock %}
   <link rel="stylesheet" href="{% static 'web/site.css' %}">
+  <link rel="stylesheet" href="{% static 'shared/lightbox.css' %}">
   <link rel="icon" href="{% static 'web/logo.svg' %}" type="image/svg+xml">
   <script src="{% static 'web/site.js' %}" defer></script>
+  <script src="{% static 'shared/lightbox.js' %}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{% translate "Zum Inhalt springen" %}</a>
