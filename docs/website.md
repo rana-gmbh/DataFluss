@@ -137,6 +137,21 @@ imprint and privacy are the catalog's pages, which cover all three hosts. Locall
 To change screenshots: replace the files in `docs/screenshots/` and write the WebP files again (1600 px wide for the
 large ones, 1200 px for the pair).
 
+The header and footer of the main page are the includes `home/_header.html` and `home/_footer.html`, shared with the
+service page.
+
+### The service page (datafluss.de/service)
+
+`/service/` (English: `/en/service/`, `home/services.html`) describes what Rana GmbH offers around DataFluss: building
+and adjusting databases, replacing legacy systems (CRM, knowledge platforms, ERP modules), hosting and maintenance. The
+main page has a teaser section that links there. At the end is an enquiry form (name, organisation, e-mail, phone,
+topic, message). A valid enquiry becomes one mail to the addresses in `SERVICE_NOTIFY` (default `info@ranagmbh.de`,
+the first address is shown beside the form) with the sender as Reply-To, so answering the mail answers the sender;
+nothing is stored on the server. The view is exempt from CSRF so that the page keeps setting no cookie; instead the
+form carries the signed stamp and the trap field of `konten/limits.py`, and one address may send five enquiries a day
+(`contact` in `LIMITS`). After sending, the page shows a thank-you note at `/service/?gesendet=1`. The privacy page
+has a paragraph on the form; `check --deploy` warns when `SERVICE_NOTIFY` is empty (`web.W003`).
+
 ## Running it
 
 Locally (SQLite in `web/data/`, mails in the console):
@@ -192,6 +207,7 @@ its own PostgreSQL. Everything below happens in your accounts; nothing of it is 
    | `SITES_URL` | `https://databases.datafluss.de` (websites people publish; see *Websites*) |
    | `SITES_QUOTA_MB`, `SITES_PER_ACCOUNT` | optional, `200` and `3` |
    | `HOME_URL` | `https://datafluss.de` (the main page; www redirects to it) |
+   | `SERVICE_NOTIFY` | optional: where enquiries from `/service/` go, comma-separated; default `info@ranagmbh.de` |
 
 6. **Deploy**, then in the application's terminal (the container starts in `/app`):
 

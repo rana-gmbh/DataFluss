@@ -1,0 +1,7 @@
+{% load static i18n %}<footer class="foot">
+  <div class="wrap foot-row">
+    <span>© Rana GmbH · <a href="{{ repository }}">GitHub</a> · <a href="{{ catalog_url }}">DataFluss Templates</a></span>
+    <span><a href="{{ catalog_url }}/impressum/">{% translate "Impressum" %}</a> · <a href="{{ catalog_url }}/datenschutz/">{% translate "Datenschutz" %}</a></span>
+    <nav class="lang" aria-label="{% translate 'Sprache' %}">{% get_available_languages as languages %}{% for code, name in languages %}{% get_language_info for code as info %}<a href="{% url 'language' code %}?next={% if code == 'en' %}{{ page_en }}{% else %}{{ page_de }}{% endif %}" lang="{{ code }}" hreflang="{{ code }}"{% if code == LANG %} class="current" aria-current="true"{% endif %}>{{ info.name_local }}</a>{% endfor %}</nav>
+  </div>
+</footer>

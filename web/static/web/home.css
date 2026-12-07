@@ -38,3 +38,32 @@ figcaption { margin-top: 8px; }
 .whatsnew-more { font-size: 15px; }
 @media (max-width: 900px) { .grid3, .show, .show-flip, .catalog, .pair { grid-template-columns: 1fr; } .show-flip .show-text { order: 0; } .intro { padding-top: 32px; } }
 .nav a.btn-primary { color: var(--accent-ink); }
+/* The services of Rana GmbH: a teaser on the main page and the service page (home/services.html). */
+.services { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; padding-top: 64px; }
+.services .show-text .btn { margin-top: 6px; }
+.feature-link { display: block; color: var(--ink); } .feature-link:hover { border-color: var(--accent); text-decoration: none; box-shadow: 0 4px 18px rgb(0 0 0 / .06); }
+.services-grid { margin-top: 0; }
+.service-intro { padding: 48px 0 8px; max-width: 800px; }
+.service-intro h1 { font-size: clamp(28px, 4.5vw, 44px); letter-spacing: -.02em; line-height: 1.12; margin-bottom: 14px; }
+.service-intro .lead { font-size: 17px; }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); }
+.offer:first-of-type { border-top: 0; }
+.offer h2 { margin-bottom: 8px; } .offer .show-text p { margin-top: 0; }
+.offer .checks { font-size: 15px; } .offer .checks li { margin-bottom: 10px; }
+.offer .examples { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink-2); font-size: 14px; }
+.how-it-works { padding-top: 48px; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 18px; color: var(--ink-2); }
+.steps li::before { content: counter(step); display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; line-height: 28px; text-align: center; margin-bottom: 10px; }
+.steps b { display: block; color: var(--ink); margin-bottom: 4px; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; padding-top: 64px; }
+.contact .show-text p { margin-top: 0; }
+.contact .panel { margin: 0; padding: 20px 22px; }
+.contact .panel label:first-of-type { margin-top: 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .fields .full { grid-column: 1 / -1; }
+.contact .msg { margin-bottom: 14px; }
+.sent { background: var(--ok-soft); color: var(--ok); border-radius: var(--radius); padding: 18px 20px; }
+.sent h3 { color: inherit; margin: 0 0 6px; font-size: 17px; } .sent p { margin: 0; }
+.nav a.current { color: var(--ink); font-weight: 600; }
+@media (max-width: 900px) { .services, .offer, .contact, .fields { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }

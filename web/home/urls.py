@@ -9,6 +9,8 @@ from . import views
 urlpatterns = [
     path("", views.index, name="home"),
     path("en/", views.index, {"language": "en"}, name="home_en"),  # the English page at an address of its own
+    path("service/", views.services, name="services"),  # what Rana GmbH offers around DataFluss, with a contact form
+    path("en/service/", views.services, {"language": "en"}, name="services_en"),
     path("sprache/<str:code>/", konten_views.language, name="language"),
     path("healthz/", katalog_views.healthz, name="healthz"),
     path("robots.txt", views.robots, name="robots"),

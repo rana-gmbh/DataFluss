@@ -21,4 +21,6 @@ def site_ready(app_configs, **kwargs):
         found.append(Warning("TRUST_PROXY ist aus: Hinter Coolifys Proxy zählen die Limits dann alle Besucher als einen.", id="web.W001"))
     if not settings.REVIEW_NOTIFY:
         found.append(Warning("REVIEW_NOTIFY ist leer: Niemand erfährt per Mail von neuen Einreichungen und Meldungen.", id="web.W002"))
+    if not settings.SERVICE_NOTIFY:
+        found.append(Warning("SERVICE_NOTIFY ist leer: Anfragen über datafluss.de/service kommen nirgends an.", id="web.W003"))
     return found

@@ -28,20 +28,7 @@
   <link rel="icon" href="{% static 'web/logo.svg' %}" type="image/svg+xml">
 </head>
 <body class="home">
-<a class="skip" href="#main">{% translate "Zum Inhalt springen" %}</a>
-<header class="top">
-  <div class="wrap top-row">
-    <a class="brand" href="/{% if LANG == 'en' %}en/{% endif %}"><img src="{% static 'web/logo.svg' %}" alt="" width="28" height="28"><span>DataFluss</span></a>
-    <nav class="nav" aria-label="{% translate 'Hauptmenü' %}">
-      <a href="#neu">{% translate "Neu" %}</a>
-      <a href="#funktionen">{% translate "Funktionen" %}</a>
-      <a href="#beispiele">{% translate "Beispiele" %}</a>
-      <a href="{{ catalog_url }}">{% translate "Vorlagen" %}</a>
-      <a href="{{ repository }}">GitHub</a>
-      <a class="btn btn-sm btn-primary" href="#download">{% translate "Herunterladen" %}</a>
-    </nav>
-  </div>
-</header>
+{% include "home/_header.html" %}
 <main id="main" tabindex="-1">
   <section class="intro wrap">
     <img class="intro-logo" src="{% static 'web/logo.svg' %}" alt="" width="72" height="72">
@@ -160,7 +147,21 @@
       <div class="feature"><h3>Windows</h3><p class="muted small">{% translate "Windows 10 und 11, x64, signiert" %}</p>
         <a class="btn btn-primary" href="{{ release.windows|default:releases }}">{% translate "Installer laden" %}</a>{% if release.windows_size %} <span class="muted small">{{ release.windows_size|filesizeformat }}</span>{% endif %}</div>
       <div class="feature"><h3>{% translate "Server" %}</h3><p class="muted small">{% translate "Docker-Image für Coolify oder Docker Compose" %}</p>
-        <code class="small">ghcr.io/rana-gmbh/datafluss</code><p class="small" style="margin-top: auto; padding-top: 14px"><a href="{{ repository }}/blob/main/docs/server.md">{% translate "Anleitung" %}</a></p></div>
+        <code class="small">ghcr.io/rana-gmbh/datafluss</code><p class="small"><a href="{{ repository }}/blob/main/docs/server.md">{% translate "Anleitung" %}</a></p></div>
+    </div>
+  </section>
+
+  <section id="service" class="wrap services">
+    <div class="show-text">
+      <p class="eyebrow">{% translate "Service der Rana GmbH" %}</p>
+      <h2>{% translate "Für Firmen und Organisationen, die nicht selbst bauen wollen" %}</h2>
+      <p>{% translate "DataFluss bleibt kostenlos und Open Source. Wer eine Datenbank nach Maß braucht, ein altes System ablösen oder den Betrieb abgeben möchte, bekommt beides von der Rana GmbH in Leipzig, die DataFluss entwickelt." %}</p>
+      <a class="btn btn-primary" href="{{ services_url }}">{% translate "Mehr zum Service" %}</a>
+    </div>
+    <div class="grid3 services-grid">
+      <a class="feature feature-link" href="{{ services_url }}#datenbanken"><h3>{% translate "Datenbanken nach Maß" %}</h3><p>{% translate "Wir bilden Ihre Abläufe in Tabellen, Seiten, Drucken und Rechten ab – und passen sie an, wenn sich die Arbeit ändert." %}</p></a>
+      <a class="feature feature-link" href="{{ services_url }}#abloesen"><h3>{% translate "Alte Systeme ablösen" %}</h3><p>{% translate "CRM, Wissensplattform, ERP-Module oder Tabellen-Inseln: Daten übernehmen, Funktionen nachbauen, Lizenzkosten sparen." %}</p></a>
+      <a class="feature feature-link" href="{{ services_url }}#hosting"><h3>{% translate "Hosting und Wartung" %}</h3><p>{% translate "Ein DataFluss-Server für Ihr Team, mit Updates, Sicherungen und Ansprechpartner – oder Betreuung auf Ihrem eigenen Server." %}</p></a>
     </div>
   </section>
 
@@ -170,12 +171,6 @@
     <a class="btn" href="{{ repository }}">{% translate "DataFluss auf GitHub" %}</a>
   </section>
 </main>
-<footer class="foot">
-  <div class="wrap foot-row">
-    <span>© Rana GmbH · <a href="{{ repository }}">GitHub</a> · <a href="{{ catalog_url }}">DataFluss Templates</a></span>
-    <span><a href="{{ catalog_url }}/impressum/">{% translate "Impressum" %}</a> · <a href="{{ catalog_url }}/datenschutz/">{% translate "Datenschutz" %}</a></span>
-    <nav class="lang" aria-label="{% translate 'Sprache' %}">{% get_available_languages as languages %}{% for code, name in languages %}{% get_language_info for code as info %}<a href="{% url 'language' code %}?next=/{% if code == 'en' %}en/{% endif %}" lang="{{ code }}" hreflang="{{ code }}"{% if code == LANG %} class="current" aria-current="true"{% endif %}>{{ info.name_local }}</a>{% endfor %}</nav>
-  </div>
-</footer>
+{% include "home/_footer.html" %}
 </body>
 </html>

@@ -18,6 +18,7 @@ LIMITS = {
     "upload": (10, 86400),
     "review": (30, 86400),
     "report": (20, 86400),
+    "contact": (5, 86400),
 }
 FORM_SALT = "datafluss-web.form"
 MIN_SECONDS = 3

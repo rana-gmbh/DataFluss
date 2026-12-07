@@ -142,6 +142,8 @@ DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "DataFluss Templates <
 EMAIL_BACKEND = ("django.core.mail.backends.smtp.EmailBackend" if EMAIL_HOST else "django.core.mail.backends.console.EmailBackend")
 # Who hears of new uploads and reports (comma-separated); empty: nobody, the queue is still there.
 REVIEW_NOTIFY = [a for a in os.environ.get("REVIEW_NOTIFY", "").split(",") if a]
+# Where enquiries from datafluss.de/service go (comma-separated); the first address is shown on the page.
+SERVICE_NOTIFY = [a for a in os.environ.get("SERVICE_NOTIFY", "info@ranagmbh.de").split(",") if a]
 
 LOGGING = {"version": 1, "disable_existing_loggers": False, "handlers": {"console": {"class": "logging.StreamHandler"}},
            "root": {"handlers": ["console"], "level": "WARNING"}}

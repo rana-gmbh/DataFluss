@@ -1,0 +1,15 @@
+{% load static i18n %}<a class="skip" href="#main">{% translate "Zum Inhalt springen" %}</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{{ root }}"><img src="{% static 'web/logo.svg' %}" alt="" width="28" height="28"><span>DataFluss</span></a>
+    <nav class="nav" aria-label="{% translate 'Hauptmenü' %}">
+      <a href="{{ root }}#neu">{% translate "Neu" %}</a>
+      <a href="{{ root }}#funktionen">{% translate "Funktionen" %}</a>
+      <a href="{{ root }}#beispiele">{% translate "Beispiele" %}</a>
+      <a href="{{ catalog_url }}">{% translate "Vorlagen" %}</a>
+      <a href="{{ repository }}">GitHub</a>
+      <a href="{{ services_url }}"{% if services_page %} class="current" aria-current="page"{% endif %}>{% translate "Service" %}</a>
+      <a class="btn btn-sm btn-primary" href="{{ root }}#download">{% translate "Herunterladen" %}</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,135 @@
+{% load static i18n %}<!doctype html>{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% translate "Service" %} – DataFluss · {% translate "Datenbanken nach Maß, Ablösung alter Systeme, Hosting" %}</title>
+  <link rel="canonical" href="{{ page_url }}">
+  <link rel="alternate" hreflang="de" href="{{ home_url }}{{ page_de }}">
+  <link rel="alternate" hreflang="en" href="{{ home_url }}{{ page_en }}">
+  <link rel="alternate" hreflang="x-default" href="{{ home_url }}{{ page_de }}">
+  <meta name="description" content="{% translate 'Die Rana GmbH, die DataFluss entwickelt, baut Datenbanken nach Maß, löst alte CRM-, Wissens- und ERP-Lösungen ab und betreibt DataFluss-Server für Firmen und Organisationen.' %}">
+  <meta name="robots" content="{% if sent or errors %}noindex{% else %}index,follow{% endif %}">
+  <meta property="og:site_name" content="DataFluss">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% translate 'DataFluss-Service der Rana GmbH' %}">
+  <meta property="og:description" content="{% translate 'Datenbanken nach Maß, Ablösung alter Systeme, Hosting und Wartung – von den Entwicklern von DataFluss.' %}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:locale" content="{% if LANG == 'en' %}en_US{% else %}de_DE{% endif %}">
+  <meta property="og:image" content="{{ home_url }}{% static 'home/share.jpg' %}">
+  <link rel="stylesheet" href="{% static 'web/site.css' %}">
+  <link rel="stylesheet" href="{% static 'web/home.css' %}">
+  <link rel="icon" href="{% static 'web/logo.svg' %}" type="image/svg+xml">
+</head>
+<body class="home">
+{% include "home/_header.html" %}
+<main id="main" tabindex="-1">
+  <section class="service-intro wrap">
+    <p class="eyebrow">{% translate "Service der Rana GmbH" %}</p>
+    <h1>{% translate "DataFluss für Ihre Firma oder Organisation – eingerichtet, umgezogen und betrieben von denen, die es entwickeln." %}</h1>
+    <p class="lead">{% translate "DataFluss ist kostenlos und Open Source, und das bleibt so. Viele richten ihre Datenbank selbst ein. Wer dafür keine Zeit hat, Abläufe mit vielen Beteiligten abbilden muss oder ein gewachsenes System ablösen will, bekommt Hilfe von der Rana GmbH in Leipzig: Wir entwickeln DataFluss und kennen jede Ecke davon." %}</p>
+    <p><a class="btn btn-primary btn-lg" href="#kontakt">{% translate "Anfrage schicken" %}</a> <a class="btn btn-lg" href="{{ root }}">{% translate "Was DataFluss kann" %}</a></p>
+  </section>
+
+  <section class="wrap">
+    <div id="datenbanken" class="offer">
+      <div class="show-text">
+        <p class="eyebrow">{% translate "Erstellen und anpassen" %}</p>
+        <h2>{% translate "Datenbanken, die Ihre Abläufe abbilden" %}</h2>
+        <p>{% translate "Wir hören zu, wie bei Ihnen gearbeitet wird, und bauen daraus Tabellen, Verknüpfungen, Seiten, Drucke und Rechte in DataFluss – als eigene Datenbank oder auf einer unserer Vorlagen. Danach passen wir an, was sich im Betrieb ändert." %}</p>
+      </div>
+      <div>
+        <ul class="checks">
+          <li>{% translate "Workshop zu Ihren Abläufen, dann ein Prototyp mit Ihren echten Fällen – meist innerhalb weniger Tage." %}</li>
+          <li>{% translate "Datensatzseiten und Druckvorlagen (Listen, Briefe, Ausweise, Belege) so, wie Ihr Team sie braucht." %}</li>
+          <li>{% translate "Rollen und Rechte bis hinunter zum einzelnen Feld, Verlauf jeder Änderung, Import und Export." %}</li>
+          <li>{% translate "Einführung und Schulung; später Anpassungen nach Aufwand oder mit festem Kontingent." %}</li>
+        </ul>
+        <p class="examples">{% translate "Zum Beispiel: Kunden und Aufträge, Mitglieder und Beiträge, Projekte und Zeiten, Inventar und Wartung, Bewerbungen, Veranstaltungen, Wissenssammlungen." %}</p>
+      </div>
+    </div>
+
+    <div id="abloesen" class="offer">
+      <div class="show-text">
+        <p class="eyebrow">{% translate "Ablösen" %}</p>
+        <h2>{% translate "Alte, teure oder zu große Systeme ersetzen" %}</h2>
+        <p>{% translate "Viele Firmen zahlen für ein CRM, eine Wissensplattform oder ERP-Module pro Nutzer und Monat – und nutzen einen Bruchteil davon. Andere halten eine alte Access- oder Excel-Lösung am Leben, die nur noch eine Person versteht. Wir übernehmen die Daten in DataFluss und bauen die Funktionen nach, die Sie wirklich brauchen." %}</p>
+      </div>
+      <div>
+        <ul class="checks">
+          <li>{% translate "Bestandsaufnahme: Welche Daten, welche Funktionen, wer arbeitet damit, was darf nicht verloren gehen." %}</li>
+          <li>{% translate "Datenübernahme aus Exporten, Tabellen oder Datenbanken – mit Probelauf, bevor umgeschaltet wird." %}</li>
+          <li>{% translate "Parallelbetrieb bis zum Stichtag, dann Abschaltung des alten Systems." %}</li>
+          <li>{% translate "Keine Lizenzkosten pro Nutzer: DataFluss ist frei. Sie zahlen für unsere Arbeit, nicht für Sitze." %}</li>
+        </ul>
+        <p class="examples">{% translate "Typische Kandidaten: CRM- und Kontaktverwaltungen, Wissens- und Dokumentationsplattformen, kleine ERP-Module (Artikel, Lager, Aufträge), Mitgliederverwaltungen, Access-Datenbanken, Excel-Inseln, Abos bei Airtable oder Ninox." %}</p>
+      </div>
+    </div>
+
+    <div id="hosting" class="offer">
+      <div class="show-text">
+        <p class="eyebrow">{% translate "Betreiben" %}</p>
+        <h2>{% translate "Hosting und Wartung Ihrer DataFluss-Datenbanken" %}</h2>
+        <p>{% translate "Ein DataFluss-Server verbindet die Macs und PCs Ihres Teams und hält alle auf demselben Stand. Wir richten ihn ein und betreiben ihn für Sie – bei einem deutschen Anbieter mit Auftragsverarbeitungsvertrag oder auf Ihrem eigenen Server." %}</p>
+      </div>
+      <div>
+        <ul class="checks">
+          <li>{% translate "Einrichtung mit verschlüsselter Verbindung, Benutzern, Rollen und Zwei-Faktor-Anmeldung." %}</li>
+          <li>{% translate "Updates auf jede neue Version, tägliche Sicherungen und Wiederherstellung, Überwachung." %}</li>
+          <li>{% translate "Ein fester Ansprechpartner für Fragen aus dem Team und für Änderungen an der Datenbank." %}</li>
+          <li>{% translate "Ihre Daten bleiben Ihre: jederzeit vollständig exportierbar, der Server jederzeit selbst übernehmbar." %}</li>
+        </ul>
+        <p class="examples">{% translate "Monatlich kündbar, mit Preis je Server und Datenbank – nicht je Nutzer." %}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap how-it-works">
+    <h2>{% translate "So läuft es ab" %}</h2>
+    <ol class="steps">
+      <li><b>{% translate "Gespräch" %}</b>{% translate "Sie beschreiben, worum es geht; wir fragen nach. Kostenlos und unverbindlich, per Telefon oder Video." %}</li>
+      <li><b>{% translate "Angebot" %}</b>{% translate "Sie bekommen ein Angebot mit klarem Umfang und Preis – als Festpreis für den Aufbau oder nach Aufwand." %}</li>
+      <li><b>{% translate "Umsetzung" %}</b>{% translate "Wir bauen und zeigen Zwischenstände; Sie probieren mit echten Fällen, bis es passt." %}</li>
+      <li><b>{% translate "Übergabe" %}</b>{% translate "Einführung, Schulung, Dokumentation. Danach betreuen wir weiter – oder Sie machen allein weiter, ganz wie Sie wollen." %}</li>
+    </ol>
+  </section>
+
+  <section id="kontakt" class="wrap contact">
+    <div class="show-text">
+      <p class="eyebrow">{% translate "Kontakt" %}</p>
+      <h2>{% translate "Erzählen Sie uns von Ihrem Vorhaben" %}</h2>
+      <p>{% translate "Ein paar Sätze reichen. Wir melden uns in der Regel innerhalb von zwei Werktagen." %}</p>
+      {% if contact_mail %}<p>{% translate "Lieber direkt schreiben?" %} <a href="mailto:{{ contact_mail }}">{{ contact_mail }}</a></p>{% endif %}
+      <p class="muted small">Rana GmbH · Leipzig · <a href="https://ranagmbh.de">ranagmbh.de</a></p>
+    </div>
+    {% if sent %}
+    <div class="sent" role="status">
+      <h3>{% translate "Danke, Ihre Anfrage ist angekommen." %}</h3>
+      <p>{% translate "Wir melden uns bei Ihnen per E-Mail oder Telefon." %}</p>
+    </div>
+    {% else %}
+    <form method="post" action="{{ form_action }}#kontakt" class="panel form">
+      {% if errors %}<div class="msg msg-error" role="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+      <div class="fields">
+        <div><label for="f-name">{% translate "Name" %}</label><input class="input" id="f-name" name="name" value="{{ form.name }}" maxlength="120" required autocomplete="name"></div>
+        <div><label for="f-org">{% translate "Firma oder Organisation" %}</label><input class="input" id="f-org" name="organisation" value="{{ form.organisation }}" maxlength="160" autocomplete="organization"></div>
+        <div><label for="f-email">{% translate "E-Mail" %}</label><input class="input" id="f-email" type="email" name="email" value="{{ form.email }}" maxlength="200" required autocomplete="email"></div>
+        <div><label for="f-phone">{% translate "Telefon (freiwillig)" %}</label><input class="input" id="f-phone" type="tel" name="phone" value="{{ form.phone }}" maxlength="60" autocomplete="tel"></div>
+        <div class="full"><label for="f-topic">{% translate "Worum geht es?" %}</label>
+          <select class="input" id="f-topic" name="topic" required>
+            <option value=""{% if not form.topic %} selected{% endif %}>{% translate "Bitte wählen" %}</option>
+            {% for key, label in topics %}<option value="{{ key }}"{% if form.topic == key %} selected{% endif %}>{% translate label %}</option>{% endfor %}
+          </select></div>
+        <div class="full"><label for="f-message">{% translate "Ihr Anliegen" %}</label>
+          <textarea class="input" id="f-message" name="message" rows="6" maxlength="4000" required placeholder="{% translate 'Was soll die Datenbank können? Was nutzen Sie heute? Wie viele Personen arbeiten damit?' %}">{{ form.message }}</textarea></div>
+      </div>
+      <input type="hidden" name="stamp" value="{{ stamp }}"><input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary">{% translate "Anfrage schicken" %}</button>
+      <p class="muted small">{% blocktranslate with url=catalog_url|add:"/datenschutz/" %}Ihre Angaben gehen als E-Mail an die Rana GmbH und werden nur für die Antwort auf Ihre Anfrage verwendet (<a href="{{ url }}">Datenschutz</a>).{% endblocktranslate %}</p>
+    </form>
+    {% endif %}
+  </section>
+</main>
+{% include "home/_footer.html" %}
+</body>
+</html>
