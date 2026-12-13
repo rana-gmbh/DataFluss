@@ -12,6 +12,8 @@ iOS, which allows no second process.
 | `src-tauri/src/servers.rs` | The list of servers in the app's data folder (`servers.json`), checking an address (`/sync/v1/info`, `/manifest.json`) |
 | `src-tauri/src/bridge.js` | Runs at the start of every page: marks a server's page with `<html data-app="ios">`, tells the app the page's colour and whether it keeps clear of the status bar itself |
 | `src-tauri/src/ios.rs` | The Rust side of the Swift helpers |
+| `src-tauri/gen/apple/Sources/datafluss-mobile/AppFeatures.swift` | What the app adds of its own: the lock (Face ID, Touch ID or the device code; it hides the pages in the app switcher), quick actions on the Home Screen icon (the servers opened last), keyboard shortcuts on the iPad (⌘R, ⌘[, ⌘], ⇧⌘L for the server list) |
+| `src-tauri/gen/apple/datafluss-mobile_iOS/PrivacyInfo.xcprivacy` | The privacy manifest the App Store requires: no tracking, no data collected, and the reasons for the APIs Apple asks about |
 | `src-tauri/gen/apple/` | The Xcode project (`project.yml`, made into the `.xcodeproj` by XcodeGen). `Sources/datafluss-mobile/WebHelpers.swift`: what WKWebView does not do by itself (JavaScript alerts, windows a page opens, PDFs and downloads in Quick Look, a page that did not load), fetching an address for the start screen, forgetting a server's cookies |
 | `icon.svg` | The app icon, full bleed as iOS wants it (iOS rounds the corners) |
 
@@ -58,12 +60,36 @@ app (long press on its icon) or its `Library/Caches` in the Simulator.
 `Info.plist` keys in `project.yml`, the translated texts in `*.lproj`, the launch screen); do not run
 `tauri ios init` again over it.
 
+## The lock, quick actions and keyboard shortcuts
+
+- **The lock** is off until it is turned on in the start screen's settings ("Mit Face ID sperren"; Touch ID,
+  Optic ID or the device code on devices without Face ID; not offered without a device code). Turning it on or
+  off asks first. When it is on, the app asks when it starts and after a minute in the background, and a
+  cover hides the pages in the app switcher. The setting is in `UserDefaults` (`lockEnabled`). In the
+  Simulator: Features → Face ID → Enrolled, then Matching Face; or
+  `xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit_Sim.pearl.match`.
+- **Quick actions**: a long press on the app icon offers the four servers opened last. A tap shows the start
+  screen, which opens the server as when the app starts with it (`open_shortcut` in `lib.rs`).
+- **Keyboard shortcuts** on an iPad with a keyboard: ⌘R reloads, ⌘[ and ⌘] go back and forward, ⇧⌘L shows
+  the server list. Holding ⌘ lists them.
+
 ## On a device and in the App Store
 
-Not set up yet. Signing uses the team in `tauri.conf.json` (`bundle.iOS.developmentTeam`, Rana GmbH). With a
-matching Simulator runtime or a device connected, `npx tauri ios build` builds an `.ipa`;
-`--export-method app-store-connect` is the one for TestFlight and the App Store. Each upload needs a higher
-`CFBundleVersion` than the last for the same version.
+Signing uses the team in `gen/apple/project.yml` (`DEVELOPMENT_TEAM`, Rana GmbH, D6P24X5377), the bundle ID
+`de.rana.datafluss.mobile`.
+
+```bash
+client/mobile/build-appstore.sh
+```
+
+builds the Rust library for devices, archives the app and exports `gen/apple/build/appstore/DataFluss.ipa`;
+with `--upload` it sends the build to App Store Connect for TestFlight. Each upload needs a higher build number
+(`CFBundleVersion`, `CURRENT_PROJECT_VERSION`): `BUILD_NUMBER`, else the date and time (`2612131745`). The
+version shown in the App Store is the one of `scripts/set-version.sh`. Xcode signs automatically and creates
+the certificate and profile it needs: it must be signed in with an account of the team (Xcode → Settings →
+Accounts), or the script gets an App Store Connect API key (`ASC_KEY_PATH`, `ASC_KEY_ID`, `ASC_ISSUER_ID`).
+
+What the App Store entry needs (texts, privacy answers, review notes): [APP-STORE.md](APP-STORE.md).
 
 ## Versions
 

@@ -10,13 +10,16 @@
 		041D3092E4847A55006A01FD /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7FB9143B816CF93227B19B5C /* UIKit.framework */; };
 		06D8214257677BABA5762F78 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 89DAB15B20B7B795C6990F63 /* Metal.framework */; };
 		1427A7629952C050FBA39B49 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 5A3075E92BAAD92BD4D74CEA /* assets */; };
+		37D250C1CE91AD3F8FB55516 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 27F93102D7D6B05AB351ADEB /* PrivacyInfo.xcprivacy */; };
 		3AD503DC7A696A7456E811BF /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 07F83F561048196111DD5C79 /* InfoPlist.strings */; };
+		4179DED7AADA9BAEE892C130 /* AppFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4B8B27C68097AAC0463472 /* AppFeatures.swift */; };
 		513A594D94484CCF0ED43D62 /* WebHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2B6D859D07A730F91EED09 /* WebHelpers.swift */; };
 		5C4FBF8893B6E9B5C8A5875C /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38B40BD67D17F5613C896C94 /* QuartzCore.framework */; };
 		851A903B6AEBB741A1C1CF7C /* libapp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B956FD679F3CD84F59A9A0B1 /* libapp.a */; };
 		9749F9BC198E65C45323FAEF /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FC565B2A509FFD19A203DDCC /* WebKit.framework */; };
 		9BBE27A36176716EC51E247C /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = 406FAC849813B6AC48FC643B /* main.mm */; };
 		9F28E465805D700AF449A495 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46A17238BDA5FA8D876D1DC4 /* Security.framework */; };
+		A5298A5FDDD2CE7E38151F49 /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D7FBB878F90E757C95B8C46 /* LocalAuthentication.framework */; };
 		B0898EB9F222F04A1FDBF758 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 98B2EFB8206C660C829AC527 /* CoreGraphics.framework */; };
 		BEFA440D2572B5622CFDDE64 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3A03AD3BDDDE25CC4D5116C /* Assets.xcassets */; };
 		CFE60DDC26AE29F1D7FE7C07 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 049FB7A51326B18136B6C658 /* MetalKit.framework */; };
@@ -26,10 +29,13 @@
 /* Begin PBXFileReference section */
 		049FB7A51326B18136B6C658 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
 		144C4C09AF6FF1C95419091E /* servers.rs */ = {isa = PBXFileReference; path = servers.rs; sourceTree = "<group>"; };
+		27F93102D7D6B05AB351ADEB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		38B40BD67D17F5613C896C94 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		3D7FBB878F90E757C95B8C46 /* LocalAuthentication.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LocalAuthentication.framework; path = System/Library/Frameworks/LocalAuthentication.framework; sourceTree = SDKROOT; };
 		406FAC849813B6AC48FC643B /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
 		44D7B7D275E39D19988FC0C4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		46A17238BDA5FA8D876D1DC4 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		4C4B8B27C68097AAC0463472 /* AppFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFeatures.swift; sourceTree = "<group>"; };
 		54A24C40A801A3FF79DBA5F2 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		5A3075E92BAAD92BD4D74CEA /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = SOURCE_ROOT; };
 		7FB9143B816CF93227B19B5C /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
@@ -59,6 +65,7 @@
 			files = (
 				851A903B6AEBB741A1C1CF7C /* libapp.a in Frameworks */,
 				B0898EB9F222F04A1FDBF758 /* CoreGraphics.framework in Frameworks */,
+				A5298A5FDDD2CE7E38151F49 /* LocalAuthentication.framework in Frameworks */,
 				06D8214257677BABA5762F78 /* Metal.framework in Frameworks */,
 				CFE60DDC26AE29F1D7FE7C07 /* MetalKit.framework in Frameworks */,
 				5C4FBF8893B6E9B5C8A5875C /* QuartzCore.framework in Frameworks */,
@@ -89,6 +96,7 @@
 		31A4F0BCD69DF09A24BBFDEB /* datafluss-mobile */ = {
 			isa = PBXGroup;
 			children = (
+				4C4B8B27C68097AAC0463472 /* AppFeatures.swift */,
 				406FAC849813B6AC48FC643B /* main.mm */,
 				BC2B6D859D07A730F91EED09 /* WebHelpers.swift */,
 				8B0EDB9B6D095ABED3413503 /* bindings */,
@@ -109,6 +117,7 @@
 			children = (
 				98B2EFB8206C660C829AC527 /* CoreGraphics.framework */,
 				B956FD679F3CD84F59A9A0B1 /* libapp.a */,
+				3D7FBB878F90E757C95B8C46 /* LocalAuthentication.framework */,
 				89DAB15B20B7B795C6990F63 /* Metal.framework */,
 				049FB7A51326B18136B6C658 /* MetalKit.framework */,
 				38B40BD67D17F5613C896C94 /* QuartzCore.framework */,
@@ -160,19 +169,20 @@
 			children = (
 				CCAA0E3F159F59031AE90DB3 /* datafluss-mobile_iOS.entitlements */,
 				E9774CB216AD5CC948F94656 /* Info.plist */,
+				27F93102D7D6B05AB351ADEB /* PrivacyInfo.xcprivacy */,
 				07F83F561048196111DD5C79 /* InfoPlist.strings */,
 			);
 			path = "datafluss-mobile_iOS";
 			sourceTree = "<group>";
 		};
-		"TEMP_48AB1014-7F35-4015-85EA-B411260329C7" /* x86_64 */ = {
+		"TEMP_635426B9-1573-4B88-B853-0849FE96D7E9" /* x86_64 */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = x86_64;
 			sourceTree = "<group>";
 		};
-		"TEMP_74DFCC2D-3665-4342-BDFB-8CE93DA980AF" /* arm64 */ = {
+		"TEMP_C5495A53-470E-42CF-ACE5-A16E40842BE5" /* arm64 */ = {
 			isa = PBXGroup;
 			children = (
 			);
@@ -246,6 +256,7 @@
 				BEFA440D2572B5622CFDDE64 /* Assets.xcassets in Resources */,
 				3AD503DC7A696A7456E811BF /* InfoPlist.strings in Resources */,
 				F29FCE177E7376C4E773794A /* LaunchScreen.storyboard in Resources */,
+				37D250C1CE91AD3F8FB55516 /* PrivacyInfo.xcprivacy in Resources */,
 				1427A7629952C050FBA39B49 /* assets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -281,6 +292,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4179DED7AADA9BAEE892C130 /* AppFeatures.swift in Sources */,
 				513A594D94484CCF0ED43D62 /* WebHelpers.swift in Sources */,
 				9BBE27A36176716EC51E247C /* main.mm in Sources */,
 			);
@@ -313,6 +325,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "datafluss-mobile_iOS/datafluss-mobile_iOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1.5.2;
 				DEVELOPMENT_TEAM = D6P24X5377;
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
@@ -465,6 +478,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "datafluss-mobile_iOS/datafluss-mobile_iOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1.5.2;
 				DEVELOPMENT_TEAM = D6P24X5377;
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;

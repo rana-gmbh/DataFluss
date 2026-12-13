@@ -136,6 +136,34 @@ fn sorted(mut list: Vec<Server>) -> Vec<Server> {
     list
 }
 
+/// The quick actions of the Home Screen icon: the servers opened last.
+fn update_shortcuts(list: &[Server]) {
+    let items: Vec<Value> = sorted(list.to_vec())
+        .into_iter()
+        .take(4)
+        .map(|s| json!({ "id": s.id, "title": s.name, "subtitle": servers::host_of(&s.url).unwrap_or_default() }))
+        .collect();
+    ios::set_shortcuts(&Value::Array(items));
+}
+
+/// A quick action: the start screen comes back and opens the server, as when the app starts with it.
+fn open_shortcut(app: &AppHandle, id: &str) {
+    let state = app.state::<AppState>();
+    {
+        let _guard = state.store.lock().unwrap();
+        let mut store = servers::load(app);
+        if !store.servers.iter().any(|s| s.id == id) {
+            return;
+        }
+        store.resume = Some(id.to_string());
+        let _ = servers::save(app, &store);
+    }
+    let launcher = state.launcher.lock().unwrap().clone();
+    if let (Some(window), Some(url)) = (app.get_webview_window("main"), launcher) {
+        let _ = window.navigate(url);
+    }
+}
+
 #[tauri::command]
 fn start_state(app: AppHandle, window: WebviewWindow, language: String) -> Result<Value, String> {
     launcher_only(&window)?;
@@ -148,7 +176,24 @@ fn start_state(app: AppHandle, window: WebviewWindow, language: String) -> Resul
 #[tauri::command]
 fn list_servers(app: AppHandle, window: WebviewWindow) -> Result<Vec<Server>, String> {
     launcher_only(&window)?;
-    Ok(sorted(servers::load(&app).servers))
+    let list = servers::load(&app).servers;
+    update_shortcuts(&list);
+    Ok(sorted(list))
+}
+
+/// The lock of the app: whether it is on and how this device unlocks (faceid, touchid, opticid, passcode, none).
+#[tauri::command]
+async fn lock_info(window: WebviewWindow) -> Result<Value, String> {
+    launcher_only(&window)?;
+    let (on, kind) = ios::lock_info().await;
+    Ok(json!({ "on": on, "kind": kind }))
+}
+
+/// Turns the lock on or off; iOS asks for Face ID or the code first. false when cancelled.
+#[tauri::command]
+async fn set_lock(window: WebviewWindow, on: bool) -> Result<bool, String> {
+    launcher_only(&window)?;
+    ios::set_lock(on).await
 }
 
 #[tauri::command]
@@ -241,6 +286,7 @@ async fn open_server(app: AppHandle, window: WebviewWindow, state: State<'_, App
         }
         store.resume = Some(id);
         servers::save(&app, &store)?;
+        update_shortcuts(&store.servers);
     }
     window.navigate(target).map_err(|e| e.to_string())
 }
@@ -249,13 +295,16 @@ async fn open_server(app: AppHandle, window: WebviewWindow, state: State<'_, App
 pub fn run() {
     tauri::Builder::default()
         .manage(AppState::default())
-        .invoke_handler(tauri::generate_handler![start_state, list_servers, add_server, rename_server, forget_sign_in, remove_server, open_server])
+        .invoke_handler(tauri::generate_handler![start_state, list_servers, add_server, rename_server, forget_sign_in, remove_server, open_server, lock_info, set_lock])
         .setup(|app| {
             // Files of earlier downloads: Quick Look has shown them, and Share has copied what was kept.
             if let Some(dir) = downloads_dir(app.handle()) {
                 let _ = std::fs::remove_dir_all(dir);
             }
+            let handle = app.handle().clone();
+            ios::on_shortcut(move |id| open_shortcut(&handle, &id));
             build_window(app.handle())?;
+            update_shortcuts(&servers::load(app.handle()).servers);
             Ok(())
         })
         .run(tauri::generate_context!())

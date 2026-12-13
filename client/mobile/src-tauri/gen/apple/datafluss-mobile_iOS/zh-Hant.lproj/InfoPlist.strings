@@ -1,3 +1,4 @@
 "NSCameraUsageDescription" = "DataFluss 伺服器可能需要一張照片，例如人員或裝置的照片。";
 "NSMicrophoneUsageDescription" = "僅在您為 DataFluss 伺服器錄製影片時使用。";
 "NSLocalNetworkUsageDescription" = "用於連線本機網路中的 DataFluss 伺服器。";
+"NSFaceIDUsageDescription" = "用於在您於設定中開啟鎖定後解鎖 DataFluss。";

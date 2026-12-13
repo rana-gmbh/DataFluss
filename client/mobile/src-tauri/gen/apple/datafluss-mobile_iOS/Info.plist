@@ -28,7 +28,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.5.2</string>
 	<key>CFBundleVersion</key>
-	<string>1.5.2</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
@@ -40,6 +40,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>A DataFluss server can ask for a photo, for example of a person or a device.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>To unlock DataFluss when you have turned on the lock in its settings.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>To reach a DataFluss server in your local network.</string>
 	<key>NSMicrophoneUsageDescription</key>

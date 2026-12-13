@@ -198,8 +198,45 @@ function confirmRemove(server) {
 // Settings
 
 function settings() {
+  lockSettings();
   $("#settings-sheet").showModal();
 }
+
+// The lock (AppFeatures.swift): Face ID, Touch ID or Optic ID, else the device code; none without a code.
+const LOCK_METHODS = { faceid: "Face ID", touchid: "Touch ID", opticid: "Optic ID" };
+
+async function lockSettings() {
+  try {
+    const info = await invoke("lock_info");
+    if (info.kind === "none") {
+      $("#lock-group").hidden = true;
+      return;
+    }
+    const method = LOCK_METHODS[info.kind] || t("Gerätecode");
+    $("#lock-label").textContent = t("Mit {method} sperren", { method });
+    $("#lock-hint").textContent = t("Beim Start und nach einer Minute im Hintergrund fragt DataFluss nach {method}. In der App-Übersicht bleiben die Seiten verborgen.",
+      { method: LOCK_METHODS[info.kind] || t("dem Gerätecode") });
+    $("#lock").checked = info.on;
+    $("#lock-group").hidden = false;
+  } catch {
+    $("#lock-group").hidden = true;
+  }
+}
+
+// iOS asks first; the switch moves only when it is done.
+$("#lock").addEventListener("change", async (event) => {
+  const box = event.target;
+  const on = box.checked;
+  box.checked = !on;
+  box.disabled = true;
+  try {
+    if (await invoke("set_lock", { on })) box.checked = on;
+  } catch (error) {
+    toast(message(error), true);
+  } finally {
+    box.disabled = false;
+  }
+});
 
 const select = $("#language");
 for (const [code, name] of window.I18N.languages) select.add(new Option(name, code, false, code === window.I18N.language));
