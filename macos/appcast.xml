@@ -3,23 +3,22 @@
     <channel>
         <title>DataFluss</title>
         <item>
-            <title>1.5.1</title>
-            <pubDate>Tue, 01 Dec 2026 11:22:36 +0000</pubDate>
+            <title>1.5.2</title>
+            <pubDate>Sun, 13 Dec 2026 14:50:14 +0000</pubDate>
             <link>https://github.com/rana-gmbh/DataFluss</link>
-            <sparkle:version>1.5.1</sparkle:version>
-            <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
+            <sparkle:version>1.5.2</sparkle:version>
+            <sparkle:shortVersionString>1.5.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<h2>DataFluss 1.5.1</h2>
+            <description><![CDATA[<h2>DataFluss 1.5.2</h2>
 <ul>
-  <li><strong>Security update.</strong> Fixes from a full security review: rights and hidden fields are now respected on more pages, lists, prints and exports, and in what connected computers may change or delete.</li>
-  <li><strong>Try it your way:</strong> "Mit erfundenen Daten ausprobieren" now offers every template with sample data, not only the school.</li>
-  <li>The guided tour shows templates, publishing and AI. "Masken" are now called "Datensatzseiten" everywhere.</li>
-  <li>Files you save from DataFluss are marked as downloaded, so macOS and Windows check them before they open.</li>
-  <li>No database change: servers and computers on 1.5.0 and 1.5.1 keep syncing.</li>
+  <li><strong>Phones and tablets:</strong> the web interface fits touch screens better, with larger buttons and fields, no zooming into fields on iPhone and iPad, and pages that keep clear of the notch and the home indicator.</li>
+  <li>Hints and the guided tour say "tap" instead of "click" on touch screens.</li>
+  <li>Pictures on published websites open large over the page.</li>
+  <li>No database change: servers and computers on 1.5.x keep syncing.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/rana-gmbh/DataFluss/releases/download/v1.5.1/DataFluss-1.5.1.zip" length="66046126" type="application/octet-stream" sparkle:edSignature="iTHUCrP3yYG85r2N2lwcC60ZGh5CQfByJxVff/vBu9fSOZtxYxYEmy2a8T+QUVpWJqI7AMETfnne8jHMPBf5Dw=="/>
+            <enclosure url="https://github.com/rana-gmbh/DataFluss/releases/download/v1.5.2/DataFluss-1.5.2.zip" length="66161247" type="application/octet-stream" sparkle:edSignature="Qk4r0ky0TRRw4r+T02kZEETkXSHGCr4L65BiO7IhFmaaFy6Y+3E4mOkBVoHYr47GmUUF/1CMf6eZHDBNWonzDw=="/>
         </item>
     </channel>
 </rss>

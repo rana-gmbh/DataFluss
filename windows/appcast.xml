@@ -4,18 +4,17 @@
     <title>DataFluss</title>
     <link>https://github.com/rana-gmbh/DataFluss</link>
     <item>
-      <title>DataFluss 1.5.1</title>
-      <pubDate>Tue, 01 Dec 2026 11:11:13 +0000</pubDate>
-      <sparkle:version>1.5.1</sparkle:version>
-      <description><![CDATA[<h2>DataFluss 1.5.1</h2>
+      <title>DataFluss 1.5.2</title>
+      <pubDate>Sun, 13 Dec 2026 14:47:13 +0000</pubDate>
+      <sparkle:version>1.5.2</sparkle:version>
+      <description><![CDATA[<h2>DataFluss 1.5.2</h2>
 <ul>
-  <li><strong>Security update.</strong> Fixes from a full security review: rights and hidden fields are now respected on more pages, lists, prints and exports, and in what connected computers may change or delete.</li>
-  <li><strong>Try it your way:</strong> "Mit erfundenen Daten ausprobieren" now offers every template with sample data, not only the school.</li>
-  <li>The guided tour shows templates, publishing and AI. "Masken" are now called "Datensatzseiten" everywhere.</li>
-  <li>Files you save from DataFluss are marked as downloaded, so macOS and Windows check them before they open.</li>
-  <li>No database change: servers and computers on 1.5.0 and 1.5.1 keep syncing.</li>
+  <li><strong>Phones and tablets:</strong> the web interface fits touch screens better, with larger buttons and fields, no zooming into fields on iPhone and iPad, and pages that keep clear of the notch and the home indicator.</li>
+  <li>Hints and the guided tour say "tap" instead of "click" on touch screens.</li>
+  <li>Pictures on published websites open large over the page.</li>
+  <li>No database change: servers and computers on 1.5.x keep syncing.</li>
 </ul>]]></description>
-      <enclosure url="https://github.com/rana-gmbh/DataFluss/releases/download/v1.5.1/DataFluss-1.5.1-setup.exe" sparkle:os="windows-x64" sparkle:installerArguments="/P /UPDATE /R" length="49619832" type="application/octet-stream" sparkle:edSignature="BRMCfoC5Qgo+nCStrGiZJfkpXvpQjeaazbkdiXNURaeLnX1MtUdwxrR4X5rKKcMKfb5yAQI5tKG+vjxSYeicAg=="/>
+      <enclosure url="https://github.com/rana-gmbh/DataFluss/releases/download/v1.5.2/DataFluss-1.5.2-setup.exe" sparkle:os="windows-x64" sparkle:installerArguments="/P /UPDATE /R" length="49635336" type="application/octet-stream" sparkle:edSignature="GUpWHmvbxN42fQSzoo8EWfoWGZixvLzP0ASqTRMWca5bOXjZ+xGbZg089yi8kLLU84XYdkMFob4w7nXD46gkAg=="/>
     </item>
   </channel>
 </rss>
