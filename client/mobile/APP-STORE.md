@@ -6,7 +6,7 @@ build itself: `client/mobile/build-appstore.sh` (see [README.md](README.md)).
 ## Steps
 
 1. **App Store Connect → Apps → +, New App**: platform iOS, name "DataFluss" (if it is taken: "DataFluss –
-   Datenbank"), primary language German, bundle ID `de.rana.datafluss.mobile` (Xcode registers it with the
+   Datenbank"), primary language German, bundle ID `com.rana-gmbh.datafluss` (Xcode registers it with the
    first signed build, or register it under Certificates, Identifiers & Profiles), SKU `datafluss-ios`.
 2. **Xcode → Settings → Accounts**: an Apple account of the team Rana GmbH (D6P24X5377), with the role App
    Manager or Admin. Xcode creates the distribution certificate and the profile itself. For builds without
@@ -16,7 +16,7 @@ build itself: `client/mobile/build-appstore.sh` (see [README.md](README.md)).
 3. `client/mobile/build-appstore.sh --upload`. After 10 to 30 minutes the build appears under TestFlight;
    internal testers (members of the team) can install it at once, without a review.
 4. The entries below, screenshots, then **Add for Review**.
-5. Deploy the web site first: the privacy policy at datafluss.de/datenschutz/ has a section on the app since
+5. Deploy the web site first: the privacy policy at templates.datafluss.de/datenschutz/ has a section on the app since
    December 2026.
 
 ## The entry
@@ -27,7 +27,7 @@ build itself: `client/mobile/build-appstore.sh` (see [README.md](README.md)).
 | Category | Productivity; second: Education |
 | Support URL | https://datafluss.de/service/ |
 | Marketing URL | https://datafluss.de/ |
-| Privacy policy URL | https://datafluss.de/datenschutz/ |
+| Privacy policy URL | https://templates.datafluss.de/datenschutz/ (linked from datafluss.de) |
 | Copyright | 2026 Rana GmbH |
 | Age rating | 4+: every question "None" or "No"; "Unrestricted Web Access": No (other sites open in Safari) |
 | Price | Free |

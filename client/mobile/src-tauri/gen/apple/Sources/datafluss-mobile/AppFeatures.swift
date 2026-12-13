@@ -206,7 +206,7 @@ final class CoverController: UIViewController {
 // MARK: - Quick actions on the Home Screen icon
 
 enum QuickActions {
-    static let openType = "de.rana.datafluss.mobile.open"
+    static let openType = "com.rana-gmbh.datafluss.open"
 
     /// [{id, title, subtitle}], the servers opened last first.
     @MainActor

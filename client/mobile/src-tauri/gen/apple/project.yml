@@ -1,6 +1,6 @@
 name: datafluss-mobile
 options:
-  bundleIdPrefix: de.rana.datafluss.mobile
+  bundleIdPrefix: com.rana-gmbh.datafluss
   deploymentTarget:
     iOS: 16.0
 fileGroups: [../../src]
@@ -11,7 +11,7 @@ settingGroups:
   app:
     base:
       PRODUCT_NAME: DataFluss
-      PRODUCT_BUNDLE_IDENTIFIER: de.rana.datafluss.mobile
+      PRODUCT_BUNDLE_IDENTIFIER: com.rana-gmbh.datafluss
       DEVELOPMENT_TEAM: D6P24X5377
 targetTemplates:
   app:

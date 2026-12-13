@@ -9,6 +9,13 @@
 #   ASC_KEY_PATH=/path/AuthKey_ABC123.p8 ASC_KEY_ID=ABC123 ASC_ISSUER_ID=<issuer> client/mobile/build-appstore.sh --upload
 # Without a matching Simulator runtime `npx tauri ios build` stops; this builds with cargo and xcodebuild.
 set -e
+# Rust from rustup, also when its toolchain is not on the PATH (no ~/.cargo/bin).
+if ! command -v cargo >/dev/null 2>&1; then
+  for dir in "$HOME/.cargo/bin" "$HOME"/.rustup/toolchains/stable-*/bin; do
+    [ -x "$dir/cargo" ] && PATH="$dir:$PATH" && break
+  done
+fi
+export PATH LANG="${LANG:-en_US.UTF-8}"
 destination=export
 [ "$1" = "--upload" ] && destination=upload
 cd "$(dirname "$0")/src-tauri"
@@ -30,9 +37,11 @@ if [ -n "$ASC_KEY_PATH" ]; then
   set -- -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
 fi
 
+# Unsigned: signing while archiving would need a development profile, and that a registered device. The
+# export signs it for distribution.
 xcodebuild -quiet -project datafluss-mobile.xcodeproj -scheme datafluss-mobile_iOS -configuration release \
   -sdk iphoneos -destination "generic/platform=iOS" -archivePath "$out/DataFluss.xcarchive" \
-  -allowProvisioningUpdates "$@" DATAFLUSS_RUST_PREBUILT=1 CURRENT_PROJECT_VERSION="$build" archive
+  DATAFLUSS_RUST_PREBUILT=1 CURRENT_PROJECT_VERSION="$build" CODE_SIGNING_ALLOWED=NO archive
 
 cat > "$out/ExportOptions.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
