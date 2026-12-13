@@ -518,7 +518,7 @@ dependencies = [
 
 [[package]]
 name = "datafluss-mobile"
-version = "1.5.1"
+version = "1.5.2"
 dependencies = [
  "getrandom 0.3.4",
  "serde",
