@@ -90,8 +90,10 @@ en: `database,school,administration,tables,server,records,inventory,forms,organi
 
 ### Screenshots
 
-Needed: iPhone 6.9" (1320 × 2868) and iPad 13" (2064 × 2752). The Simulators "iPhone 17 Pro Max" and "iPad Pro
-13-inch (M5)" give these sizes: build with `SIMULATOR=<UDID> client/mobile/build-simulator.sh --run`, open a
+Needed: "iPhone with Dynamic Island (medium display)", that is 6.1"/6.3" (1206 × 2622 or 1179 × 2556; App Store
+Connect refuses 6.9" there), and iPad 13" (2064 × 2752). The Simulators "iPhone 17 Pro" and "iPad Pro 13-inch
+(M5)" give these sizes. Shots from a 6.9" Simulator can be scaled: `sips -z 2622 1206 in.png --out out.png`.
+Build with `SIMULATOR=<UDID> client/mobile/build-simulator.sh --run`, open a
 demo server, then `xcrun simctl io <UDID> screenshot shot.png`. Good subjects: the server list, a table, a
 record on the iPad, a printout in Quick Look, the lock. Use demo data only, never real pupils.
 
