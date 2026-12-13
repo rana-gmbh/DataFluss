@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Ein DataFluss-Server kann nach einem Foto fragen, zum Beispiel von einer Person oder einem Gerät.";
+"NSMicrophoneUsageDescription" = "Nur wenn Sie für einen DataFluss-Server ein Video aufnehmen.";
+"NSLocalNetworkUsageDescription" = "Um einen DataFluss-Server im lokalen Netz zu erreichen.";

@@ -22,4 +22,6 @@ client/shell/src-tauri/target/
 client/shell/src-tauri/gen/
 client/shell/src-tauri/binaries/
 client/release/
+client/mobile/src-tauri/target/
+client/mobile/src-tauri/gen/schemas/
 dist/
