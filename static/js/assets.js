@@ -4,7 +4,7 @@
   // Keyed by the stable status value from the server; the label comes as status_label.
   const cls = { Ausgegeben: "badge-accent", Verfügbar: "badge-ok", Beschädigt: "badge-bad", Verkauft: "", Ausgemustert: "" };
   const table = new Tabulator(el, {
-    height: "calc(100vh - 215px)", layout: "fitDataStretch", ajaxURL: "/api/geraete/", selectableRows: "highlight", index: "id",
+    height: "calc(100dvh - 215px - var(--safe-top) - var(--safe-bottom))", layout: "fitDataStretch", ajaxURL: "/api/geraete/", selectableRows: "highlight", index: "id",
     placeholder: gettext("Keine Geräte"), initialSort: [{ column: "number", dir: "asc" }],
     rowFormatter: (row) => row.getElement().classList.toggle("row-active", row.getData().id === RecordPanel.activeId),
     columns: [

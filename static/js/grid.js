@@ -130,7 +130,7 @@
   const rowHeader = { formatter: "rowSelection", titleFormatter: "rowSelection", hozAlign: "center", headerHozAlign: "center", headerSort: false, width: 40, resizable: false, frozen: true };
 
   const table = new Tabulator("#grid", {
-    height: "calc(100vh - 215px)",
+    height: "calc(100dvh - 215px - var(--safe-top) - var(--safe-bottom))",
     layout: "fitDataStretch",
     index: "id",
     ajaxURL: cfg.dataUrl,

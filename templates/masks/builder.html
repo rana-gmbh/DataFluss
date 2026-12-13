@@ -12,7 +12,7 @@
   <button class="btn btn-primary" id="builder-publish">{% icon 'check' %}{% translate "Veröffentlichen" %}</button>
 </div>
 <div class="grid lg:grid-cols-[250px_minmax(0,1fr)_280px] gap-4 items-start">
-  <aside class="surface p-3 lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-6rem)] overflow-y-auto">
+  <aside class="surface p-3 lg:sticky lg:top-[calc(var(--header)+1rem)] lg:max-h-[calc(100dvh_-_var(--header)_-_2.5rem_-_var(--safe-bottom))] overflow-y-auto">
     <div class="flex items-center justify-between mb-2"><h2 class="section-title">{% translate "Felder" %}</h2><button class="btn btn-sm" id="builder-new-field">{% icon 'plus' %}{% translate "Neu" %}</button></div>
     <input id="palette-search" class="input h-8 mb-2 text-[13px]" placeholder="{% translate 'Feld suchen' %}" aria-label="{% translate 'Feld suchen' %}">
     <div id="palette-fields" class="space-y-1 mb-4"></div>
@@ -24,7 +24,7 @@
     <div id="builder-sections" class="space-y-4"></div>
     <button class="btn mt-4" id="builder-add-section">{% icon 'plus' %}{% translate "Abschnitt hinzufügen" %}</button>
   </div>
-  <aside class="surface p-3 lg:sticky lg:top-[4.5rem]">
+  <aside class="surface p-3 lg:sticky lg:top-[calc(var(--header)+1rem)]">
     <h2 class="section-title mb-2">{% translate "Eigenschaften" %}</h2><div id="builder-props"><p class="muted text-[13px]">{% translate "Element auswählen, um es anzupassen." %}</p></div>
     <details class="mt-4 pt-3 border-t" style="border-color: var(--line)"><summary class="section-title cursor-pointer">{% translate "Versionen" %}</summary>
       <div class="mt-2 space-y-1">{% for v in versions %}<form method="post" action="{% url 'mask_action' mask.pk %}" class="flex items-center gap-2 text-[12.5px]">{% csrf_token %}<span class="flex-1">{% blocktranslate trimmed with number=v.number %}Version {{ number }}{% endblocktranslate %} <span class="muted">{{ v.created_at|date:"d.m.Y" }}</span></span>{% if v.status == 'published' %}<span class="badge badge-ok">{% translate "Aktiv" %}</span>{% elif v.status == 'draft' %}<span class="badge badge-warn">{% translate "Entwurf" %}</span>{% else %}<input type="hidden" name="action" value="restore"><input type="hidden" name="number" value="{{ v.number }}"><button class="btn btn-sm" data-confirm="{% blocktranslate trimmed with number=v.number %}Version {{ number }} wieder aktivieren?{% endblocktranslate %}">{% translate "Aktivieren" %}</button>{% endif %}</form>{% endfor %}</div>

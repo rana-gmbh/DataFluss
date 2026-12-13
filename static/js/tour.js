@@ -6,6 +6,7 @@
   if (!data || !config) return;
   const all = JSON.parse(data.textContent);
   let steps = [], index = 0, spot = null, card = null, shown = false;
+  const touch = matchMedia("(pointer: coarse)").matches;
 
   const visible = (el) => {
     if (!el) return false;
@@ -70,7 +71,7 @@
     title.textContent = step.title;
     const text = document.createElement("p");
     text.style.cssText = "font-size:13px;line-height:1.45;margin:0 0 12px";
-    text.textContent = step.text;
+    text.textContent = (touch && step.touch) || step.text;
     const foot = document.createElement("div");
     foot.style.cssText = "display:flex;align-items:center;gap:6px";
     const count = document.createElement("span");
