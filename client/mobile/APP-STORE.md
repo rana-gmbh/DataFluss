@@ -95,6 +95,16 @@ Needed: iPhone 6.9" (1320 × 2868) and iPad 13" (2064 × 2752). The Simulators "
 demo server, then `xcrun simctl io <UDID> screenshot shot.png`. Good subjects: the server list, a table, a
 record on the iPad, a printout in Quick Look, the lock. Use demo data only, never real pupils.
 
+Tips from the first set (December 2026, German, in `store-screenshots/`, not in git):
+
+- Set the Simulator to German first (`xcrun simctl spawn <UDID> defaults write -g AppleLanguages -array de-DE`,
+  then reboot it), so Quick Look and the system texts match the German store page.
+- A clean status bar: `xcrun simctl status_bar <UDID> override --time 9:41 --batteryState discharging
+  --batteryLevel 100 --wifiBars 3 --cellularBars 4`.
+- iPad 13" also accepts landscape (2752 × 2064); with the sidebar, landscape looks better than portrait.
+- For "Mit Face ID sperren", enroll Face ID in the Simulator first (see README).
+- Typing into the Simulator: put the text on its clipboard with `xcrun simctl pbcopy <UDID>`, then Einsetzen.
+
 ## Review notes
 
 Apple's reviewers need a server they can sign in to, with demo data (a demo server, never one with real

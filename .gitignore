@@ -25,3 +25,6 @@ client/release/
 client/mobile/src-tauri/target/
 client/mobile/src-tauri/gen/schemas/
 dist/
+
+# App Store screenshots (large PNGs, uploaded by hand)
+client/mobile/store-screenshots/
