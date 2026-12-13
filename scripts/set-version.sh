@@ -30,12 +30,12 @@ apple = Path("client/mobile/src-tauri/gen/apple")
 project = apple / "project.yml"
 text = project.read_text()
 text = re.sub(r"(CFBundleShortVersionString: )\S+", rf"\g<1>{version}", text, count=1)
-text = re.sub(r'(CFBundleVersion: )"[^"]*"', rf'\g<1>"{version}"', text, count=1)
+text = re.sub(r'(CURRENT_PROJECT_VERSION: )"[^"]*"', rf'\g<1>"{version}"', text, count=1)
 project.write_text(text)
 plist = apple / "datafluss-mobile_iOS/Info.plist"
 text = plist.read_text()
-for key in ("CFBundleShortVersionString", "CFBundleVersion"):
-    text = re.sub(rf"(<key>{key}</key>\s*<string>)[^<]*(</string>)", rf"\g<1>{version}\g<2>", text, count=1)
+# CFBundleVersion is $(CURRENT_PROJECT_VERSION), the build number.
+text = re.sub(r"(<key>CFBundleShortVersionString</key>\s*<string>)[^<]*(</string>)", rf"\g<1>{version}\g<2>", text, count=1)
 plist.write_text(text)
 PY
 echo "Version $version in VERSION, tauri.conf.json, Cargo.toml, Cargo.lock and the iOS project"

@@ -58,7 +58,8 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         CFBundleShortVersionString: 1.5.2
-        CFBundleVersion: "1.5.2"
+        # The build number: the version for builds here, a higher number for each upload (build-appstore.sh).
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: DataFluss
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [de, en, zh-Hans, zh-Hant]
@@ -72,6 +73,7 @@ targets:
         NSCameraUsageDescription: A DataFluss server can ask for a photo, for example of a person or a device.
         NSMicrophoneUsageDescription: Only when you record a video for a DataFluss server.
         NSLocalNetworkUsageDescription: To reach a DataFluss server in your local network.
+        NSFaceIDUsageDescription: To unlock DataFluss when you have turned on the lock in its settings.
     entitlements:
       path: datafluss-mobile_iOS/datafluss-mobile_iOS.entitlements
     scheme:
@@ -81,6 +83,7 @@ targets:
     settings:
       base:
         SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1.5.2"
         ENABLE_BITCODE: false
         ARCHS: [arm64]
         VALID_ARCHS: arm64 
@@ -93,6 +96,7 @@ targets:
       - framework: libapp.a
         embed: false
       - sdk: CoreGraphics.framework
+      - sdk: LocalAuthentication.framework
       - sdk: Metal.framework
       - sdk: MetalKit.framework
       - sdk: QuartzCore.framework

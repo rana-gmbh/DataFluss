@@ -37,6 +37,13 @@ enum Texts {
         "retry": ["Erneut versuchen", "Try again", "重试", "重試"],
         "notLoaded": ["Seite nicht geladen", "Page not loaded", "页面未加载", "頁面未載入"],
         "downloadFailed": ["Download fehlgeschlagen", "Download failed", "下载失败", "下載失敗"],
+        "unlock": ["Entsperren", "Unlock", "解锁", "解鎖"],
+        "unlockReason": ["DataFluss entsperren", "Unlock DataFluss", "解锁 DataFluss", "解鎖 DataFluss"],
+        "lockOnReason": ["Sperre für DataFluss einschalten", "Turn on the lock for DataFluss", "为 DataFluss 开启锁定", "為 DataFluss 開啟鎖定"],
+        "lockOffReason": ["Sperre für DataFluss ausschalten", "Turn off the lock for DataFluss", "关闭 DataFluss 的锁定", "關閉 DataFluss 的鎖定"],
+        "reload": ["Neu laden", "Reload", "重新加载", "重新載入"],
+        "back": ["Zurück", "Back", "后退", "上一頁"],
+        "forward": ["Vorwärts", "Forward", "前进", "下一頁"],
     ]
 
     static func text(_ key: String) -> String {
@@ -102,6 +109,11 @@ final class WebHelpers: NSObject, WKUIDelegate {
         if let delegate = webView.navigationDelegate as? NSObject {
             addFailureReport(to: delegate, of: webView)
         }
+        // AppFeatures.swift. The window may come a moment later.
+        AppLock.shared.install()
+        QuickActions.install()
+        KeyCommands.install(on: webView)
+        DispatchQueue.main.async { KeyCommands.install(on: webView) }
     }
 
     override func responds(to selector: Selector!) -> Bool {

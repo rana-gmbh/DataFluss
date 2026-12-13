@@ -1,3 +1,4 @@
 "NSCameraUsageDescription" = "A DataFluss server can ask for a photo, for example of a person or a device.";
 "NSMicrophoneUsageDescription" = "Only when you record a video for a DataFluss server.";
 "NSLocalNetworkUsageDescription" = "To reach a DataFluss server in your local network.";
+"NSFaceIDUsageDescription" = "To unlock DataFluss when you have turned on the lock in its settings.";

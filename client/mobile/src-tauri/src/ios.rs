@@ -9,6 +9,9 @@
 //! - `open_external`: hands a link to iOS (Safari, Mail, Phone).
 //! - `forget_site`: removes the cookies and stored data of one server from the web view.
 //! - `set_language`: the start screen's language, for the texts of these dialogs.
+//! - `set_shortcuts`, `on_shortcut`: the quick actions of the Home Screen icon
+//!   (gen/apple/Sources/datafluss-mobile/AppFeatures.swift).
+//! - `lock_info`, `set_lock`: the lock with Face ID, Touch ID or the device code.
 //!
 //! On other systems (a desktop build for trying the start screen) these do nothing or fail.
 
@@ -35,6 +38,10 @@ extern "C" {
     fn datafluss_open_external(url: *const c_char);
     fn datafluss_forget_site(host: *const c_char);
     fn datafluss_set_language(code: *const c_char);
+    fn datafluss_set_shortcuts(json: *const c_char);
+    fn datafluss_on_shortcut(callback: extern "C" fn(*const c_char));
+    fn datafluss_lock_info(context: *mut c_void, callback: FetchCallback);
+    fn datafluss_set_lock(on: i32, context: *mut c_void, callback: FetchCallback);
 }
 
 fn text(pointer: *const c_char) -> String {
@@ -60,6 +67,18 @@ pub fn install(webview: *mut c_void) {
     }
     #[cfg(not(target_os = "ios"))]
     let _ = webview;
+}
+
+/// Starts a Swift function that calls `fetched` once, and waits for it.
+#[allow(unused_variables)]
+async fn answer(start: impl FnOnce(*mut c_void)) -> Fetched {
+    let (sender, receiver) = oneshot::channel::<Fetched>();
+    let context = Box::into_raw(Box::new(sender)) as *mut c_void;
+    #[cfg(target_os = "ios")]
+    start(context);
+    #[cfg(not(target_os = "ios"))]
+    fetched(context, 0, std::ptr::null(), c"Nur auf iPhone und iPad".as_ptr());
+    receiver.await.unwrap_or(Fetched { status: 0, url: String::new(), body: "Keine Antwort".into() })
 }
 
 pub async fn fetch(url: &str) -> Fetched {
@@ -118,4 +137,68 @@ pub fn set_language(code: &str) {
     }
     #[cfg(not(target_os = "ios"))]
     let _ = code;
+}
+
+/// The servers for the quick actions: [{id, title, subtitle}], at most four are shown.
+pub fn set_shortcuts(items: &serde_json::Value) {
+    let Ok(json) = CString::new(items.to_string()) else { return };
+    #[cfg(target_os = "ios")]
+    unsafe {
+        datafluss_set_shortcuts(json.as_ptr())
+    }
+    #[cfg(not(target_os = "ios"))]
+    let _ = json;
+}
+
+static ON_SHORTCUT: std::sync::OnceLock<Box<dyn Fn(String) + Send + Sync>> = std::sync::OnceLock::new();
+
+extern "C" fn shortcut(id: *const c_char) {
+    if let Some(handler) = ON_SHORTCUT.get() {
+        handler(text(id));
+    }
+}
+
+/// What a tap on a quick action does, with the server's id. Called by iOS on the main thread.
+pub fn on_shortcut(handler: impl Fn(String) + Send + Sync + 'static) {
+    let _ = ON_SHORTCUT.set(Box::new(handler));
+    #[cfg(target_os = "ios")]
+    unsafe {
+        datafluss_on_shortcut(shortcut)
+    }
+    #[cfg(not(target_os = "ios"))]
+    let _ = shortcut;
+}
+
+/// Whether the lock is on, and how this device unlocks: faceid, touchid, opticid, passcode or none.
+#[cfg_attr(not(target_os = "ios"), allow(unused_variables))]
+pub async fn lock_info() -> (bool, String) {
+    let answer = answer(|context| {
+        #[cfg(target_os = "ios")]
+        unsafe {
+            datafluss_lock_info(context, fetched)
+        }
+    })
+    .await;
+    if answer.url.is_empty() {
+        (false, "none".into())
+    } else {
+        (answer.status == 1, answer.url)
+    }
+}
+
+/// Turns the lock on or off after asking for Face ID or the code. Ok(false) when the person cancelled.
+#[cfg_attr(not(target_os = "ios"), allow(unused_variables))]
+pub async fn set_lock(on: bool) -> Result<bool, String> {
+    let answer = answer(|context| {
+        #[cfg(target_os = "ios")]
+        unsafe {
+            datafluss_set_lock(on as i32, context, fetched)
+        }
+    })
+    .await;
+    match (answer.status, answer.body.as_str()) {
+        (1, _) => Ok(true),
+        (_, "") => Ok(false),
+        (_, reason) => Err(reason.to_string()),
+    }
 }

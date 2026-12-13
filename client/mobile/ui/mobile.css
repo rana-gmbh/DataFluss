@@ -127,6 +127,18 @@ dialog .group { margin-bottom: 10px; }
 .field select { color: var(--accent); text-align: right; text-align-last: right; -webkit-appearance: none; appearance: none; }
 .field input::placeholder { color: var(--ink-2); opacity: .7; }
 .field .muted { flex: 1; text-align: right; }
+.switch-field > span:first-child { flex: 1; width: auto; }
+.field input.switch {
+  flex: none; width: 51px; height: 31px; border-radius: 16px; background: var(--field); position: relative; cursor: pointer;
+  -webkit-appearance: none; appearance: none; transition: background .2s;
+}
+.field input.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / .2); transition: transform .2s;
+}
+.field input.switch:checked { background: #34c759; }
+.field input.switch:checked::after { transform: translateX(20px); }
+.field input.switch:disabled { opacity: .6; }
 .hint { font-size: 13px; line-height: 1.4; padding: 0 16px 16px; }
 .error { color: var(--bad); font-size: 15px; line-height: 1.35; padding: 4px 16px 12px; -webkit-user-select: text; user-select: text; }
 .checking { display: flex; align-items: center; gap: 10px; padding: 4px 16px 12px; font-size: 15px; }
