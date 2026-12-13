@@ -2,7 +2,7 @@
 <html lang="{{ ui_language }}"{% if client %} data-client{% endif %}>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}{{ school.short_name }}{% endblock %} · {{ product_name|default:"DataFluss" }}</title>
   <meta name="csrf-token" content="{{ csrf_token }}">
   <meta name="app-language" content="{{ ui_language }}" data-name="{{ ui_language_name }}" data-name-scope="{{ ui_name_scope }}"{% if ui_single_language %} data-single="1"{% endif %}>
@@ -24,12 +24,12 @@
   {% if tour_steps %}<script src="{% static 'js/tour.js' %}" defer></script>{% endif %}
   <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
 </head>
-<body class="min-h-screen" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body class="min-h-dvh" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 <a class="skip-link" href="#main">{% translate "Zum Inhalt springen" %}</a>
 {% block shell %}
-<div class="flex min-h-screen" x-data="{ nav: false }">
+<div class="flex min-h-dvh" x-data="{ nav: false }">
   <div class="fixed inset-0 z-30 bg-black/40 lg:hidden" x-show="nav" x-cloak @click="nav = false"></div>
-  <aside class="fixed lg:sticky top-0 z-40 h-screen w-60 shrink-0 flex flex-col border-r transition-transform lg:translate-x-0"
+  <aside class="app-sidebar fixed lg:sticky top-0 z-40 h-dvh w-60 shrink-0 flex flex-col border-r transition-transform lg:translate-x-0"
          style="background: var(--surface); border-color: var(--line)" :class="nav ? 'translate-x-0' : '-translate-x-full'">
     {% if client %}
     <div class="db-switch relative shrink-0 border-b" style="border-color: var(--line)" data-tour="database" x-data="dbSwitcher" @keydown.escape="open = false" @click.outside="open = false">
@@ -63,11 +63,15 @@
       </div>
     </div>
     {% else %}
-    <a href="/" class="flex items-center gap-2.5 px-4 h-14 shrink-0 border-b" style="border-color: var(--line)">
-      {% if school.logo %}<img src="{{ school.logo.url }}" alt="" class="h-7 w-7 object-contain">
-      {% else %}<span class="h-7 w-7 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: var(--accent)">{{ school.short_name|slice:":1" }}</span>{% endif %}
-      <span class="font-semibold text-[13px] leading-tight truncate" title="{{ school.name }}">{{ school.short_name }}</span>
-    </a>
+    <div class="flex items-center h-14 shrink-0 border-b" style="border-color: var(--line)">
+      <a href="/" class="flex flex-1 min-w-0 items-center gap-2.5 px-4 h-full">
+        {% if school.logo %}<img src="{{ school.logo.url }}" alt="" class="h-7 w-7 object-contain">
+        {% else %}<span class="h-7 w-7 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: var(--accent)">{{ school.short_name|slice:":1" }}</span>{% endif %}
+        <span class="font-semibold text-[13px] leading-tight truncate" title="{{ school.name }}">{{ school.short_name }}</span>
+      </a>
+      {# Only in the iPhone and iPad app (client/mobile), which handles this address itself. #}
+      <a href="datafluss-app://servers" data-app-servers class="app-only btn btn-ghost btn-icon mr-2" title="{% translate 'Server wechseln' %}" aria-label="{% translate 'Server wechseln' %}">{% icon 'swap' %}</a>
+    </div>
     {% endif %}
     <nav class="flex-1 overflow-y-auto p-3 space-y-4" data-tour="nav">
       {% for title, items in nav %}
@@ -91,7 +95,7 @@
         </button>
       </div>
       {% endif %}
-      <div class="flex items-center gap-2 px-1" data-tour="account">
+      <div class="account-bar flex items-center gap-2 px-1" data-tour="account">
         <div class="min-w-0 flex-1">
           <div class="text-[13px] font-medium truncate">{{ request.user.display_name }}</div>
           <div class="text-[11px] muted">{{ request.user.get_role_display }}</div>
@@ -107,7 +111,7 @@
     </div>
   </aside>
   <div class="flex-1 min-w-0 flex flex-col">
-    <header class="sticky top-0 z-20 h-14 flex items-center gap-3 px-4 lg:px-6 border-b" style="background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-color: var(--line)">
+    <header class="app-header sticky top-0 z-20 h-14 flex items-center gap-3 px-4 lg:px-6 border-b" style="background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-color: var(--line)">
       <button class="btn btn-ghost btn-icon lg:hidden" @click="nav = true" aria-label="{% translate 'Menü' %}">{% icon 'menu' %}</button>
       {% if can_search %}
       <button class="input flex items-center gap-2 text-left max-w-md muted" data-open-search data-tour="search">

@@ -19,7 +19,7 @@
   {% else %}<form method="post" action="{% url 'record_new' table.key %}">{% csrf_token %}<button class="btn btn-primary">{% icon 'plus' %}{% translate "Neuer Datensatz" %}</button></form>{% endif %}{% endif %}
 </div>
 {% if table.description %}<p class="muted text-[13px] mb-2">{{ table.description }}</p>{% endif %}
-<p class="muted text-[12px] mb-2 hidden lg:block">{% translate "Klick öffnet den Datensatz, Doppelklick ändert die Zelle, ein Klick auf den Spaltentitel filtert." %}</p>
+<p class="muted text-[12px] mb-2 hidden lg:block"><span class="mouse-only">{% translate "Klick öffnet den Datensatz, Doppelklick ändert die Zelle, ein Klick auf den Spaltentitel filtert." %}</span><span class="touch-only">{% translate "Tippen öffnet den Datensatz, zweimaliges Tippen ändert die Zelle, Tippen auf den Spaltentitel filtert." %}</span></p>
 <div class="flex gap-4 items-start">
 <div class="flex-1 min-w-0 surface overflow-hidden">
   <div class="flex flex-wrap items-center gap-2 p-2 border-b" style="border-color: var(--line)">

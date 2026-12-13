@@ -12,11 +12,14 @@ STEPS = [
     {"anchor": "nav", "title": _("Bereiche"),
      "text": _("Links stehen alle Bereiche, die Ihre Rolle öffnen darf. Was Sie nicht sehen dürfen, erscheint gar nicht erst.")},
     {"anchor": "search", "title": _("Suche"),
-     "text": _("Datensätze in allen Bereichen finden: hier klicken oder ⌘K (unter Windows Strg+K) drücken.")},
+     "text": _("Datensätze in allen Bereichen finden: hier klicken oder ⌘K (unter Windows Strg+K) drücken."),
+     "touch": _("Datensätze in allen Bereichen finden: hier tippen.")},
     {"anchor": "nav-pupils", "capability": "pupil.view", "title": _("Listen"),
-     "text": _("In den Listen ändert ein Doppelklick eine Zelle. Spalten, Filter und Sortierung lassen sich als eigene Ansicht speichern.")},
+     "text": _("In den Listen ändert ein Doppelklick eine Zelle. Spalten, Filter und Sortierung lassen sich als eigene Ansicht speichern."),
+     "touch": _("In den Listen ändert zweimaliges Tippen eine Zelle. Spalten, Filter und Sortierung lassen sich als eigene Ansicht speichern.")},
     {"anchor": "nav-tables", "when": "has_tables", "title": _("Eigene Tabellen"),
-     "text": _("Tabellen, die Sie selbst gestalten: mit eigenen Feldern, Verknüpfungen und Berechnungen. Ein Klick öffnet einen Datensatz, ein Doppelklick ändert eine Zelle.")},
+     "text": _("Tabellen, die Sie selbst gestalten: mit eigenen Feldern, Verknüpfungen und Berechnungen. Ein Klick öffnet einen Datensatz, ein Doppelklick ändert eine Zelle."),
+     "touch": _("Tabellen, die Sie selbst gestalten: mit eigenen Feldern, Verknüpfungen und Berechnungen. Tippen öffnet einen Datensatz, zweimaliges Tippen ändert eine Zelle.")},
     {"anchor": "templates", "capability": "tables.design", "when": "templates_offered", "title": _("Vorlagen"),
      "text": _("Fertige Tabellen samt Datensatzseiten, Druckvorlagen und Ansichten, etwa für Filme, eine Bibliothek, ein Inventar oder ein Wiki. Weitere teilen andere auf templates.datafluss.de; eigene Tabellen lassen sich dort auch teilen.")},
     {"anchor": "nav-reports", "capability": "print.run", "title": _("Drucken"),
@@ -48,7 +51,9 @@ def steps_for(user):
             after = next((i for i, s in enumerate(steps) if s["anchor"] == step.get("after")), len(steps) - 1)
             steps.insert(after + 1, step)
     shown = [s for s in steps if (not s.get("capability") or user.can(s["capability"])) and (not s.get("when") or WHEN[s["when"]](user))]
-    return [{"anchor": s["anchor"], "title": str(s["title"]), "text": str(s["text"])} for s in shown]
+    # "touch": the text for a touch screen (the iPhone and iPad app), where nobody clicks or presses ⌘K.
+    return [{"anchor": s["anchor"], "title": str(s["title"]), "text": str(s["text"]), **({"touch": str(s["touch"])} if s.get("touch") else {})}
+            for s in shown]
 
 
 def _has_tables(user):

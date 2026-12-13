@@ -7443,3 +7443,21 @@ msgid ""
 msgstr ""
 "Nightly backups are not set up yet: give the server the environment variable"
 " BACKUP_PASSWORD (at least 12 characters) and restart it."
+
+msgid "Server wechseln"
+msgstr "Switch server"
+
+msgid "Anderen Server wählen"
+msgstr "Choose another server"
+
+msgid "Datensätze in allen Bereichen finden: hier tippen."
+msgstr "Find records in every area: tap here."
+
+msgid "In den Listen ändert zweimaliges Tippen eine Zelle. Spalten, Filter und Sortierung lassen sich als eigene Ansicht speichern."
+msgstr "In the lists, a double tap changes a cell. Columns, filters and sorting can be saved as your own view."
+
+msgid "Tabellen, die Sie selbst gestalten: mit eigenen Feldern, Verknüpfungen und Berechnungen. Tippen öffnet einen Datensatz, zweimaliges Tippen ändert eine Zelle."
+msgstr "Tables you design yourself: with your own fields, links and calculations. A tap opens a record, a double tap changes a cell."
+
+msgid "Tippen öffnet den Datensatz, zweimaliges Tippen ändert die Zelle, Tippen auf den Spaltentitel filtert."
+msgstr "A tap opens the record, a double tap edits the cell, tapping a column title filters."

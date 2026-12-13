@@ -7122,3 +7122,21 @@ msgid ""
 "die Umgebungsvariable BACKUP_PASSWORD (mindestens 12 Zeichen) und starten "
 "Sie ihn neu."
 msgstr "夜间备份尚未设置：请为服务器设置环境变量 BACKUP_PASSWORD（至少 12 个字符）并重新启动。"
+
+msgid "Server wechseln"
+msgstr "切换服务器"
+
+msgid "Anderen Server wählen"
+msgstr "选择其他服务器"
+
+msgid "Datensätze in allen Bereichen finden: hier tippen."
+msgstr "在所有区域中查找记录：轻点这里。"
+
+msgid "In den Listen ändert zweimaliges Tippen eine Zelle. Spalten, Filter und Sortierung lassen sich als eigene Ansicht speichern."
+msgstr "在列表中轻点两下单元格即可修改。列、筛选和排序可以保存为自己的视图。"
+
+msgid "Tabellen, die Sie selbst gestalten: mit eigenen Feldern, Verknüpfungen und Berechnungen. Tippen öffnet einen Datensatz, zweimaliges Tippen ändert eine Zelle."
+msgstr "您自己设计的表格：包含自定义字段、关联和计算。轻点打开记录，轻点两下修改单元格。"
+
+msgid "Tippen öffnet den Datensatz, zweimaliges Tippen ändert die Zelle, Tippen auf den Spaltentitel filtert."
+msgstr "轻点打开记录，轻点两下编辑单元格，轻点列标题进行筛选。"

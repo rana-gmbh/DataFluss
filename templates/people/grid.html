@@ -11,7 +11,7 @@
   {% if request.user|archives_kind:entity %}<a class="btn" href="{% url 'person_bin' %}">{% icon 'trash' %}{% translate "Papierkorb" %}</a>{% endif %}
   {% if request.user|edits_kind:entity %}<a class="btn btn-primary" href="{% url 'person_new' entity %}">{% icon 'plus' %}{% translate "Neu anlegen" %}</a>{% endif %}
 </div>
-<p class="muted text-[12px] mb-2 hidden lg:block">{% translate "Klick öffnet den Datensatz, Doppelklick ändert die Zelle, ein Klick auf den Spaltentitel filtert." %}</p>
+<p class="muted text-[12px] mb-2 hidden lg:block"><span class="mouse-only">{% translate "Klick öffnet den Datensatz, Doppelklick ändert die Zelle, ein Klick auf den Spaltentitel filtert." %}</span><span class="touch-only">{% translate "Tippen öffnet den Datensatz, zweimaliges Tippen ändert die Zelle, Tippen auf den Spaltentitel filtert." %}</span></p>
 <div class="flex gap-4 items-start">
 <div class="flex-1 min-w-0 surface overflow-hidden">
   <div class="flex flex-wrap items-center gap-2 p-2 border-b" style="border-color: var(--line)">
