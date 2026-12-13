@@ -25,7 +25,7 @@
   {% if request.user|can:'device.view' %}<a href="{% url 'assets' %}" class="surface p-4 hover:border-[var(--line-strong)]"><div class="muted text-[12px]">{% translate "Geräte ausgegeben" %}</div><div class="text-2xl font-semibold mt-1">{{ device_count }}</div></a>
   <a href="{% url 'cases' %}" class="surface p-4 hover:border-[var(--line-strong)]"><div class="muted text-[12px]">{% translate "Offene Schäden" %}</div><div class="text-2xl font-semibold mt-1">{{ open_cases }}</div></a>{% endif %}
 </div>
-<div class="grid lg:grid-cols-3 gap-4">
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
   {% if request.user|can:'pupil.view' %}<section class="surface overflow-hidden"><h2 class="section-title px-4 py-3 border-b" style="border-color: var(--line)">{% translate "Neue Schüler" %}</h2>
     <table class="data-table"><tbody>{% for p in new_pupils %}
       <tr><td class="w-8">{% avatar p 26 %}</td><td><a class="font-medium hover:underline" href="{% url 'person_detail' p.pk %}">{{ p.display_name }}</a></td><td class="muted">{{ p.current_class|default:"–" }}</td><td class="muted text-right whitespace-nowrap">{{ p.entry_date|date:"d.m.Y" }}</td></tr>
