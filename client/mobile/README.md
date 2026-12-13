@@ -76,7 +76,7 @@ app (long press on its icon) or its `Library/Caches` in the Simulator.
 ## On a device and in the App Store
 
 Signing uses the team in `gen/apple/project.yml` (`DEVELOPMENT_TEAM`, Rana GmbH, D6P24X5377), the bundle ID
-`de.rana.datafluss.mobile`.
+`com.rana-gmbh.datafluss`.
 
 ```bash
 client/mobile/build-appstore.sh
