@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>DataFluss</title>
+  <link rel="stylesheet" href="mobile.css">
+  <script src="i18n.js"></script>
+  <script src="mobile.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <img class="logo" src="logo.svg" alt="" width="40" height="40">
+    <h1>DataFluss</h1>
+    <button class="icon-btn" id="settings-open" aria-label="Einstellungen" title="Einstellungen">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <section class="welcome" id="welcome" hidden>
+    <img class="welcome-logo" src="logo.svg" alt="" width="88" height="88">
+    <h2>Willkommen bei DataFluss</h2>
+    <p class="muted">Verbinden Sie die App mit dem DataFluss-Server Ihrer Schule oder Organisation.</p>
+    <button class="btn primary wide" data-action="add">Server hinzufügen</button>
+  </section>
+
+  <section class="servers" id="servers" hidden>
+    <h2 class="group-title">Server</h2>
+    <ul class="group" id="list" aria-label="Server"></ul>
+    <ul class="group">
+      <li><button class="row add" data-action="add">
+        <span class="row-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="row-text">Server hinzufügen</span>
+      </button></li>
+    </ul>
+  </section>
+
+  <p class="foot muted" id="foot" hidden>Ihre Daten bleiben auf dem Server. Angemeldet bleiben Sie wie im Browser.</p>
+</div>
+
+<template id="row">
+  <li class="server">
+    <button class="row open" type="button">
+      <span class="avatar" aria-hidden="true"></span>
+      <span class="row-text">
+        <span class="name"></span>
+        <span class="meta"></span>
+      </span>
+      <span class="spinner" aria-hidden="true" hidden></span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+    <button class="icon-btn more" type="button" aria-label="Aktionen">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>
+    </button>
+  </li>
+</template>
+
+<!-- Add a server -->
+<dialog class="sheet tall" id="add-sheet" aria-labelledby="add-title">
+  <form method="dialog" id="add-form" novalidate>
+    <div class="sheet-head">
+      <button class="link" type="button" data-close>Abbrechen</button>
+      <h3 id="add-title">Server hinzufügen</h3>
+      <button class="link strong" id="add-submit" value="add">Hinzufügen</button>
+    </div>
+    <ul class="group">
+      <li><label class="field"><span>Adresse</span>
+        <input id="add-url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="schule.example.de" enterkeyhint="go"></label></li>
+      <li><label class="field"><span>Name</span>
+        <input id="add-name" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Optional" enterkeyhint="go"></label></li>
+    </ul>
+    <p class="hint muted">Die Adresse, unter der Sie DataFluss im Browser öffnen.</p>
+    <p class="error" id="add-error" role="alert" hidden></p>
+    <p class="checking muted" id="add-checking" hidden><span class="spinner"></span> <span>Prüfe …</span></p>
+  </form>
+</dialog>
+
+<!-- Rename -->
+<dialog class="sheet tall" id="rename-sheet" aria-labelledby="rename-title">
+  <form method="dialog" id="rename-form" novalidate>
+    <div class="sheet-head">
+      <button class="link" type="button" data-close>Abbrechen</button>
+      <h3 id="rename-title">Umbenennen</h3>
+      <button class="link strong" value="save">Speichern</button>
+    </div>
+    <ul class="group">
+      <li><label class="field"><span>Name</span><input id="rename-name" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label></li>
+    </ul>
+    <p class="error" id="rename-error" role="alert" hidden></p>
+  </form>
+</dialog>
+
+<!-- Actions of a server -->
+<dialog class="actions" id="actions-sheet" aria-labelledby="actions-title">
+  <form method="dialog">
+    <div class="action-group">
+      <div class="action-title" id="actions-title" tabindex="-1" autofocus></div>
+      <button class="action-btn" value="open">Öffnen</button>
+      <button class="action-btn" value="rename">Umbenennen</button>
+      <button class="action-btn" value="signout">Auf diesem Gerät abmelden</button>
+      <button class="action-btn bad" value="remove">Entfernen</button>
+    </div>
+    <div class="action-group"><button class="action-btn strong" value="cancel">Abbrechen</button></div>
+  </form>
+</dialog>
+
+<!-- Confirm -->
+<dialog class="alert" id="confirm-sheet" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h3 id="confirm-title"></h3>
+    <p id="confirm-text"></p>
+    <div class="alert-buttons">
+      <button value="cancel">Abbrechen</button>
+      <button value="ok" class="bad" id="confirm-ok">Entfernen</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings -->
+<dialog class="sheet" id="settings-sheet" aria-labelledby="settings-title">
+  <form method="dialog">
+    <div class="sheet-head">
+      <span></span>
+      <h3 id="settings-title">Einstellungen</h3>
+      <button class="link strong" value="done">Fertig</button>
+    </div>
+    <ul class="group">
+      <li><label class="field"><span>Sprache</span><select id="language" aria-label="Sprache"></select></label></li>
+      <li><div class="field"><span>Version</span><span class="muted" id="version"></span></div></li>
+    </ul>
+    <p class="hint muted">Lokale Datenbanken wie in der Mac-App kommen in einer späteren Version.</p>
+    <ul class="group">
+      <li><a class="row" href="https://datafluss.de/" target="_blank" rel="noopener"><span class="row-text accent">Mehr über DataFluss</span></a></li>
+    </ul>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

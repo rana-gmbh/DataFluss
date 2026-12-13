@@ -53,9 +53,15 @@ uv pip compile requirements.txt --python-version 3.13 --python-platform x86_64-u
 How to build the sidecar and the app on macOS and Windows, and how to test the sidecar the way the
 shell talks to it: [client/README.md](../client/README.md).
 
+## The iPhone and iPad app
+
+How to build it for the Simulator, and how the server's pages behave inside it:
+[client/mobile/README.md](../client/mobile/README.md).
+
 ## Versions
 
-One version for server, apps and modules, in `VERSION`, `tauri.conf.json`, `Cargo.toml` and `Cargo.lock`:
+One version for server, apps and modules, in `VERSION`, `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` and the
+iOS project:
 
 ```bash
 scripts/set-version.sh 1.2.0

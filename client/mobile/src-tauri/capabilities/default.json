@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "servers",
+  "description": "Only the app's own start screen talks to the shell. Pages of a server get no IPC at all.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

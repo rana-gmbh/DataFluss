@@ -1,0 +1,170 @@
+/* Start screen of DataFluss on iPhone and iPad: iOS's grouped lists, system font and colours, the DataFluss blue. */
+:root {
+  color-scheme: light dark;
+  --bg: #f2f2f7; --card: #ffffff; --card-press: #e5e5ea; --line: rgb(60 60 67 / .18);
+  --ink: #000000; --ink-2: rgb(60 60 67 / .6); --accent: #2553eb; --bad: #ff3b30;
+  --sheet: #f2f2f7; --dim: rgb(0 0 0 / .35); --field: rgb(118 118 128 / .12);
+  --pad-l: max(16px, env(safe-area-inset-left)); --pad-r: max(16px, env(safe-area-inset-right));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --card: #1c1c1e; --card-press: #2c2c2e; --line: rgb(84 84 88 / .55);
+    --ink: #ffffff; --ink-2: rgb(235 235 245 / .6); --accent: #6093fa; --bad: #ff453a;
+    --sheet: #1c1c1e; --dim: rgb(0 0 0 / .55); --field: rgb(118 118 128 / .24);
+  }
+  dialog.sheet .group { --card: #2c2c2e; --card-press: #3a3a3c; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); }
+body {
+  font: 17px/1.3 -apple-system, system-ui, "Helvetica Neue", sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+button, input, select { font: inherit; color: inherit; }
+button { -webkit-appearance: none; appearance: none; }
+h1, h2, h3, p { margin: 0; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.muted { color: var(--ink-2); }
+.accent { color: var(--accent); }
+
+.page {
+  max-width: 720px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) var(--pad-r) calc(env(safe-area-inset-bottom) + 28px) var(--pad-l);
+}
+
+/* Title */
+.top { display: flex; align-items: center; gap: 12px; padding: 18px 4px 22px; }
+.top h1 { flex: 1; font-size: 34px; font-weight: 700; letter-spacing: .01em; }
+.logo { width: 40px; height: 40px; filter: drop-shadow(0 3px 6px rgb(37 83 235 / .3)); }
+.empty .top .logo { display: none; } /* the welcome has its own, bigger one */
+.icon-btn {
+  width: 44px; height: 44px; display: grid; place-items: center; border: 0; padding: 0; border-radius: 22px;
+  background: none; color: var(--accent); cursor: pointer;
+}
+.icon-btn:active { background: var(--field); }
+
+/* Welcome */
+.welcome { text-align: center; padding: 8vh 12px 24px; display: grid; justify-items: center; gap: 14px; }
+.welcome-logo { width: 88px; height: 88px; filter: drop-shadow(0 8px 18px rgb(37 83 235 / .35)); margin-bottom: 6px; }
+.welcome h2 { font-size: 24px; font-weight: 700; }
+.welcome p { max-width: 380px; font-size: 16px; line-height: 1.4; }
+.welcome .btn { margin-top: 14px; }
+
+/* Grouped lists */
+.group-title { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; color: var(--ink-2); padding: 0 16px 7px; }
+.group { list-style: none; margin: 0 0 28px; padding: 0; background: var(--card); border-radius: 12px; overflow: hidden; }
+.group > li { position: relative; }
+.group > li + li::before { content: ""; position: absolute; top: 0; right: 0; left: 16px; border-top: .5px solid var(--line); }
+.group > li.server + li.server::before { left: 72px; }
+.row {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 10px 16px; margin: 0;
+  border: 0; background: none; text-align: left; text-decoration: none; color: inherit; cursor: pointer;
+}
+.row:active { background: var(--card-press); }
+.row-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.row.add { color: var(--accent); }
+.row-icon { width: 30px; height: 30px; display: grid; place-items: center; }
+
+.server { display: flex; align-items: center; }
+.server .row { padding-right: 4px; min-height: 64px; }
+.server .more { flex: none; color: var(--ink-2); margin-right: 6px; }
+.avatar { width: 42px; height: 42px; flex: none; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 19px; }
+.name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { font-size: 14px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chevron { width: 18px; height: 18px; color: var(--ink-2); opacity: .6; stroke-width: 2.4; }
+
+.foot { font-size: 13px; line-height: 1.4; padding: 0 16px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px;
+  border-radius: 14px; border: 0; background: var(--field); color: var(--accent); font-weight: 600; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.wide { width: min(340px, 100%); }
+.btn:active { filter: brightness(.9); }
+.link { border: 0; background: none; padding: 8px 0; color: var(--accent); cursor: pointer; min-height: 44px; }
+.link.strong { font-weight: 600; }
+.link:disabled { opacity: .4; }
+
+/* Spinner */
+.spinner { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--ink-2); animation: spin .8s linear infinite; display: inline-block; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+
+/* Sheets: from the bottom on iPhone, centred on iPad */
+dialog { color: inherit; }
+dialog::backdrop { background: var(--dim); }
+dialog.sheet {
+  width: 100%; max-width: 100%; margin: auto 0 0; padding: 0 var(--pad-r) calc(env(safe-area-inset-bottom) + 24px) var(--pad-l); border: 0;
+  border-radius: 14px 14px 0 0; background: var(--sheet); max-height: calc(100% - env(safe-area-inset-top) - 24px); overflow-y: auto;
+  animation: rise .28s cubic-bezier(.2, .8, .2, 1);
+}
+/* On iPhone a sheet with fields is as tall as a page sheet: its fields stay at the top, clear of the keyboard. */
+/* It fades in rather than rising: iOS scrolls the page to where the focused field is while it still moves. */
+dialog.sheet.tall { height: calc(100% - env(safe-area-inset-top) - 12px); max-height: none; animation: appear .2s ease-out; }
+@media (min-width: 700px) and (min-height: 560px) {
+  dialog.sheet, dialog.sheet.tall { width: 540px; height: fit-content; max-height: calc(100% - 48px); margin: auto; border-radius: 14px; padding-bottom: 24px; animation: appear .2s ease-out; }
+}
+@keyframes rise { from { transform: translateY(100%); } }
+@keyframes fade { from { opacity: 0; transform: scale(.97); } }
+@keyframes appear { from { opacity: 0; } }
+.sheet-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 8px 4px 14px; position: sticky; top: 0; background: var(--sheet); z-index: 1; }
+.sheet-head > :last-child { justify-self: end; }
+.sheet-head > :first-child { justify-self: start; }
+.sheet-head h3 { font-size: 17px; font-weight: 600; text-align: center; }
+dialog .group { margin-bottom: 10px; }
+.field { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; }
+.field > span:first-child { flex: none; width: 92px; }
+.field input, .field select {
+  flex: 1; min-width: 0; height: 46px; border: 0; background: none; outline: none; padding: 0; font-size: 17px;
+  -webkit-user-select: text; user-select: text;
+}
+.field select { color: var(--accent); text-align: right; text-align-last: right; -webkit-appearance: none; appearance: none; }
+.field input::placeholder { color: var(--ink-2); opacity: .7; }
+.field .muted { flex: 1; text-align: right; }
+.hint { font-size: 13px; line-height: 1.4; padding: 0 16px 16px; }
+.error { color: var(--bad); font-size: 15px; line-height: 1.35; padding: 4px 16px 12px; -webkit-user-select: text; user-select: text; }
+.checking { display: flex; align-items: center; gap: 10px; padding: 4px 16px 12px; font-size: 15px; }
+
+/* Action sheet */
+dialog.actions {
+  width: 100%; max-width: 100%; margin: auto 0 0; border: 0; background: none;
+  padding: 0 max(8px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 8px) max(8px, env(safe-area-inset-left));
+  animation: rise .28s cubic-bezier(.2, .8, .2, 1);
+}
+@media (min-width: 700px) { dialog.actions { width: 340px; margin: auto; padding: 0; animation: fade .2s ease-out; } }
+.action-group { background: color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 14px; overflow: hidden; margin-top: 8px; display: grid; }
+.action-title { font-size: 13px; color: var(--ink-2); text-align: center; padding: 14px 16px; border-bottom: .5px solid var(--line); }
+.action-btn { min-height: 57px; border: 0; background: none; color: var(--accent); font-size: 20px; cursor: pointer; }
+.action-btn + .action-btn { border-top: .5px solid var(--line); }
+.action-btn:active { background: var(--card-press); }
+.action-btn.bad { color: var(--bad); }
+.action-btn.strong { font-weight: 600; }
+
+/* Alert */
+dialog.alert {
+  width: 270px; border: 0; padding: 0; border-radius: 14px; text-align: center; overflow: hidden;
+  background: color-mix(in srgb, var(--card) 94%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  animation: fade .2s ease-out;
+}
+dialog.alert h3 { font-size: 17px; font-weight: 600; padding: 19px 16px 2px; }
+dialog.alert p { font-size: 13px; line-height: 1.35; padding: 2px 16px 19px; }
+.alert-buttons { display: grid; grid-template-columns: 1fr 1fr; border-top: .5px solid var(--line); }
+.alert-buttons button { min-height: 44px; border: 0; background: none; color: var(--accent); font-size: 17px; cursor: pointer; }
+.alert-buttons button + button { border-left: .5px solid var(--line); font-weight: 600; }
+.alert-buttons .bad { color: var(--bad); }
+.alert-buttons button:active { background: var(--card-press); }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 14px;
+  background: rgb(30 30 32 / .92); color: #fff; font-size: 15px; line-height: 1.35; text-align: center;
+  box-shadow: 0 8px 30px rgb(0 0 0 / .25); -webkit-user-select: text; user-select: text;
+}
+@media (prefers-color-scheme: dark) { .toast { background: rgb(58 58 60 / .95); } }
