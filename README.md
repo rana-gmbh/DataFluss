@@ -4,6 +4,7 @@
 <p align="center">
   <a href="https://datafluss.de">datafluss.de</a> · <a href="https://templates.datafluss.de">Templates</a> ·
   <a href="https://github.com/rana-gmbh/DataFluss/releases/latest">Download</a> ·
+  <a href="https://apps.apple.com/app/id6846779672">App Store</a> ·
   <a href="#quick-start">Quick start</a> · <a href="#modules">Modules</a> · <a href="#run-a-server">Server</a> ·
   <a href="docs/BUILD.md">Build from source</a>
 </p>
@@ -65,6 +66,7 @@ endorsed or certified by TMDB.
 |---|---|
 | macOS (Apple silicon) | `DataFluss-<version>.dmg` of the [latest release](https://github.com/rana-gmbh/DataFluss/releases/latest) |
 | Windows 10/11 (x64) | `DataFluss-<version>-setup.exe` of the [latest release](https://github.com/rana-gmbh/DataFluss/releases/latest) |
+| iPhone and iPad (iOS/iPadOS 16+) | [DataFluss on the App Store](https://apps.apple.com/app/id6846779672), connects to a DataFluss server |
 | Server | the Docker image `ghcr.io/rana-gmbh/datafluss` ([how](docs/server.md)) |
 
 The apps update themselves. Server and apps always carry the same version number.
