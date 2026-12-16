@@ -36,7 +36,14 @@ figcaption { margin-top: 8px; }
 .checks li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .ai { margin-bottom: 20px; } .feature h4 { font-size: 15px; margin: 0 0 6px; }
 .whatsnew-more { font-size: 15px; }
-@media (max-width: 900px) { .grid3, .show, .show-flip, .catalog, .pair { grid-template-columns: 1fr; } .show-flip .show-text { order: 0; } .intro { padding-top: 32px; } }
+/* On all devices: four platforms, the iPad and iPhone pictures (transparent, their shadow drawn in). */
+.devices { padding-top: 64px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.devices .grid4 { margin: 0 0 48px; }
+.devices-show { margin-bottom: 24px; } .devices-show .btn { margin-top: 10px; } .devices-show .muted.small { margin-top: 12px; }
+.shot-devices img { border-radius: 0; box-shadow: none; } .shot-phones { max-width: 920px; margin: 0 auto; }
+@media (max-width: 900px) { .grid3, .show, .show-flip, .catalog, .pair { grid-template-columns: 1fr; } .grid4 { grid-template-columns: 1fr 1fr; } .show-flip .show-text { order: 0; } .intro { padding-top: 32px; } }
+@media (max-width: 560px) { .grid4 { grid-template-columns: 1fr; } }
 .nav a.btn-primary { color: var(--accent-ink); }
 /* The services of Rana GmbH: a teaser on the main page and the service page (home/services.html). */
 .services { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; padding-top: 64px; }

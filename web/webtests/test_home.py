@@ -30,7 +30,8 @@ class HomeTests(TestCase):
         self.assertContains(page, "Version 1.3.1")
         self.assertEqual(dict(page.cookies), {})
         self.assertIn("script-src 'self'", page["Content-Security-Policy"])
-        self.assertContains(page, "<img data-zoom ", count=6)  # every screenshot opens large (lightbox.js)
+        self.assertContains(page, "<img data-zoom ", count=8)  # every screenshot opens large (lightbox.js)
+        self.assertContains(page, "https://apps.apple.com/app/id6846779672", count=3)  # top, iPhone and iPad, download
         self.assertContains(page, "shared/lightbox.js")
         english = self.get(HTTP_ACCEPT_LANGUAGE="en")
         self.assertContains(english, "Your own database.")

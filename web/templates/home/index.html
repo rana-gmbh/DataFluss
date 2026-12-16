@@ -8,7 +8,7 @@
   <link rel="alternate" hreflang="de" href="{{ home_url }}/">
   <link rel="alternate" hreflang="en" href="{{ home_url }}/en/">
   <link rel="alternate" hreflang="x-default" href="{{ home_url }}/">
-  <meta name="description" content="{% translate 'DataFluss hält Ihre Daten in eigenen, verschlüsselten Datenbanken auf Mac, PC und Server – offline nutzbar, auf Wunsch abgeglichen. Open Source.' %}">
+  <meta name="description" content="{% translate 'DataFluss hält Ihre Daten in eigenen Datenbanken – verschlüsselt auf Mac und PC, auf Ihrem Server und unterwegs auf iPhone und iPad. Offline nutzbar, auf Wunsch abgeglichen. Open Source.' %}">
   <meta property="og:site_name" content="DataFluss">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DataFluss – {% translate 'Die eigene Datenbank, offline und auf demselben Stand' %}">
@@ -33,14 +33,45 @@
   <section class="intro wrap">
     <img class="intro-logo" src="{% static 'web/logo.svg' %}" alt="" width="72" height="72">
     <h1>{% translate "Die eigene Datenbank." %}<br><span>{% translate "Auf Ihrem Computer, auf Ihrem Server oder beidem – immer auf demselben Stand." %}</span></h1>
-    <p class="lead">{% translate "Für Sammlungen, Vereine, kleine Firmen und Schulen – wie Airtable oder Ninox, aber auf Ihrem eigenen Computer." %} {% translate "DataFluss hält strukturierte Daten in Datenbanken, die Ihnen gehören: verschlüsselt auf dem Mac oder PC, offline nutzbar und auf Wunsch mit einem eigenen Server abgeglichen. Beginnen Sie mit einer fertigen Vorlage oder gestalten Sie Tabellen, Seiten und Drucke selbst – ganz ohne Programmieren." %}</p>
+    <p class="lead">{% translate "Für Sammlungen, Vereine, kleine Firmen und Schulen – wie Airtable oder Ninox, aber auf Ihrem eigenen Computer." %} {% translate "DataFluss hält strukturierte Daten in Datenbanken, die Ihnen gehören: verschlüsselt auf dem Mac oder PC, offline nutzbar und auf Wunsch mit einem eigenen Server abgeglichen. Beginnen Sie mit einer fertigen Vorlage oder gestalten Sie Tabellen, Seiten und Drucke selbst – ganz ohne Programmieren." %} {% translate "Sie und Ihr Team greifen von Mac, Windows-PC, iPhone, iPad oder dem Browser auf dieselben Datenbanken zu." %}</p>
     <div class="cta">
       {% if release.mac %}<a class="btn btn-primary btn-lg" href="{{ release.mac }}">{% translate "Für macOS laden" %}</a>{% endif %}
       {% if release.windows %}<a class="btn btn-lg" href="{{ release.windows }}">{% translate "Für Windows laden" %}</a>{% endif %}
       {% if not release.mac and not release.windows %}<a class="btn btn-primary btn-lg" href="{{ releases }}/latest">{% translate "Herunterladen" %}</a>{% endif %}
+      <a class="btn btn-lg" href="{{ app_store }}">{% translate "Für iPhone und iPad" %}</a>
     </div>
-    <p class="muted small">{% if release.version %}{% blocktranslate with v=release.version %}Version {{ v }}{% endblocktranslate %}{% if release.day %} · {{ release.day|date:"DATE_FORMAT" }}{% endif %} · {% endif %}{% translate "kostenlos und Open Source (AGPL-3.0)" %} · {% translate "macOS (Apple silicon) und Windows 10/11" %}</p>
+    <p class="muted small">{% if release.version %}{% blocktranslate with v=release.version %}Version {{ v }}{% endblocktranslate %}{% if release.day %} · {{ release.day|date:"DATE_FORMAT" }}{% endif %} · {% endif %}{% translate "kostenlos und Open Source (AGPL-3.0)" %} · {% translate "macOS (Apple silicon), Windows 10/11, iPhone und iPad" %}</p>
     <figure class="shot shot-hero"><img data-zoom src="{% static 'home/hero.webp' %}" alt="{% translate 'DataFluss mit der Vorlage Inventar: die Liste der Gegenstände und ein geöffneter Datensatz' %}" width="1600" height="1072"></figure>
+  </section>
+
+  <section id="geraete" class="wrap devices">
+    <div class="whatsnew-head">
+      <p class="eyebrow">{% translate "Auf allen Geräten" %}</p>
+      <h2>{% translate "Eine Datenbank – auf Mac, Windows, iPhone, iPad und im Browser" %}</h2>
+      <p>{% translate "Ihre Datenbanken hängen an keinem Gerät und keinem Betriebssystem. Mit einem DataFluss-Server arbeitet das ganze Team mit denselben Daten: am Windows-PC im Büro, am Mac zu Hause, auf dem iPad in der Besprechung und auf dem iPhone unterwegs. Alle sehen denselben Stand, und Rollen und Rechte gelten auf jedem Gerät." %}</p>
+    </div>
+    <div class="grid4">
+      <div class="feature"><h3>{% translate "Mac und Windows" %}</h3><p>{% translate "Die Apps halten jede Datenbank verschlüsselt auf dem Computer. Sie arbeiten offline weiter und gleichen ab, sobald wieder eine Verbindung besteht." %}</p></div>
+      <div class="feature"><h3>{% translate "iPhone und iPad" %}</h3><p>{% translate "Die App öffnet Ihre DataFluss-Server: Listen, Datensätze und Drucke, angepasst an Touch und Bildschirmgröße." %}</p></div>
+      <div class="feature"><h3>{% translate "Im Browser" %}</h3><p>{% translate "Jeder DataFluss-Server ist auch eine Web-App – ohne Installation, auf Linux, Chromebook oder jedem anderen Gerät." %}</p></div>
+      <div class="feature"><h3>{% translate "Ein Server für alle" %}</h3><p>{% translate "Sie betreiben ihn selbst mit Docker oder lassen ihn betreuen. Die Daten bleiben bei Ihnen, nicht bei einem Cloud-Anbieter." %} <a href="{{ services_url }}#hosting">{% translate "Hosting und Wartung" %}</a></p></div>
+    </div>
+    <div class="show devices-show">
+      <div class="show-text">
+        <p class="eyebrow">{% translate "Neu" %}</p>
+        <h3>{% translate "DataFluss für iPhone und iPad" %}</h3>
+        <ul class="checks">
+          <li>{% translate "Mehrere Server in einer App, die zuletzt genutzten direkt vom Home-Bildschirm aus." %}</li>
+          <li>{% translate "Datensätze ansehen und bearbeiten, Drucke als PDF öffnen und teilen." %}</li>
+          <li>{% translate "Auf dem iPad Liste und Datensatz nebeneinander, in Split View und eigenen Fenstern." %}</li>
+          <li>{% translate "Auf Wunsch mit Face ID oder Touch ID gesperrt. Kostenlos, ohne Werbung und ohne Tracking." %}</li>
+        </ul>
+        <a class="btn btn-primary" href="{{ app_store }}">{% translate "Im App Store laden" %}</a>
+        <p class="muted small">{% translate "iOS und iPadOS 16 oder neuer. Die App verbindet sich mit einem DataFluss-Server; lokale Datenbanken wie in der Mac-App folgen später." %}</p>
+      </div>
+      <figure class="shot shot-devices"><img data-zoom src="{% static 'home/devices.webp' %}" alt="{% translate 'DataFluss auf dem iPad mit Schülerliste und geöffnetem Datensatz, davor das iPhone mit der Startseite' %}" width="1600" height="1120" loading="lazy"></figure>
+    </div>
+    <figure class="shot shot-devices shot-phones"><img data-zoom src="{% static 'home/iphone-screens.webp' %}" alt="{% translate 'Drei Bildschirme der iPhone-App: eine Liste, ein Datensatz und ein Ausdruck als PDF' %}" width="1600" height="1075" loading="lazy"></figure>
   </section>
 
   <section id="neu" class="wrap whatsnew">
@@ -141,11 +172,13 @@
   <section id="download" class="wrap download">
     <h2>{% translate "Herunterladen" %}</h2>
     <p class="muted">{% if release.version %}{% blocktranslate with v=release.version %}Aktuelle Version: {{ v }}.{% endblocktranslate %} <a href="{{ release.notes }}">{% translate "Was ist neu" %}</a> · {% endif %}{% translate "Die Apps aktualisieren sich selbst. Server und Apps tragen immer dieselbe Versionsnummer." %} {% if LANG == "de" %}<a href="{{ repository }}/blob/main/docs/erste-schritte.md">Erste Schritte</a>{% else %}<a href="{{ repository }}#quick-start">{% translate "Erste Schritte" %}</a>{% endif %}</p>
-    <div class="grid3">
+    <div class="grid4">
       <div class="feature"><h3>macOS</h3><p class="muted small">{% translate "macOS 13 oder neuer, Apple silicon (kein Intel-Mac), signiert und notarisiert" %}</p>
         <a class="btn btn-primary" href="{{ release.mac|default:releases }}">{% translate "DMG laden" %}</a>{% if release.mac_size %} <span class="muted small">{{ release.mac_size|filesizeformat }}</span>{% endif %}</div>
       <div class="feature"><h3>Windows</h3><p class="muted small">{% translate "Windows 10 und 11, x64, signiert" %}</p>
         <a class="btn btn-primary" href="{{ release.windows|default:releases }}">{% translate "Installer laden" %}</a>{% if release.windows_size %} <span class="muted small">{{ release.windows_size|filesizeformat }}</span>{% endif %}</div>
+      <div class="feature"><h3>{% translate "iPhone und iPad" %}</h3><p class="muted small">{% translate "iOS und iPadOS 16 oder neuer, für Ihren DataFluss-Server" %}</p>
+        <a class="btn btn-primary" href="{{ app_store }}">{% translate "Im App Store laden" %}</a></div>
       <div class="feature"><h3>{% translate "Server" %}</h3><p class="muted small">{% translate "Docker-Image für Coolify oder Docker Compose" %}</p>
         <code class="small">ghcr.io/rana-gmbh/datafluss</code><p class="small"><a href="{{ repository }}/blob/main/docs/server.md">{% translate "Anleitung" %}</a></p></div>
     </div>

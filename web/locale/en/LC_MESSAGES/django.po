@@ -1978,3 +1978,81 @@ msgstr "Address of the website"
 #~ msgstr ""
 #~ "Save your own tables under Tables → Export as template and upload them "
 #~ "here."
+
+msgid "DataFluss hält Ihre Daten in eigenen Datenbanken – verschlüsselt auf Mac und PC, auf Ihrem Server und unterwegs auf iPhone und iPad. Offline nutzbar, auf Wunsch abgeglichen. Open Source."
+msgstr "DataFluss keeps your data in databases of your own – encrypted on Mac and PC, on your server and on the go on iPhone and iPad. Usable offline, synced when you want. Open source."
+
+msgid "Für iPhone und iPad"
+msgstr "For iPhone and iPad"
+
+msgid "macOS (Apple silicon), Windows 10/11, iPhone und iPad"
+msgstr "macOS (Apple silicon), Windows 10/11, iPhone and iPad"
+
+msgid "Auf allen Geräten"
+msgstr "On every device"
+
+msgid "Eine Datenbank – auf Mac, Windows, iPhone, iPad und im Browser"
+msgstr "One database – on Mac, Windows, iPhone, iPad and in the browser"
+
+msgid "Ihre Datenbanken hängen an keinem Gerät und keinem Betriebssystem. Mit einem DataFluss-Server arbeitet das ganze Team mit denselben Daten: am Windows-PC im Büro, am Mac zu Hause, auf dem iPad in der Besprechung und auf dem iPhone unterwegs. Alle sehen denselben Stand, und Rollen und Rechte gelten auf jedem Gerät."
+msgstr "Your databases are not tied to one device or one operating system. With a DataFluss server the whole team works with the same data: on the Windows PC in the office, on the Mac at home, on the iPad in the meeting and on the iPhone on the go. Everyone sees the same state, and roles and rights apply on every device."
+
+msgid "Mac und Windows"
+msgstr "Mac and Windows"
+
+msgid "Die Apps halten jede Datenbank verschlüsselt auf dem Computer. Sie arbeiten offline weiter und gleichen ab, sobald wieder eine Verbindung besteht."
+msgstr "The apps keep every database encrypted on the computer. They keep working offline and sync as soon as there is a connection again."
+
+msgid "iPhone und iPad"
+msgstr "iPhone and iPad"
+
+msgid "Die App öffnet Ihre DataFluss-Server: Listen, Datensätze und Drucke, angepasst an Touch und Bildschirmgröße."
+msgstr "The app opens your DataFluss servers: lists, records and printouts, made for touch and every screen size."
+
+msgid "Im Browser"
+msgstr "In the browser"
+
+msgid "Jeder DataFluss-Server ist auch eine Web-App – ohne Installation, auf Linux, Chromebook oder jedem anderen Gerät."
+msgstr "Every DataFluss server is also a web app – nothing to install, on Linux, a Chromebook or any other device."
+
+msgid "Ein Server für alle"
+msgstr "One server for everyone"
+
+msgid "Sie betreiben ihn selbst mit Docker oder lassen ihn betreuen. Die Daten bleiben bei Ihnen, nicht bei einem Cloud-Anbieter."
+msgstr "Run it yourself with Docker or have it looked after. The data stays with you, not with a cloud provider."
+
+msgid "DataFluss für iPhone und iPad"
+msgstr "DataFluss for iPhone and iPad"
+
+msgid "Mehrere Server in einer App, die zuletzt genutzten direkt vom Home-Bildschirm aus."
+msgstr "Several servers in one app, the most recent ones right from the Home Screen."
+
+msgid "Datensätze ansehen und bearbeiten, Drucke als PDF öffnen und teilen."
+msgstr "View and edit records, open printouts as PDF and share them."
+
+msgid "Auf dem iPad Liste und Datensatz nebeneinander, in Split View und eigenen Fenstern."
+msgstr "On the iPad, list and record side by side, in Split View and in windows of their own."
+
+msgid "Auf Wunsch mit Face ID oder Touch ID gesperrt. Kostenlos, ohne Werbung und ohne Tracking."
+msgstr "Locked with Face ID or Touch ID if you like. Free, without ads and without tracking."
+
+msgid "Im App Store laden"
+msgstr "Download on the App Store"
+
+msgid "iOS und iPadOS 16 oder neuer. Die App verbindet sich mit einem DataFluss-Server; lokale Datenbanken wie in der Mac-App folgen später."
+msgstr "iOS and iPadOS 16 or later. The app connects to a DataFluss server; local databases as in the Mac app will follow later."
+
+msgid "DataFluss auf dem iPad mit Schülerliste und geöffnetem Datensatz, davor das iPhone mit der Startseite"
+msgstr "DataFluss on the iPad with a list of pupils and an open record, in front of it the iPhone with the home page"
+
+msgid "Drei Bildschirme der iPhone-App: eine Liste, ein Datensatz und ein Ausdruck als PDF"
+msgstr "Three screens of the iPhone app: a list, a record and a printout as PDF"
+
+msgid "iOS und iPadOS 16 oder neuer, für Ihren DataFluss-Server"
+msgstr "iOS and iPadOS 16 or later, for your DataFluss server"
+
+msgid "Geräte"
+msgstr "Devices"
+
+msgid "Sie und Ihr Team greifen von Mac, Windows-PC, iPhone, iPad oder dem Browser auf dieselben Datenbanken zu."
+msgstr "You and your team reach the same databases from a Mac, a Windows PC, an iPhone, an iPad or the browser."
