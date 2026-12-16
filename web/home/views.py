@@ -15,6 +15,8 @@ from konten import limits
 
 from . import github
 
+APP_STORE = "https://apps.apple.com/app/id6846779672"  # DataFluss for iPhone and iPad; the store picks the visitor's country
+
 
 def _day(text):
     """The release's day from GitHub's ISO date, for the page's own date format (30. November 2026)."""
@@ -47,7 +49,7 @@ def _common(page):
         "catalog_url": settings.SITE_URL, "sites_url": settings.SITES_URL, "home_url": settings.HOME_URL,
         "root": "/en/" if english else "/", "page_de": f"/{page}", "page_en": f"/en/{page}",
         "page_url": settings.HOME_URL + (f"/en/{page}" if english else f"/{page}"),
-        "services_url": reverse("services_en" if english else "services"),
+        "services_url": reverse("services_en" if english else "services"), "app_store": APP_STORE,
     }
 
 
